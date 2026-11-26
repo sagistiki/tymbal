@@ -70,11 +70,9 @@ def test_drum_patterns_may_be_one_string():
 
 
 def test_slideshow_keeps_its_length_with_images_of_different_sizes_and_odd_names(tmp_path):
-    from PIL import Image
     a, b, c = tmp_path / "one.png", tmp_path / "it's two.png", tmp_path / "three.png"
-    Image.new("RGB", (640, 480), (200, 40, 40)).save(a)
-    Image.new("RGB", (800, 600), (40, 200, 40)).save(b)
-    Image.new("RGB", (320, 400), (40, 40, 200)).save(c)
+    for path, size, colour in ((a, "640x480", "red"), (b, "800x600", "green"), (c, "320x400", "blue")):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c={colour}:s={size}", "-frames:v", "1", str(path)], check=True)
     out = video.slideshow([a, b, c], [2, 3, 2], tmp_path / "deck.mp4")
     info = video.probe(out)
     assert abs(info["seconds"] - 7.0) < 0.15 and (info["width"], info["height"]) == (640, 480)
