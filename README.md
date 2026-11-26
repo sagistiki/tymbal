@@ -1,3 +1,18 @@
 # Tymbal traffic
 
-A weekly archive of visits, clones and downloads, written by `.github/workflows/traffic.yml`.
+Updated 2026-11-26. Kept here because GitHub forgets traffic after 14 days.
+
+| | Total so far |
+|---|---|
+| Page views of the repository | 0 |
+| Clones (plugin installs, `npx skills add`, `pip install git+...` and git clones) | 0 |
+| Release downloads (the site's Download button) | 0 |
+| Stars | 0 |
+
+Views and clones are not being collected yet: add the `TRAFFIC_TOKEN` secret.
+
+## Week by week
+
+| Day | Stars | Release downloads |
+|---|---|---|
+| 2026-11-26 | 0 | 0 |
