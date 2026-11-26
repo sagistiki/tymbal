@@ -1,0 +1,237 @@
+{
+ "title": "Lo-fi",
+ "bpm": [
+  68,
+  78,
+  88
+ ],
+ "swing": 0.6,
+ "kit": {
+  "kick": {
+   "preset": "kick_lofi",
+   "level": -17.0,
+   "vel": 0.9,
+   "humanize": [
+    0.05,
+    0.1
+   ]
+  },
+  "snare": {
+   "preset": "snare_lofi",
+   "level": -17.5,
+   "late": 0.016,
+   "vel": 0.9,
+   "humanize": [
+    0.0,
+    0.1
+   ]
+  },
+  "rim": {
+   "preset": "snare_rim_v2",
+   "level": -24.0,
+   "late": 0.012
+  },
+  "hat": {
+   "preset": "hat_closed_v2",
+   "level": -27.0,
+   "vel": 0.6,
+   "humanize": [
+    0.1,
+    0.3
+   ],
+   "params": {
+    "decay": 0.02
+   }
+  },
+  "shaker": {
+   "preset": "hat_shaker",
+   "level": -28.0,
+   "vel": 0.6,
+   "humanize": [
+    0.08,
+    0.3
+   ]
+  }
+ },
+ "palette": {
+  "keys": {
+   "presets": [
+    "keys_lofi_ep",
+    "keys_fm_epiano_v2",
+    "keys_ks_nylon_v2"
+   ],
+   "level": -17.0,
+   "fx": [
+    [
+     "room",
+     {
+      "mix": 0.15
+     }
+    ]
+   ]
+  },
+  "bass": {
+   "presets": [
+    "bass_sub_moog",
+    "bass_analog_deep"
+   ],
+   "level": -19.5,
+   "line": true,
+   "glide": 0.02,
+   "duck": [
+    "kick",
+    3.0
+   ],
+   "fx": [
+    [
+     "lowpass",
+     {
+      "fc": 900,
+      "order": 2
+     }
+    ]
+   ]
+  },
+  "pad": {
+   "presets": [
+    "pad_wt_evolving",
+    "pad_80s_juno"
+   ],
+   "level": -28.0,
+   "fx": [
+    [
+     "lowpass",
+     {
+      "fc": 2200,
+      "order": 2
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "keys_modal_kalimba",
+    "keys_modal_vibes",
+    "keys_ks_nylon_v2"
+   ],
+   "level": -22.0,
+   "fx": [
+    [
+     "tape",
+     {
+      "wow": 0.3,
+      "flutter": 0.1,
+      "drive_db": 3.0,
+      "lowpass": 5000.0
+     }
+    ],
+    [
+     "room",
+     {
+      "mix": 0.2
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {
+  "drums": [
+   [
+    "tape",
+    {
+     "wow": 0.12,
+     "flutter": 0.04,
+     "drive_db": 4.0,
+     "lowpass": 7500.0
+    }
+   ]
+  ]
+ },
+ "master": {
+  "target_lufs": -16.0,
+  "glue": true,
+  "fx": [
+   [
+    "lowpass",
+    {
+     "fc": 11000.0,
+     "order": 2
+    }
+   ]
+  ]
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    4,
+    42
+   ],
+   "bass": [
+    22,
+    66
+   ],
+   "mid": [
+    12,
+    55
+   ],
+   "presence": [
+    0.3,
+    10
+   ],
+   "air": [
+    0.02,
+    6
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   4
+  ],
+  [
+   "a",
+   8
+  ],
+  [
+   "b",
+   8
+  ],
+  [
+   "a",
+   8
+  ],
+  [
+   "outro",
+   4
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Slow and lazy: 68 to 88 BPM, swing about 60 percent, the snare 15 ms late, the kick sometimes a touch early.",
+   "Simple boom-bap skeleton with soft sounds; hats quiet and uneven, or a shaker instead.",
+   "Nothing lands exactly on the grid: humanise timing and velocity on every drum."
+  ],
+  "harmony": [
+   "Major-seventh and minor-ninth chords in a descending or circular loop: IVmaj9, iii7, ii9, V13 is the classic.",
+   "Four bars, repeated. Close voicings in the middle register, rolled slightly from bottom to top."
+  ],
+  "melody": [
+   "Sparse and half-remembered: three or four notes from the major pentatonic, with long gaps. Many bars have no melody.",
+   "The chords are the hook; the melody only decorates."
+  ],
+  "sound": [
+   "Everything passes through tape: wow and flutter on the keys, saturation on the drums, the top rolled off above 10 kHz.",
+   "Add a quiet bed of vinyl crackle and hiss, written as its own track.",
+   "Soft, dull drums: low-passed kick, papery snare or a rim click."
+  ],
+  "mix": [
+   "Quieter master than other styles: about -16 LUFS, with dynamics left in. Keys are the loudest musical element, drums just under.",
+   "Bass round and low-passed, ducking gently under the kick."
+  ],
+  "avoid": [
+   "Bright hats, crisp snares, tight timing, wide stereo supersaws, big reverbs.",
+   "Busy melodies; a loud master."
+  ]
+ }
+}

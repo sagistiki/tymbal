@@ -1,0 +1,158 @@
+{
+ "id": "cine_braam",
+ "kind": "sub",
+ "role": "cine",
+ "title": "Braam",
+ "params": {
+  "osc1": "saw",
+  "osc2": "saw",
+  "osc2_lv": 0.8,
+  "osc2_semi": -12,
+  "osc2_cents": 5,
+  "unison": 7,
+  "detune": 32,
+  "spread": 0.8,
+  "sub_lv": 0.5,
+  "sub_wave": "pulse",
+  "filt": "ladder",
+  "cutoff": 230,
+  "res": 0.12,
+  "drive": 0.9,
+  "env_amt": 4.0,
+  "keytrack": 0.2,
+  "vel_env": 0.2,
+  "fa": 0.22,
+  "fd": 1.8,
+  "fs": 0.6,
+  "fr": 0.9,
+  "aa": 0.05,
+  "ad": 1.0,
+  "as_": 0.85,
+  "ar": 0.9,
+  "drift": 6.0
+ },
+ "chain": [
+  [
+   "growl",
+   {
+    "rate": 27.0,
+    "depth": 0.28,
+    "decay": 1.2
+   }
+  ],
+  [
+   "saturate",
+   {
+    "drive_db": 16.0,
+    "kind": "tube"
+   }
+  ],
+  [
+   "peak",
+   {
+    "f0": 170.0,
+    "q": 1.0,
+    "gain_db": 2.0
+   }
+  ],
+  [
+   "peak",
+   {
+    "f0": 1800.0,
+    "q": 0.8,
+    "gain_db": 6.0
+   }
+  ],
+  [
+   "lowpass",
+   {
+    "fc": 8000.0,
+    "order": 2
+   }
+  ],
+  [
+   "hall",
+   {
+    "mix": 0.3
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Trailer brass blast: low detuned saws, opening filter, heavy tube drive, hall.",
+ "genres": [],
+ "round": 1,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -9.6,
+  -29.4,
+  -6.7,
+  -8.9,
+  -9.6,
+  -12.3,
+  -10.7,
+  -11.3,
+  -13.6,
+  -14.3,
+  -17.1,
+  -17.7,
+  -20.2,
+  -22.2,
+  -24.9,
+  -27.8,
+  -33.7,
+  -41.0,
+  -49.7,
+  -58.4,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  3.0,
+  2.9,
+  3.0,
+  2.7,
+  2.8,
+  2.4,
+  3.7,
+  2.5,
+  -3.9,
+  -17.9,
+  -28.2,
+  -37.6,
+  -45.4,
+  -55.0,
+  -60.0,
+  -60.0,
+  -20.54,
+  7.67,
+  -1.59
+ ],
+ "title_he": "בראם",
+ "character_he": "חיסורי · 7 קולות + דיסטורשן · מסורים נמוכים, פילטר נפתח, סטורציה כבדה, אולם",
+ "audition": {
+  "phrase": "notes",
+  "notes": [
+   [
+    0,
+    2.8,
+    "D1",
+    1.0
+   ],
+   [
+    0,
+    2.8,
+    "D2",
+    1.0
+   ],
+   [
+    0,
+    2.8,
+    "A2",
+    1.0
+   ]
+  ],
+  "total": 5.5
+ }
+}

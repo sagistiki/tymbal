@@ -1,0 +1,7 @@
+{
+ "order": 3,
+ "title": "A calm bed under a voice-over",
+ "prompt": "I have a 25-second product demo video with a voice-over. Make calm lo-fi music to sit under it.",
+ "without": {"audio": "lofi.mp3", "script": "make_lofi.py"},
+ "with": {"audio": "demo_bed.mp3", "script": "demo_bed.py"}
+}

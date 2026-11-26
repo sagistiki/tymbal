@@ -1,0 +1,375 @@
+{
+ "round": 3,
+ "date": "2026-11-26",
+ "rated_by": "Sagi",
+ "note": "Sagi listened to all 61 clips in the listening room and approved them in one message in the chat, without marking each clip: \"עברתי על כל הסאונדים לא סימנתי אבל נשמע אש מאשר\". Every clip is therefore recorded as good with no individual note.",
+ "artifact": "https://claude.ai/artifact/STeP3MNGveg9DuP4rbu44o",
+ "clips": [
+  {
+   "id": "pair_advert",
+   "kind": "pair",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pair_boom_bap",
+   "kind": "pair",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pair_lofi",
+   "kind": "pair",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pair_techno",
+   "kind": "pair",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_cinematic",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_boom_bap",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_trap",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_techno",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_house",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_lofi",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_synthwave",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "track_background",
+   "kind": "track",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_808_clean",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_808_dist",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_808_short",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "perc_clave",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "perc_zap",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clap_80s",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clap_house",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_fm_slap",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_house_organ",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_fm_crystal",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_house_organ",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_lofi_ep",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_trap_bell",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_autopan",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_gated_reverb",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_tape",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_tremolo",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_80s_closed",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_80s_open",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_house_open",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_trap",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_80s",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_house",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_lofi",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_80s_gated",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_lofi",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_80s_arp",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_acid_square",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_analog_deep",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_analog_sh",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_wobble",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_80s_brass",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_80s_poly",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_analog_clav",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_modern_pluck",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_spiccato",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "lead_80s_square",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "lead_80s_sync",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "lead_analog_fifth",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "lead_analog_soft",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "lead_modern_saw",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_80s_juno",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_80s_ob",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_analog_sweep",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_modern_wide",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tom_80s",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_modern_growl",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_modern_delay_pluck",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_modern_air",
+   "kind": "sound",
+   "rating": "good",
+   "note": ""
+  }
+ ]
+}

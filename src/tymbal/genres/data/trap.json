@@ -1,0 +1,234 @@
+{
+ "title": "Trap",
+ "bpm": [
+  130,
+  140,
+  150
+ ],
+ "swing": 0.5,
+ "kit": {
+  "kick": {
+   "preset": "kick_trap_punch",
+   "level": -17.0,
+   "vel": 0.95
+  },
+  "snare": {
+   "preset": "snare_trap_v2",
+   "level": -15.0,
+   "vel": 0.95,
+   "fx": [
+    [
+     "plate",
+     {
+      "decay": 0.3,
+      "mix": 0.1,
+      "tail": 0.3
+     }
+    ]
+   ]
+  },
+  "clap": {
+   "preset": "clap_808",
+   "level": -18.0,
+   "vel": 0.9
+  },
+  "hat": {
+   "preset": "hat_closed_v2",
+   "level": -21.5,
+   "vel": 0.7,
+   "humanize": [
+    0.0,
+    0.12
+   ]
+  },
+  "open_hat": {
+   "preset": "hat_open",
+   "level": -23.0,
+   "vel": 0.75
+  },
+  "rim": {
+   "preset": "snare_rim_v2",
+   "level": -24.0
+  }
+ },
+ "palette": {
+  "bass": {
+   "presets": [
+    "bass_808",
+    "bass_808_dist",
+    "bass_808_clean",
+    "bass_808_short"
+   ],
+   "level": -14.0
+  },
+  "keys": {
+   "presets": [
+    "keys_ks_harp_v2",
+    "keys_fm_bell_v2",
+    "keys_trap_bell",
+    "keys_modal_kalimba"
+   ],
+   "level": -18.0,
+   "fx": [
+    [
+     "lowpass",
+     {
+      "fc": 6500,
+      "order": 2
+     }
+    ],
+    [
+     "delay",
+     {
+      "time_l": "1/8d",
+      "time_r": "1/8d",
+      "feedback": 0.32,
+      "lowpass": 3000,
+      "pingpong": true,
+      "mix": 0.22
+     }
+    ],
+    [
+     "plate",
+     {
+      "decay": 0.6,
+      "mix": 0.2
+     }
+    ]
+   ]
+  },
+  "pad": {
+   "presets": [
+    "pad_wt_evolving",
+    "pad_sub_strings",
+    "pad_modern_air"
+   ],
+   "level": -26.0,
+   "fx": [
+    [
+     "lowpass",
+     {
+      "fc": 2500,
+      "order": 2
+     }
+    ],
+    [
+     "hall",
+     {
+      "mix": 0.3
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "lead_wt_formant",
+    "lead_fm_brass_v2",
+    "lead_modern_saw"
+   ],
+   "level": -21.0,
+   "fx": [
+    [
+     "plate",
+     {
+      "decay": 0.55,
+      "mix": 0.2
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {
+  "drums": [
+   [
+    "compress",
+    {
+     "threshold": -14,
+     "ratio": 2.5,
+     "attack": 0.01,
+     "release": 0.1,
+     "makeup": 1.5
+    }
+   ]
+  ]
+ },
+ "master": {
+  "target_lufs": -14.0,
+  "glue": false
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    20,
+    68
+   ],
+   "bass": [
+    10,
+    48
+   ],
+   "mid": [
+    6,
+    38
+   ],
+   "presence": [
+    1,
+    14
+   ],
+   "air": [
+    1,
+    14
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   4
+  ],
+  [
+   "hook",
+   8
+  ],
+  [
+   "verse",
+   16
+  ],
+  [
+   "hook",
+   8
+  ],
+  [
+   "outro",
+   4
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Half-time: the snare or clap lands on beat 3 only (step 8 of a 16-step bar at 130 to 150 BPM).",
+   "Hats in eighths with rolls as the ear-catcher: 16ths, 32nds and sixteenth triplets, with velocity ramping up or down through each roll. One or two rolls per bar, in a different place each bar.",
+   "The kick doubles the 808 on most of its attacks, never on its slides.",
+   "Leave holes: a beat of silence in the drums before a section change does more than a fill."
+  ],
+  "harmony": [
+   "Minor key, two to four chords, slow harmonic rhythm. i, iv, bVI and V7 with a flat ninth; the semitone between 5 and b6 is the colour.",
+   "The 808 plays roots and fifths and slides between them; write its slides as part of the melody of the bass."
+  ],
+  "melody": [
+   "One motif of four to seven notes that repeats every bar or two with a changed ending; repetition is the hook. Do not wander.",
+   "Use a plucked or struck sound with a clear attack and an echo. Answer the motif an octave higher in the second half.",
+   "Leave beat 3 thin where the snare hits."
+  ],
+  "sound": [
+   "The 808 is the loudest element and carries the sub; saturate it so its pitch is audible on a phone.",
+   "Dark and wide: low-pass the melody around 6 kHz, plate and a dotted-eighth ping-pong delay; a quiet low-passed pad underneath."
+  ],
+  "mix": [
+   "808 loudest, then snare and clap, then kick 3 dB under the 808. Hats 6 to 7 dB under the snare.",
+   "Melody 4 dB under the snare. No glue compressor on the master: the 808 would pump everything."
+  ],
+  "avoid": [
+   "Long ringing bells that smear into a drone; busy melodies with no repetition; hats at one velocity.",
+   "A kick on every 808 note; four-on-the-floor; bright supersaws."
+  ]
+ }
+}

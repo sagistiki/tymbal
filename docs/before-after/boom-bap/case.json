@@ -1,0 +1,7 @@
+{
+ "order": 2,
+ "title": "A boom-bap beat",
+ "prompt": "Make me a hip-hop beat, boom-bap style, about 20 seconds.",
+ "without": {"audio": "beat.mp3", "script": "make_beat.py"},
+ "with": {"audio": "gm_boom_bap.mp3", "script": "gm_boom_bap.py"}
+}

@@ -1,0 +1,111 @@
+{
+ "id": "keys_modern_pluck",
+ "kind": "sub",
+ "role": "keys",
+ "title": "Supersaw pluck",
+ "params": {
+  "osc1": "saw",
+  "osc2": "saw",
+  "osc2_lv": 0.4,
+  "osc2_semi": 12,
+  "unison": 5,
+  "detune": 20,
+  "spread": 1.0,
+  "filt": "svf",
+  "cutoff": 900,
+  "res": 0.12,
+  "env_amt": 4.5,
+  "keytrack": 0.5,
+  "vel_env": 0.5,
+  "fa": 0.002,
+  "fd": 0.18,
+  "fs": 0.0,
+  "fr": 0.3,
+  "aa": 0.002,
+  "ad": 0.45,
+  "as_": 0.0,
+  "ar": 0.5,
+  "hpf": 150.0,
+  "gain": 0.8
+ },
+ "chain": [
+  [
+   "delay",
+   {
+    "time_l": 0.225,
+    "time_r": 0.3,
+    "feedback": 0.3,
+    "lowpass": 5000,
+    "pingpong": true,
+    "mix": 0.2
+   }
+  ],
+  [
+   "hall",
+   {
+    "mix": 0.22
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Five detuned saws cut short by the filter, with echo and hall: the modern pop and future-bass pluck.",
+ "genres": [
+  "modern"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -48.2,
+  -45.9,
+  -42.3,
+  -40.7,
+  -34.8,
+  -15.7,
+  -10.7,
+  -7.8,
+  -7.1,
+  -7.8,
+  -10.4,
+  -12.4,
+  -9.8,
+  -14.8,
+  -15.7,
+  -15.9,
+  -19.7,
+  -22.2,
+  -23.9,
+  -26.3,
+  -29.1,
+  -32.1,
+  -36.6,
+  -41.9,
+  0.5,
+  1.3,
+  1.8,
+  1.3,
+  0.2,
+  0.2,
+  2.5,
+  -0.4,
+  0.9,
+  1.1,
+  5.2,
+  -14.3,
+  -25.5,
+  -36.4,
+  -49.0,
+  -58.9,
+  -34.64,
+  9.72,
+  -1.74
+ ],
+ "title_he": "פלאק סופרסו",
+ "character_he": "חמישה מסורים שנחתכים מהר, עם אקו ואולם",
+ "audition": {
+  "dur": 0.3,
+  "phrase": "keys",
+  "room": 0.12
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "id": "keys_ks_harp_v2",
+ "kind": "ks",
+ "role": "keys",
+ "title": "Harp / steel string",
+ "params": {
+  "t60": 5.5,
+  "bright": 0.45,
+  "pick": 0.3,
+  "hard": 0.6,
+  "body": [
+   [
+    180,
+    1.2,
+    2.5
+   ]
+  ],
+  "ring": 3.5,
+  "exc": "pluck",
+  "pluck_noise": 1.8
+ },
+ "chain": [
+  [
+   "highshelf",
+   {
+    "f0": 5000.0,
+    "q": 0.7,
+    "gain_db": -3.0
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Soft, round harp string plucked near the middle; long ring without the sharp edge.",
+ "genres": [],
+ "round": 2,
+ "note": "",
+ "supersedes": "keys_ks_harp",
+ "source": "",
+ "fingerprint": [
+  -49.1,
+  -46.8,
+  -45.2,
+  -42.7,
+  -38.3,
+  -11.6,
+  -4.8,
+  -7.6,
+  -6.1,
+  -11.1,
+  -15.4,
+  -20.3,
+  -17.6,
+  -20.5,
+  -19.9,
+  -21.0,
+  -22.4,
+  -24.8,
+  -25.9,
+  -27.5,
+  -30.5,
+  -32.1,
+  -32.8,
+  -33.5,
+  1.9,
+  0.6,
+  -0.9,
+  -0.4,
+  3.2,
+  2.4,
+  1.1,
+  2.5,
+  6.0,
+  -1.9,
+  -10.6,
+  -18.8,
+  -27.1,
+  -35.0,
+  -44.3,
+  -54.7,
+  -26.91,
+  0.12,
+  0.0
+ ],
+ "title_he": "נבל / מיתר פלדה",
+ "character_he": "מידול פיזיקלי · מיתר · מיתר בהיר עם דעיכה ארוכה",
+ "audition": {
+  "phrase": "keys",
+  "extra": 2,
+  "room": 0.12
+ }
+}

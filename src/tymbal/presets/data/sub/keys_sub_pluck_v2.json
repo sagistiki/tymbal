@@ -1,0 +1,116 @@
+{
+ "id": "keys_sub_pluck_v2",
+ "kind": "sub",
+ "role": "keys",
+ "title": "Analog pluck",
+ "params": {
+  "osc1": "saw",
+  "osc2": "pulse",
+  "osc2_lv": 0.6,
+  "osc2_semi": 12,
+  "osc2_cents": 9,
+  "pw": 0.4,
+  "unison": 3,
+  "detune": 15,
+  "spread": 0.7,
+  "filt": "ladder",
+  "cutoff": 900,
+  "res": 0.45,
+  "drive": 0.75,
+  "env_amt": 5.0,
+  "keytrack": 0.5,
+  "vel_env": 0.7,
+  "fa": 0.001,
+  "fd": 0.17,
+  "fs": 0.0,
+  "fr": 0.22,
+  "aa": 0.001,
+  "ad": 0.55,
+  "as_": 0.0,
+  "ar": 0.35
+ },
+ "chain": [
+  [
+   "saturate",
+   {
+    "drive_db": 6.0,
+    "kind": "tube"
+   }
+  ],
+  [
+   "peak",
+   {
+    "f0": 2600.0,
+    "q": 0.9,
+    "gain_db": 4.0
+   }
+  ],
+  [
+   "chorus",
+   {
+    "rate": 0.7,
+    "depth_ms": 2.0,
+    "mix": 0.25
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Resonant, biting analog pluck: three detuned voices, driven filter, a touch of tube and chorus.",
+ "genres": [],
+ "round": 2,
+ "note": "",
+ "supersedes": "keys_sub_pluck",
+ "source": "",
+ "fingerprint": [
+  -42.6,
+  -37.7,
+  -34.7,
+  -34.9,
+  -31.1,
+  -16.4,
+  -12.0,
+  -12.1,
+  -8.3,
+  -8.3,
+  -6.8,
+  -10.5,
+  -10.1,
+  -14.9,
+  -14.9,
+  -14.4,
+  -15.6,
+  -17.7,
+  -21.9,
+  -24.3,
+  -27.7,
+  -30.7,
+  -34.9,
+  -38.4,
+  2.1,
+  -0.5,
+  -3.0,
+  0.2,
+  1.0,
+  -1.9,
+  -0.4,
+  -0.0,
+  2.4,
+  0.2,
+  -2.8,
+  0.0,
+  4.6,
+  -0.4,
+  -29.5,
+  -57.3,
+  -26.92,
+  9.61,
+  -0.09
+ ],
+ "title_he": "פלאק אנלוגי",
+ "character_he": "חיסורי · מסור + פולס באוקטבה, מעטפת פילטר קצרה",
+ "audition": {
+  "phrase": "keys",
+  "dur": 0.3,
+  "room": 0.12
+ }
+}

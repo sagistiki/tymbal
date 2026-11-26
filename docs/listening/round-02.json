@@ -1,0 +1,123 @@
+{
+ "round": 2,
+ "date": "2026-11-26",
+ "rated_by": "Sagi",
+ "note": "All 23 were marked good. bass_wt_reese_v2 carries the note to keep version 1, so it is stored as rejected and the round-1 reese stays approved.",
+ "clips": [
+  {
+   "id": "perc_cowbell_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_fm_bell_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_fm_epiano_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "lead_fm_brass_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_fm_glass_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_chorus_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_closed_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_boom_bap_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_soft_acoustic_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_techno_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_ks_muted_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_ks_harp_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_ks_nylon_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cine_bell_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_rim_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_boom_bap_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_tight_techno_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_trap_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_sub_pluck_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "lead_sub_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cine_taiko_v2",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_wt_reese_v2",
+   "rating": "good",
+   "note": "פחות דיסטורשן תשמור את גרסה 1 וזהו"
+  },
+  {
+   "id": "keys_wt_digital_v2",
+   "rating": "good",
+   "note": ""
+  }
+ ]
+}

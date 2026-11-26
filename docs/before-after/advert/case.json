@@ -1,0 +1,7 @@
+{
+ "order": 1,
+ "title": "A dramatic bed for a 30-second advert",
+ "prompt": "I made a 30-second advert. Make dramatic background music for it.",
+ "without": {"audio": "music.mp3", "script": "make_music.py"},
+ "with": {"audio": "advert_drama.mp3", "script": "advert_drama.py"}
+}

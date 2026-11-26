@@ -1,0 +1,51 @@
+{
+ "title": "Boom-bap",
+ "bpm": [82, 90, 98],
+ "swing": 0.58,
+ "kit": {
+  "kick": {"preset": "kick_boom_bap_v2", "level": -15.5, "vel": 0.95, "humanize": [0.0, 0.06]},
+  "snare": {"preset": "snare_boom_bap_v2", "level": -15.0, "late": 0.010, "vel": 0.95, "humanize": [0.0, 0.05], "fx": [["plate", {"decay": 0.35, "mix": 0.1, "tail": 0.3}]]},
+  "ghost": {"preset": "snare_boom_bap_v2", "level": -27.0, "late": 0.012, "vel": 0.6},
+  "hat": {"preset": "hat_closed_v2", "level": -23.0, "vel": 0.75, "humanize": [0.06, 0.2]},
+  "open_hat": {"preset": "hat_open", "level": -24.0, "vel": 0.7},
+  "rim": {"preset": "snare_rim_v2", "level": -24.0, "late": 0.008}
+ },
+ "palette": {
+  "bass": {"presets": ["bass_sub_moog", "bass_ks_muted_v2", "bass_fm"], "level": -18.0, "line": true, "glide": 0.015, "duck": ["kick", 3.5]},
+  "keys": {"presets": ["keys_fm_epiano_v2", "keys_modal_vibes", "keys_ks_nylon_v2"], "level": -19.0, "fx": [["lowpass", {"fc": 5200, "order": 2}], ["saturate", {"drive_db": 5, "kind": "tape"}], ["room", {"mix": 0.18}]]},
+  "pad": {"presets": ["pad_sub_strings", "pad_wt_evolving"], "level": -26.0, "fx": [["lowpass", {"fc": 3500, "order": 2}]]},
+  "lead": {"presets": ["keys_modal_vibes", "lead_fm_brass_v2", "keys_modal_kalimba"], "level": -21.0, "fx": [["room", {"mix": 0.2}]]}
+ },
+ "buses": {"drums": [["sp1200", {"drive_db": 5.0, "mix": 0.38}], ["compress", {"threshold": -16, "ratio": 3.0, "attack": 0.02, "release": 0.12, "makeup": 2.5}]]},
+ "master": {"target_lufs": -14.0, "glue": true},
+ "targets": {"bands": {"sub": [8, 45], "bass": [25, 62], "mid": [10, 42], "presence": [1.5, 14], "air": [0.8, 10]}},
+ "arrangement": [["intro", 2], ["verse", 8], ["hook", 8], ["verse", 8], ["hook", 8], ["outro", 2]],
+ "rules": {
+  "rhythm": [
+   "Kick on beat 1, then syncopated: the last sixteenth of beat 2 and the and-of-3 (steps 7 and 10, counting from 0) are the home positions. Never four on the floor.",
+   "Snare on 2 and 4, played about 10 ms late. Add one or two ghost snares per bar at a quarter of the level, on off-sixteenths.",
+   "Hats in eighths with swing 56 to 62 percent and uneven velocities; vary the last beat of every second or fourth bar.",
+   "Change the kick pattern every bar or two; a loop that repeats one bar unchanged sounds programmed."
+  ],
+  "harmony": [
+   "Minor keys with seventh and ninth chords: i9, bVImaj7, iv9, V7 with a sharp ninth. One chord per bar or per two bars.",
+   "Voice chords in the octave below middle C up to the one above, without the root: the bass has it."
+  ],
+  "melody": [
+   "Chop the chords: short stabs with rests between them, not held pads. Silence is part of the groove.",
+   "A top line answers the chords in the gaps: two to four notes from the minor pentatonic, every second bar."
+  ],
+  "sound": [
+   "Drums sound sampled: short, mid-heavy, through tape and 12-bit grit on the drum bus.",
+   "Keys are dull and warm: low-pass around 5 kHz, tape saturation, a small room. No bright digital pads."
+  ],
+  "mix": [
+   "Kick and snare are the loudest things, about equal. The bass sits 2 to 3 dB under the kick and ducks 3 dB when it hits.",
+   "Hats 8 dB under the snare. Keys 4 dB under the snare. Keep most energy below 250 Hz but leave the snare its crack at 3 to 4 kHz."
+  ],
+  "avoid": [
+   "Long snares, long reverbs, clean modern kicks, straight sixteenth hats.",
+   "Chords held for the whole bar under everything; trap-style hat rolls."
+  ]
+ }
+}

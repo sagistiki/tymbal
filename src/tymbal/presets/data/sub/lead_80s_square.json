@@ -1,0 +1,113 @@
+{
+ "id": "lead_80s_square",
+ "kind": "sub",
+ "role": "lead",
+ "title": "Square lead",
+ "params": {
+  "osc1": "pulse",
+  "pw": 0.5,
+  "pwm": 0.15,
+  "pwm_rate": 0.8,
+  "sub_lv": 0.2,
+  "filt": "ladder",
+  "cutoff": 1800,
+  "res": 0.2,
+  "drive": 0.3,
+  "env_amt": 1.2,
+  "keytrack": 0.5,
+  "fa": 0.004,
+  "fd": 0.4,
+  "fs": 0.6,
+  "fr": 0.2,
+  "aa": 0.004,
+  "ad": 0.4,
+  "as_": 0.9,
+  "ar": 0.15,
+  "vib": 0.2,
+  "vib_rate": 5.4,
+  "vib_delay": 0.3
+ },
+ "chain": [
+  [
+   "chorus",
+   {
+    "rate": 0.5,
+    "depth_ms": 1.8,
+    "mix": 0.2
+   }
+  ],
+  [
+   "delay",
+   {
+    "time_l": 0.3,
+    "time_r": 0.45,
+    "feedback": 0.28,
+    "lowpass": 3000,
+    "mix": 0.2
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Hollow square lead with slow pulse-width movement, vibrato and echo.",
+ "genres": [
+  "80s",
+  "synthwave"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -57.8,
+  -23.0,
+  -20.9,
+  -18.9,
+  -7.3,
+  -3.6,
+  -9.6,
+  -9.6,
+  -13.8,
+  -14.6,
+  -16.1,
+  -16.7,
+  -20.6,
+  -25.6,
+  -32.5,
+  -39.6,
+  -48.1,
+  -59.5,
+  -60.0,
+  2.1,
+  1.4,
+  1.8,
+  1.4,
+  1.2,
+  1.6,
+  1.8,
+  0.9,
+  1.9,
+  0.8,
+  0.7,
+  -1.5,
+  -22.6,
+  -36.0,
+  -53.9,
+  -60.0,
+  -16.45,
+  1.97,
+  0.31
+ ],
+ "title_he": "ליד ריבועי",
+ "character_he": "ריבוע חלול עם PWM, ויברטו ואקו",
+ "audition": {
+  "mode": "line",
+  "glide": 0.03,
+  "phrase": "lead",
+  "room": 0.12
+ }
+}

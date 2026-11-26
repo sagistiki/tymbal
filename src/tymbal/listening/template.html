@@ -1,0 +1,404 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column of channel strips; each strip = play, name, waveform, verdict. */
+:root {
+  --bg: #f2f4f8; --surface: #ffffff; --surface-2: #e9edf3; --line: #d5dbe5;
+  --ink: #141a24; --ink-2: #56607a; --ink-3: #8a93a8;
+  --accent: #2b55e6; --accent-ink: #ffffff; --wave: #b9c2d3;
+  --good: #128a52; --good-bg: #dff4ea; --mid: #a86a00; --mid-bg: #fbeed2; --bad: #c2362f; --bad-bg: #fbe2e0;
+  --sans: "IBM Plex Sans Hebrew", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1219; --surface: #171c26; --surface-2: #1f2633; --line: #2b3444;
+    --ink: #e9edf5; --ink-2: #a3adc2; --ink-3: #6f7a91;
+    --accent: #7e9bff; --accent-ink: #0b1020; --wave: #3c475c;
+    --good: #4fd18f; --good-bg: #123524; --mid: #f0b54a; --mid-bg: #3a2c0d; --bad: #ff7f76; --bad-bg: #40181a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1219; --surface: #171c26; --surface-2: #1f2633; --line: #2b3444;
+  --ink: #e9edf5; --ink-2: #a3adc2; --ink-3: #6f7a91;
+  --accent: #7e9bff; --accent-ink: #0b1020; --wave: #3c475c;
+  --good: #4fd18f; --good-bg: #123524; --mid: #f0b54a; --mid-bg: #3a2c0d; --bad: #ff7f76; --bad-bg: #40181a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 28px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: 30px; font-weight: 700; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { color: var(--ink-2); max-width: 60ch; margin: 8px 0 0; }
+.rules { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding: 0; list-style: none;
+  font-size: 13px; color: var(--ink-2); }
+.rules li::before { content: "·"; margin-inline-end: 8px; color: var(--ink-3); }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  margin-top: 22px; padding-block: 10px; border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.meter { flex: 1 1 180px; min-width: 0; display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.meter .track { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; display: flex; }
+.meter .track i { display: block; height: 100%; }
+.meter .g { background: var(--good); } .meter .m { background: var(--mid); } .meter .b { background: var(--bad); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink-2); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip b { font-family: var(--mono); font-weight: 500; margin-inline-start: 5px; opacity: .75; unicode-bidi: isolate; }
+.save { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.save[data-s="err"] { color: var(--bad); }
+.ghost { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); cursor: pointer; }
+
+section { margin-top: 34px; }
+h2 { font-size: 19px; font-weight: 600; margin: 0; display: flex; align-items: baseline; gap: 10px; }
+h2 small { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.note { color: var(--ink-2); margin: 2px 0 12px; font-size: 14px; }
+.strips { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.strip { display: grid; grid-template-columns: 44px minmax(0, 1.05fr) minmax(0, 1.2fr) auto; gap: 6px 14px; align-items: center;
+  padding: 12px 14px; border-top: 1px solid var(--line); }
+.strip:first-child { border-top: 0; }
+.strip[data-r="good"] { box-shadow: inset -3px 0 0 var(--good); }
+.strip[data-r="mid"] { box-shadow: inset -3px 0 0 var(--mid); }
+.strip[data-r="bad"] { box-shadow: inset -3px 0 0 var(--bad); }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.strip.on .play { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.who { min-width: 0; }
+.who .t { font-weight: 600; font-size: 15px; }
+.who .e { font-size: 12.5px; font-weight: 500; color: var(--accent); display: block; }
+.who .d { font-size: 13px; color: var(--ink-2); display: block; }
+.mid { min-width: 0; display: flex; flex-direction: column; gap: 4px; direction: ltr; }
+canvas.wave { width: 100%; height: 40px; display: block; cursor: pointer; touch-action: none; }
+.meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+  font-variant-numeric: tabular-nums; }
+.ab { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; direction: rtl; }
+.ab button { font: inherit; font-family: var(--sans); font-size: 12px; padding: 1px 9px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.ab button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.verdict { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.verdict button { font: inherit; font-size: 13px; min-width: 52px; padding: 8px 10px; border: 0; border-inline-start: 1px solid var(--line);
+  background: transparent; color: var(--ink-2); cursor: pointer; }
+.verdict button:first-child { border-inline-start: 0; }
+.verdict button[data-v="good"][aria-pressed="true"] { background: var(--good-bg); color: var(--good); font-weight: 600; }
+.verdict button[data-v="mid"][aria-pressed="true"] { background: var(--mid-bg); color: var(--mid); font-weight: 600; }
+.verdict button[data-v="bad"][aria-pressed="true"] { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+.remark { grid-column: 2 / -1; }
+.remark input { width: 100%; font: inherit; font-size: 13.5px; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); }
+.remark input::placeholder { color: var(--ink-3); }
+.remark .prev { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.empty { padding: 18px; color: var(--ink-3); font-size: 14px; }
+.out { margin-top: 12px; width: 100%; min-height: 160px; font-family: var(--mono); font-size: 12px; padding: 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); direction: rtl; }
+@media (max-width: 720px) {
+  h1 { font-size: 24px; }
+  .strip { grid-template-columns: 44px minmax(0, 1fr); }
+  .mid, .verdict, .remark { grid-column: 1 / -1; }
+  .verdict { display: flex; } .verdict button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap" dir="rtl" lang="he">
+  <header>
+    <h1>__TITLE__</h1>
+    <p class="lede">כל הסאונדים כאן נוצרו מקוד, בלי דגימות. הקשב, סמן לכל אחד טוב, בערך או לא, וכתוב מה מפריע. מה שלא עובר אותך לא נכנס לספרייה.</p>
+    <ul class="rules">
+      <li>48kHz · סטריאו</li>
+      <li>עוצמה שווה בכל קטגוריה (LUFS)</li>
+      <li>אותו משפט מוזיקלי לכל כלי באותה קטגוריה</li>
+      <li>עדיף אוזניות או מוניטורים</li>
+    </ul>
+  </header>
+
+  <div class="bar">
+    <div class="meter" aria-live="polite"><span id="count" dir="ltr">0 / 0</span><div class="track"><i class="g" id="pg"></i><i class="m" id="pm"></i><i class="b" id="pb"></i></div></div>
+    <div class="chips" id="chips"></div>
+    <span class="save" id="save">טוען שמירה…</span>
+    <button class="ghost" id="copy" type="button">העתק סיכום</button>
+    <button class="ghost" id="export" type="button" hidden>הורד סימונים</button>
+  </div>
+
+  <main id="main"></main>
+  <textarea class="out" id="out" hidden readonly aria-label="סיכום הסימונים"></textarea>
+</div>
+
+<script type="application/json" id="manifest">__MANIFEST__</script>
+<script type="application/json" id="sections">__SECTIONS__</script>
+<script>
+(() => {
+  const CLIPS = JSON.parse(document.getElementById('manifest').textContent);
+  const SECTIONS = JSON.parse(document.getElementById('sections').textContent);
+  const byId = Object.fromEntries(CLIPS.map(c => [c.id, c]));
+  const LABEL = { good: 'טוב', mid: 'בערך', bad: 'לא' };
+  const state = {};            // id -> {r, note}
+  const rows = {};             // id -> DOM refs
+  let filter = 'all';
+  let db = null, local = false;
+  const LS = 'tymbal-listening-' + document.title;
+
+  const $ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const fmt = s => { const m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+  const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+
+  /* ---------- audio ---------- */
+  const audio = {};            // key -> HTMLAudioElement
+  let cur = null;              // {id, key}
+  let raf = 0;
+  const blobs = {};            // key -> object URL once the file is in memory (always seekable)
+  function prefetch(id, dry) {
+    const key = id + (dry ? '_alt' : '');
+    if (key in blobs || audio[key]) return;
+    blobs[key] = '';
+    fetch('audio/' + key + '.mp3').then(r => r.ok ? r.blob() : Promise.reject(r.status))
+      .then(b => { blobs[key] = URL.createObjectURL(b); if (!audio[key]) el(id, dry); })
+      .catch(() => { delete blobs[key]; });
+  }
+  function el(id, dry) {
+    const key = id + (dry ? '_alt' : '');
+    if (!audio[key]) {
+      const a = new Audio();
+      a.preload = 'auto';
+      a.src = blobs[key] || ('audio/' + key + '.mp3');
+      a.addEventListener('ended', () => { if (cur && cur.key === key) stop(); });
+      a.addEventListener('error', () => { if (cur && cur.key === key) { stop(); rows[id].time.textContent = 'הקובץ לא נטען'; } });
+      audio[key] = a;
+    }
+    return audio[key];
+  }
+  function stop() {
+    if (!cur) return;
+    audio[cur.key].pause();
+    const r = rows[cur.id];
+    r.root.classList.remove('on'); r.play.innerHTML = ICON_PLAY; r.play.setAttribute('aria-label', 'נגן');
+    cancelAnimationFrame(raf); cur = null;
+  }
+  function start(id, at) {
+    const r = rows[id];
+    const dry = r.ab === 'alt';
+    if (cur && cur.id !== id) { const prev = cur.id, pk = cur.key; stop(); try { audio[pk].currentTime = 0; } catch (e) {} draw(prev, 0); rows[prev].time.textContent = fmt(byId[prev].dur); }
+    else if (cur) audio[cur.key].pause();
+    const a = el(id, dry);
+    if (at != null) {
+      // a seek only lands once that part of the file is seekable; stay muted until it does
+      const EV = ['loadedmetadata', 'loadeddata', 'progress', 'canplay', 'canplaythrough', 'durationchange'];
+      const can = () => at <= 0.05 || (a.seekable.length && a.seekable.end(a.seekable.length - 1) >= at - 0.05);
+      const go = () => { if (!can()) return false; try { a.currentTime = at; } catch (e) {} a.muted = false; EV.forEach(e => a.removeEventListener(e, go)); return true; };
+      if (!go()) {
+        a.muted = true; EV.forEach(e => a.addEventListener(e, go));
+        const key = id + (dry ? '_alt' : '');
+        // the stream is not seekable yet: pull the whole file into memory and seek there
+        fetch('audio/' + key + '.mp3').then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => {
+          if (!cur || cur.key !== key || !a.muted) return;
+          EV.forEach(e => a.removeEventListener(e, go));
+          a.addEventListener('loadedmetadata', () => { try { a.currentTime = at; } catch (e) {} a.muted = false; a.play().catch(() => {}); }, { once: true });
+          a.src = URL.createObjectURL(b);
+        }).catch(() => {});
+        setTimeout(() => { a.muted = false; EV.forEach(e => a.removeEventListener(e, go)); }, 2500);
+      }
+    } else a.muted = false;
+    if (byId[id].alt) el(id, !dry);   // warm the other side so the switch is instant
+    cur = { id, key: id + (dry ? '_alt' : '') };
+    r.root.classList.add('on'); r.play.innerHTML = ICON_PAUSE; r.play.setAttribute('aria-label', 'עצור');
+    a.play().catch(() => { stop(); r.time.textContent = 'לחץ שוב לניגון'; });
+    cancelAnimationFrame(raf);
+    const tick = () => { if (!cur || cur.id !== id) return; const t = a.currentTime; draw(id, t / (a.duration || byId[id].dur)); r.time.textContent = fmt(t) + ' / ' + fmt(byId[id].dur); raf = requestAnimationFrame(tick); };
+    tick();
+  }
+  function pos(id) { const k = cur && cur.id === id ? cur.key : null; return k ? audio[k].currentTime : 0; }
+
+  function draw(id, frac) {
+    const r = rows[id], c = r.canvas, clip = byId[id];
+    const w = c.clientWidth, h = c.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (!w) return;
+    if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const n = clip.peaks.length, bw = w / n, played = css('--accent'), rest = css('--wave');
+    for (let i = 0; i < n; i++) {
+      const v = Math.max(0.04, Math.pow(clip.peaks[i], 0.7)) * (h - 2);
+      g.fillStyle = (i + 0.5) / n <= frac ? played : rest;
+      g.fillRect(i * bw + 0.5, (h - v) / 2, Math.max(1, bw - 1), v);
+    }
+    r.frac = frac;
+  }
+
+  /* ---------- persistence ---------- */
+  const saveEl = document.getElementById('save');
+  const setSave = (s, t) => { saveEl.dataset.s = s; saveEl.textContent = t; };
+  const queue = {};            // id -> promise chain
+  let pendingWrites = 0;
+  function persist(id) {
+    const s = state[id] || {};
+    try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+    if (!db) { if (local) setSave('local', 'נשמר בדפדפן הזה בלבד'); return; }
+    const body = { r: s.r || '', note: s.note || '', at: Date.now() };
+    pendingWrites++; setSave('busy', 'שומר…');
+    queue[id] = (queue[id] || Promise.resolve()).then(() => {
+      const ref = db.doc('ratings/' + id);
+      return (body.r || body.note) ? ref.set(body) : ref.delete();
+    }).then(() => { if (--pendingWrites === 0) setSave('ok', 'נשמר'); })
+      .catch(e => { pendingWrites--; setSave('err', e && e.code === 'invalid_argument' ? 'אין הרשאת כתיבה' : 'השמירה נכשלה, נסה שוב'); });
+  }
+  function loadLocal() {
+    try { const v = JSON.parse(localStorage.getItem(LS) || '{}'); if (v && typeof v === 'object') for (const k in v) if (byId[k]) state[k] = { r: String(v[k].r || ''), note: String(v[k].note || '') }; } catch (e) {}
+  }
+  function connect() {
+    const use = window.claude && window.claude.use;
+    if (!use) { local = true; setSave('local', 'נשמר בדפדפן הזה בלבד'); document.getElementById('export').hidden = false; return; }
+    const timer = setTimeout(() => { if (!db) setSave('local', 'השמירה עוד לא מחוברת'); }, 10000);
+    window.claude.use('db').then(d => {
+      if (!d) { clearTimeout(timer); local = true; setSave('local', 'נשמר בדפדפן הזה בלבד'); return; }
+      db = d;
+      d.collection('ratings').onSnapshot(snap => {
+        if (!snap.metadata.fromCache) { clearTimeout(timer); if (!pendingWrites) setSave('ok', 'נשמר'); }
+        const seen = new Set();
+        snap.docs.forEach(doc => {
+          const v = doc.data() || {}; if (!byId[doc.id]) return; seen.add(doc.id);
+          state[doc.id] = { r: LABEL[v.r] ? v.r : '', note: typeof v.note === 'string' ? v.note.slice(0, 500) : '' };
+        });
+        if (!snap.metadata.fromCache && !pendingWrites) for (const k in state) if (!seen.has(k)) delete state[k];
+        CLIPS.forEach(c => paint(c.id)); summary();
+      }, e => { clearTimeout(timer); db = null; local = true; setSave('err', 'השמירה התנתקה; ממשיך מקומית'); });
+    });
+  }
+
+  /* ---------- rows ---------- */
+  function paint(id) {
+    const r = rows[id], s = state[id] || {};
+    r.root.dataset.r = s.r || '';
+    r.verdict.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === s.r)));
+    if (document.activeElement !== r.input) r.input.value = s.note || '';
+    const show = filter === 'all' || (filter === 'none' ? !s.r : s.r === filter);
+    r.root.hidden = !show;
+  }
+  function summary() {
+    const n = { good: 0, mid: 0, bad: 0 };
+    CLIPS.forEach(c => { const v = (state[c.id] || {}).r; if (n[v] != null) n[v]++; });
+    const done = n.good + n.mid + n.bad, total = CLIPS.length;
+    document.getElementById('count').textContent = done + ' / ' + total;
+    document.getElementById('pg').style.width = (100 * n.good / total) + '%';
+    document.getElementById('pm').style.width = (100 * n.mid / total) + '%';
+    document.getElementById('pb').style.width = (100 * n.bad / total) + '%';
+    const counts = { all: total, none: total - done, good: n.good, mid: n.mid, bad: n.bad };
+    document.querySelectorAll('.chip').forEach(ch => { ch.querySelector('b').textContent = counts[ch.dataset.f]; ch.setAttribute('aria-pressed', String(ch.dataset.f === filter)); });
+    document.querySelectorAll('section').forEach(sec => {
+      const any = [...sec.querySelectorAll('.strip')].some(x => !x.hidden);
+      sec.querySelector('.empty').hidden = any; sec.querySelector('.strips').hidden = !any;
+    });
+  }
+  let noteTimers = {};
+  function build() {
+    const main = document.getElementById('main');
+    SECTIONS.forEach(sec => {
+      const list = CLIPS.filter(c => c.section === sec.id);
+      if (!list.length) return;
+      const s = $('section');
+      const h = $('h2', null, sec.title); h.appendChild($('small', null, list.length + ' קטעים')); s.appendChild(h);
+      s.appendChild($('p', 'note', sec.note));
+      const box = $('div', 'strips');
+      list.forEach(c => {
+        const root = $('div', 'strip');
+        const play = $('button', 'play'); play.type = 'button'; play.innerHTML = ICON_PLAY; play.setAttribute('aria-label', 'נגן'); play.id = 'play-' + c.id;
+        const who = $('div', 'who'); who.appendChild($('span', 't', c.title)); who.appendChild($('span', 'e', c.engine)); who.appendChild($('span', 'd', c.desc));
+        const mid = $('div', 'mid');
+        const canvas = $('canvas', 'wave'); canvas.tabIndex = 0; canvas.setAttribute('role', 'slider'); canvas.setAttribute('aria-label', 'מיקום בקטע');
+        const meta = $('div', 'meta');
+        const time = $('span', null, fmt(c.dur));
+        const right = $('span');
+        let ab = null;
+        if (c.alt) {
+          ab = $('span', 'ab');
+          [['main', (c.labels || [])[0] || 'רטוב'], ['alt', (c.labels || [])[1] || 'יבש']].forEach(([k, t]) => { const b = $('button', null, t); b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed', String(k === 'main')); ab.appendChild(b); });
+          right.appendChild(ab);
+        } else right.textContent = c.lufs.toFixed(1) + ' LUFS · ' + c.peak.toFixed(1) + ' dBTP';
+        meta.appendChild(time); meta.appendChild(right); mid.appendChild(canvas); mid.appendChild(meta);
+        const verdict = $('div', 'verdict'); verdict.setAttribute('role', 'group'); verdict.setAttribute('aria-label', 'הערכה');
+        ['good', 'mid', 'bad'].forEach(v => { const b = $('button', null, LABEL[v]); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', 'false'); verdict.appendChild(b); });
+        const remark = $('div', 'remark'); if (c.prev_note) remark.appendChild($('p', 'prev', 'ההערה שלך מהסבב הקודם: ' + c.prev_note)); const input = $('input'); input.type = 'text'; input.id = 'note-' + c.id; input.maxLength = 500; input.placeholder = 'מה מפריע או מה טוב כאן? (לא חובה)'; input.setAttribute('aria-label', 'הערה על ' + c.title); remark.appendChild(input);
+        root.append(play, who, mid, verdict, remark); box.appendChild(root);
+        const r = rows[c.id] = { root, play, canvas, time, verdict, input, ab: 'main', frac: 0 };
+
+        play.addEventListener('click', () => { if (cur && cur.id === c.id && !audio[cur.key].paused) stop(); else start(c.id, cur && cur.id === c.id ? undefined : null); });
+        const seek = ev => { const b = canvas.getBoundingClientRect(); const f = Math.min(1, Math.max(0, (ev.clientX - b.left) / b.width)); start(c.id, f * c.dur); };
+        canvas.addEventListener('pointerdown', seek);
+        canvas.addEventListener('keydown', ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); play.click(); } });
+        if (ab) ab.addEventListener('click', ev => {
+          const b = ev.target.closest('button'); if (!b || b.dataset.k === r.ab) return;
+          const playing = cur && cur.id === c.id && !audio[cur.key].paused, t = pos(c.id);
+          r.ab = b.dataset.k; ab.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          if (playing) start(c.id, t);
+        });
+        verdict.addEventListener('click', ev => {
+          const b = ev.target.closest('button'); if (!b) return;
+          const s0 = state[c.id] || (state[c.id] = { r: '', note: '' });
+          s0.r = s0.r === b.dataset.v ? '' : b.dataset.v;
+          paint(c.id); summary(); persist(c.id);
+        });
+        input.addEventListener('input', () => {
+          const s0 = state[c.id] || (state[c.id] = { r: '', note: '' }); s0.note = input.value;
+          clearTimeout(noteTimers[c.id]); noteTimers[c.id] = setTimeout(() => persist(c.id), 900);
+        });
+        input.addEventListener('blur', () => { if (noteTimers[c.id]) { clearTimeout(noteTimers[c.id]); noteTimers[c.id] = 0; persist(c.id); } });
+      });
+      s.appendChild(box);
+      const empty = $('div', 'empty', 'אין קטעים שמתאימים לסינון הזה.'); empty.hidden = true; s.appendChild(empty);
+      main.appendChild(s);
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const id = e.target.dataset.id; io.unobserve(e.target);
+        prefetch(id, false); if (byId[id].alt) prefetch(id, true);
+      }), { rootMargin: '500px 0px' });
+      CLIPS.forEach(c => { rows[c.id].root.dataset.id = c.id; io.observe(rows[c.id].root); });
+    }
+    const chips = document.getElementById('chips');
+    [['all', 'הכול'], ['none', 'לא סומנו'], ['good', 'טוב'], ['mid', 'בערך'], ['bad', 'לא']].forEach(([f, t]) => {
+      const b = $('button', 'chip', t); b.type = 'button'; b.dataset.f = f; b.appendChild($('b', null, '0'));
+      b.addEventListener('click', () => { filter = f; CLIPS.forEach(c => paint(c.id)); summary(); redraw(); });
+      chips.appendChild(b);
+    });
+  }
+  function redraw() { CLIPS.forEach(c => draw(c.id, rows[c.id].frac || 0)); }
+
+  document.getElementById('copy').addEventListener('click', () => {
+    const lines = [];
+    SECTIONS.forEach(sec => {
+      const list = CLIPS.filter(c => c.section === sec.id && state[c.id] && (state[c.id].r || state[c.id].note));
+      if (!list.length) return;
+      lines.push('## ' + sec.title);
+      list.forEach(c => lines.push('- ' + c.id + ' (' + c.title + '): ' + (LABEL[state[c.id].r] || 'בלי סימון') + (state[c.id].note ? ' | ' + state[c.id].note : '')));
+    });
+    const text = lines.join('\n') || 'עוד לא סומן כלום.';
+    const out = document.getElementById('out'); out.value = text; out.hidden = false;
+    const btn = document.getElementById('copy');
+    const ok = () => { btn.textContent = 'הועתק'; setTimeout(() => btn.textContent = 'העתק סיכום', 1600); };
+    const fallback = () => { out.focus(); out.select(); btn.textContent = 'סמן והעתק מהתיבה'; };
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+  });
+
+  document.getElementById('export').addEventListener('click', () => {
+    const rows = CLIPS.filter(c => state[c.id] && (state[c.id].r || state[c.id].note)).map(c => ({ id: c.id, rating: state[c.id].r || '', note: state[c.id].note || '' }));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ title: document.title, clips: rows }, null, 1)], { type: 'application/json' }));
+    a.download = 'ratings.json'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  build(); loadLocal(); CLIPS.forEach(c => paint(c.id)); summary();
+  requestAnimationFrame(redraw);
+  window.addEventListener('resize', redraw);
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  connect();
+})();
+</script>

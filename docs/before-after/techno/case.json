@@ -1,0 +1,7 @@
+{
+ "order": 4,
+ "title": "A dark techno intro",
+ "prompt": "Make me a dark techno track, about 30 seconds, for the intro of my DJ set.",
+ "without": {"audio": "techno.mp3", "script": "make_techno.py"},
+ "with": {"audio": "dark_intro.mp3", "script": "dark_intro.py"}
+}

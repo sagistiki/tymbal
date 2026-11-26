@@ -1,0 +1,78 @@
+{
+ "id": "fx_gated_reverb",
+ "kind": "fx",
+ "role": "fx",
+ "title": "Gated reverb",
+ "params": {},
+ "chain": [
+  [
+   "gated_reverb",
+   {
+    "decay": 0.8,
+    "hold": 0.22,
+    "mix": 0.55
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Big plate cut off by a gate after 220 ms.",
+ "genres": [
+  "80s",
+  "synthwave"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -48.2,
+  -49.7,
+  -34.7,
+  -32.1,
+  -30.5,
+  -26.9,
+  -5.9,
+  -6.8,
+  -11.8,
+  -12.2,
+  -23.2,
+  -25.5,
+  -22.0,
+  -22.7,
+  -19.8,
+  -16.6,
+  -14.2,
+  -12.4,
+  -12.0,
+  -12.6,
+  -13.5,
+  -15.0,
+  -16.5,
+  -17.7,
+  7.2,
+  2.1,
+  1.1,
+  -2.5,
+  -31.9,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  2.3,
+  4.7,
+  1.7,
+  0.0,
+  -9.9,
+  -50.8,
+  -60.0,
+  -27.35,
+  13.75,
+  0.0
+ ],
+ "title_he": "ריוורב גייטד",
+ "character_he": "פלייט גדול שנחתך בגייט אחרי 220 מ\"ש",
+ "audition": {
+  "phrase": "fx",
+  "source": "snare"
+ }
+}

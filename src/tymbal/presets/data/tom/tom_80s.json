@@ -1,0 +1,91 @@
+{
+ "id": "tom_80s",
+ "kind": "tom",
+ "role": "perc",
+ "title": "Electronic tom",
+ "params": {
+  "f0": 150.0,
+  "decay": 0.2,
+  "drop": 1.1
+ },
+ "chain": [
+  [
+   "gated_reverb",
+   {
+    "decay": 0.7,
+    "hold": 0.18,
+    "mix": 0.35
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Electronic tom with a long downward pitch sweep and a gated room.",
+ "genres": [
+  "80s",
+  "synthwave"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -46.9,
+  -41.5,
+  -36.4,
+  -34.5,
+  -12.7,
+  -7.8,
+  -5.2,
+  -5.0,
+  -10.0,
+  -13.5,
+  -21.2,
+  -23.7,
+  -27.1,
+  -29.9,
+  -33.5,
+  -37.3,
+  -38.2,
+  -38.3,
+  -39.3,
+  -40.6,
+  -41.5,
+  -43.0,
+  -43.3,
+  -45.0,
+  3.1,
+  1.3,
+  0.6,
+  0.2,
+  -2.0,
+  2.4,
+  0.9,
+  1.9,
+  3.3,
+  -2.6,
+  -0.2,
+  1.1,
+  -5.6,
+  -14.2,
+  -28.6,
+  -45.4,
+  -14.18,
+  7.41,
+  0.0
+ ],
+ "title_he": "טום אלקטרוני",
+ "character_he": "טום עם נפילת פיץ' ארוכה וחדר גייטד",
+ "audition": {
+  "phrase": "hits",
+  "pattern": "perc",
+  "total": 3.6,
+  "target": -20,
+  "vary": {
+   "f0": [
+    200.0,
+    150.0,
+    110.0
+   ]
+  }
+ }
+}

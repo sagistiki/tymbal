@@ -1,0 +1,13 @@
+{
+  "name": "tymbal",
+  "owner": { "name": "Sagi Stiki" },
+  "plugins": [
+    {
+      "name": "tymbal",
+      "source": "./",
+      "description": "A synth studio for coding agents: synths, drum machines and effects written in code, full tracks, and music fitted to video. No samples.",
+      "version": "0.1.0",
+      "category": "creative"
+    }
+  ]
+}

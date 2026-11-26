@@ -1,0 +1,108 @@
+{
+ "id": "lead_modern_saw",
+ "kind": "sub",
+ "role": "lead",
+ "title": "Supersaw lead",
+ "params": {
+  "osc1": "saw",
+  "unison": 5,
+  "detune": 18,
+  "spread": 0.8,
+  "filt": "svf",
+  "cutoff": 4200,
+  "res": 0.1,
+  "env_amt": 0.8,
+  "keytrack": 0.4,
+  "fa": 0.004,
+  "fd": 0.4,
+  "fs": 0.7,
+  "fr": 0.2,
+  "aa": 0.004,
+  "ad": 0.3,
+  "as_": 0.9,
+  "ar": 0.18,
+  "hpf": 200.0,
+  "vib": 0.12,
+  "gain": 0.8
+ },
+ "chain": [
+  [
+   "delay",
+   {
+    "time_l": 0.3,
+    "time_r": 0.45,
+    "feedback": 0.3,
+    "lowpass": 4500,
+    "mix": 0.2
+   }
+  ],
+  [
+   "hall",
+   {
+    "mix": 0.15
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Bright five-voice saw lead with glide, echo and hall.",
+ "genres": [
+  "modern"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -58.7,
+  -52.1,
+  -8.3,
+  -4.6,
+  -10.3,
+  -9.6,
+  -10.5,
+  -12.0,
+  -13.4,
+  -14.1,
+  -15.5,
+  -17.5,
+  -20.0,
+  -22.4,
+  -25.9,
+  -31.4,
+  -38.9,
+  1.2,
+  1.6,
+  0.5,
+  2.2,
+  1.2,
+  1.5,
+  2.0,
+  -0.1,
+  2.2,
+  1.6,
+  1.6,
+  -2.1,
+  -20.9,
+  -34.8,
+  -50.4,
+  -60.0,
+  -22.68,
+  8.22,
+  0.18
+ ],
+ "title_he": "ליד סופרסו",
+ "character_he": "ליד מסור בהיר של חמישה קולות",
+ "audition": {
+  "mode": "line",
+  "glide": 0.05,
+  "phrase": "lead",
+  "room": 0.12
+ }
+}

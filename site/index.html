@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tymbal · a synth studio for coding agents</title>
+<meta name="description" content="Tymbal gives your coding agent a synth studio: synths, drum machines and effects written in code, full tracks, and music fitted to video. No samples, no audio model, nothing to download.">
+<meta property="og:title" content="Tymbal · code that clicks">
+<meta property="og:description" content="A synth studio for coding agents. Every sound is code.">
+<meta property="og:image" content="https://sagistiki.github.io/tymbal/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --ink:#0A0A0C; --smoke:#1B1B21; --line:#2E2E38; --bone:#F3F2EC; --mist:#B9B8C4; --uv:#5B3DF5; --uv-soft:#8E78FF; --coral:#FF5340;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif; --text:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --gutter:clamp(16px,4vw,48px); --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--bone);font:17px/1.5 var(--text);overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4.2vw,48px)}
+h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
+.eyebrow{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--mist);max-width:52ch;margin-top:14px}
+section{padding-block:clamp(60px,9vw,120px);position:relative}
+.ico{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 14px var(--display);letter-spacing:.01em;text-decoration:none;padding:15px 22px;border-radius:999px;border:2px solid var(--bone);min-height:48px;transition:transform .15s ease,background .15s ease,color .15s ease}
+.btn:hover{transform:translateY(-2px)} .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.primary{background:var(--bone);color:var(--ink)} .btn.primary:hover{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.btn.ghost:hover{background:var(--bone);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- parallax ribs */
+.ribs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ribs svg{position:absolute;height:170vh;width:auto;top:-35vh;opacity:.5;will-change:transform;fill:none}
+.ribs .l1{left:-6vw;stroke:#17171d} .ribs .l2{right:-4vw;stroke:#1d1830} .ribs .l3{left:38vw;stroke:#141419}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 18px var(--display);letter-spacing:-.01em}
+.top nav{display:flex;gap:22px;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.top nav a{text-decoration:none;color:var(--mist);padding-block:8px} .top nav a:hover{color:var(--bone)}
+@media(max-width:700px){.top nav a:not(.keep){display:none}}
+
+/* ---------- hero */
+.hero{padding-block:clamp(32px,6vw,80px) clamp(56px,8vw,100px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,5.4vw,74px)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pad{position:relative;aspect-ratio:1/1;border-radius:28px;background:var(--uv);display:grid;place-items:center;overflow:hidden;max-width:440px;width:100%;justify-self:center;will-change:transform}
+.pad button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:100%}
+.pad svg{width:62%;height:auto;overflow:visible}
+.pad .tape{position:absolute;left:0;right:0;font:700 11px var(--mono);letter-spacing:.14em;color:var(--bone);display:flex;justify-content:space-between;padding:16px 20px;pointer-events:none}
+.pad .tape.t{top:0} .pad .tape.b{bottom:0}
+.pad .hint{position:absolute;bottom:44px;left:0;right:0;text-align:center;font:700 11px var(--mono);letter-spacing:.14em;color:var(--bone);opacity:.85;pointer-events:none}
+
+/* ---------- agents */
+.agents{padding-block:22px;border-block:1px solid var(--line);background:rgba(10,10,12,.7);backdrop-filter:blur(6px)}
+.agents .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.agents .label{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font:700 13px var(--display);padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.chips li.on{border-color:var(--uv-soft)}
+
+/* ---------- the idea */
+.idea{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.idea article{background:var(--smoke);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.badge{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:var(--uv);color:var(--bone)}
+.badge.c{background:var(--coral);color:var(--ink)} .badge.b{background:var(--bone);color:var(--ink)}
+.badge .ico{width:30px;height:30px}
+.idea h3{font-size:20px;font-weight:900}
+.idea p{color:var(--mist);font-size:16px}
+
+/* ---------- listen */
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:28px}
+.card{background:var(--smoke);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .meta{font:12px var(--mono);color:var(--mist)}
+.player{display:flex;align-items:center;gap:12px;min-width:0}
+.player button{all:unset;cursor:pointer;flex:none;width:48px;height:48px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center}
+.player button svg{width:16px;height:16px;fill:currentColor}
+.player.on button{background:var(--coral)}
+.player canvas{flex:1;min-width:0;height:48px;cursor:pointer}
+.pair{margin-top:26px}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+@media(max-width:760px){.ab{grid-template-columns:1fr}}
+.prompt{display:flex;gap:12px;align-items:flex-start;font:15px var(--mono);color:var(--bone)}
+.prompt .ico{width:22px;height:22px;color:var(--coral);margin-top:1px}
+.tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px;background:var(--line);color:var(--mist)}
+.tag.yes{background:var(--uv);color:var(--bone)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.code-link{font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist);padding-block:6px}
+.code-link:hover{color:var(--bone)}
+.sub{margin-top:clamp(56px,8vw,96px)}
+
+/* ---------- how: icon stepper */
+.stepper{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:32px}
+@media(max-width:760px){.stepper{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stepper button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--smoke);text-align:center;transition:border-color .15s,background .15s}
+.stepper button:hover{border-color:var(--mist)}
+.stepper button[aria-selected="true"]{background:var(--uv);border-color:var(--uv)}
+.stepper .n{font:700 11px var(--mono);letter-spacing:.1em;color:var(--mist)}
+.stepper button[aria-selected="true"] .n{color:var(--bone)}
+.stepper .t{font:900 14px var(--display)}
+.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,4vw,44px);align-items:center;margin-top:14px;background:var(--smoke);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);min-height:240px}
+@media(max-width:760px){.stage{grid-template-columns:1fr}}
+.stage h3{font-size:clamp(20px,2.4vw,28px);font-weight:900;margin-bottom:10px}
+.stage p{color:var(--mist)}
+pre{margin:0;font:13px/1.6 var(--mono);background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;color:var(--bone)}
+.stage img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.bubble{background:var(--ink);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:16px 18px;font-size:16px;max-width:36ch}
+.bubble.me{border-radius:16px 16px 4px 16px;background:var(--uv);border-color:var(--uv);margin-left:auto}
+.mini{display:flex;align-items:center;gap:12px;margin-top:12px}
+.mini span{width:40px;height:40px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;flex:none}
+.mini span svg{width:14px;height:14px;fill:currentColor}
+.mini i{flex:1;height:28px;background:repeating-linear-gradient(90deg,var(--coral) 0 3px,transparent 3px 6px);-webkit-mask:linear-gradient(90deg,#000 0 38%,#0006 38%);mask:linear-gradient(90deg,#000 0 38%,#0006 38%);border-radius:4px}
+
+/* ---------- tree */
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);margin-top:32px;align-items:start}
+@media(max-width:860px){.tree{grid-template-columns:1fr}}
+.branches{display:flex;flex-direction:column;gap:18px}
+.branch h3{display:flex;align-items:center;gap:10px;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-bottom:10px}
+.branch h3 .ico{width:20px;height:20px;color:var(--coral)}
+.leaves{display:flex;flex-wrap:wrap;gap:8px}
+.leaves button{all:unset;cursor:pointer;font:600 14px var(--text);padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);min-height:26px}
+.leaves button:hover{border-color:var(--mist)}
+.leaves button[aria-pressed="true"]{background:var(--uv);border-color:var(--uv)}
+.leaf-panel{position:sticky;top:24px;background:var(--smoke);border:1px solid var(--line);border-radius:20px;padding:26px;min-height:200px}
+.leaf-panel .path{font:12px var(--mono);color:var(--coral);overflow-wrap:anywhere}
+.leaf-panel h3{font:900 24px var(--display);margin:10px 0 12px}
+.leaf-panel p{color:var(--mist)}
+
+/* ---------- numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:32px}
+.num{border-top:3px solid var(--uv);padding-top:14px}
+.num b{display:block;font:900 clamp(34px,5vw,60px)/1 var(--display);font-variant-numeric:tabular-nums}
+.num span{font:13px var(--mono);color:var(--mist)}
+.num.zero{border-color:var(--coral)} .num.zero b{color:var(--coral)}
+
+/* ---------- install */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tabs button{all:unset;cursor:pointer;font:700 13px var(--display);padding:12px 16px;border-radius:999px;border:1.5px solid var(--line)}
+.tabs button[aria-selected="true"]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.panel{margin-top:14px}
+.panel p{color:var(--mist);margin-top:12px;font-size:15px}
+.copy{position:relative}
+.copy pre{padding-right:84px}
+.copy button{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;font:700 11px var(--mono);letter-spacing:.08em;padding:8px 10px;border-radius:6px;background:var(--line);color:var(--bone)}
+footer{border-top:1px solid var(--line);padding-block:34px;color:var(--mist);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.ribs svg,.pad{transform:none!important}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4l-3 16"/></symbol>
+  <symbol id="i-meter" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0M12 17l4-6M3 20.500h18"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6.500 10a5.500 5.500 0 0 1 11 0c0 3.200-3.200 4-3.200 7a3.200 3.200 0 0 1-6 1.600M10 10a2 2 0 0 1 4 0"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M6 3v7M6 14v7M12 3v3M12 10v11M18 3v10M18 17v4M3.500 12h5M9.500 8h5M15.500 15h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM6 8.500h5M10 12h7M6 15.500h4M14 15.500h4"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V11M8 20V5M12 20v-7M16 20V8M20 20v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12q2.500-9 5 0t5 0 5 0 5 0"/></symbol>
+  <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.700 3.600 3 8 3s8-1.300 8-3V8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-3-8z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-10 5"/></symbol>
+</svg>
+
+<div class="ribs" aria-hidden="true">
+  <svg class="l1" data-speed="0.10" viewBox="0 0 69 64" stroke-width="7"><path d="M8 6 Q20 32 8 58"/><path d="M21 6 Q33 32 21 58"/></svg>
+  <svg class="l2" data-speed="-0.16" viewBox="0 0 69 64" stroke-width="7"><path d="M43 6 Q31 32 43 58"/><path d="M55 6 Q67 32 55 58"/></svg>
+  <svg class="l3" data-speed="0.26" viewBox="0 0 69 64" stroke-width="4"><path d="M21 6 Q33 32 21 58"/><path d="M43 6 Q31 32 43 58"/></svg>
+</div>
+
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Tymbal">
+    <svg width="30" height="28" viewBox="0 0 69 64" fill="none" stroke="#F3F2EC" stroke-width="8" aria-hidden="true"><path d="M8 6 Q20 32 8 58"/><path d="M21 6 Q33 32 21 58"/><path d="M43 6 Q31 32 43 58" stroke="#FF5340"/><path d="M55 6 Q67 32 55 58"/></svg>
+    TYMBAL
+  </a>
+  <nav><a href="#listen">Listen</a><a href="#how">How</a><a href="#tree">Tree</a><a href="#install" class="keep">Install</a><a href="https://github.com/sagistiki/tymbal" class="keep">GitHub</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">A synth studio for coding agents</p>
+      <h1>Your agent on the machines. <em>Code that clicks.</em></h1>
+      <p class="lede">Ask for music. Your agent builds every sound from code, measures the mix, and plays it back in the chat.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/sagistiki/tymbal/archive/refs/heads/main.zip"><svg class="ico"><use href="#i-down"/></svg>Download</a>
+        <a class="btn ghost" href="https://github.com/sagistiki/tymbal"><svg class="ico"><use href="#i-git"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="pad" id="pad">
+      <div class="tape t"><span>IN · OUT · IN · OUT</span><span>48 KHZ</span></div>
+      <button id="mark" aria-label="Buckle the tymbal: plays a click">
+        <svg viewBox="0 0 69 64" fill="none" stroke="#F3F2EC" stroke-width="8" aria-hidden="true">
+          <path d="M8 6 Q20 32 8 58"/><path d="M21 6 Q33 32 21 58"/><path id="rib" d="M43 6 Q31 32 43 58" stroke="#FF5340"/><path d="M55 6 Q67 32 55 58"/>
+        </svg>
+      </button>
+      <div class="hint">PRESS IT</div>
+      <div class="tape b"><span>FOUR RIBS. ONE BUCKLES.</span><span>NO SAMPLES</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="agents">
+  <div class="wrap">
+    <span class="label">For the agent you already use</span>
+    <ul class="chips"><li class="on">Claude Code</li><li>Codex</li><li>Antigravity</li><li>Grok</li><li>Gemini CLI</li><li>Cursor</li><li>any Agent Skills reader</li></ul>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The idea</p>
+    <div class="idea">
+      <article><span class="badge"><svg class="ico"><use href="#i-code"/></svg></span><h3>Every sound is code</h3><p>Synths, drums and effects in Python. No samples, no audio model.</p></article>
+      <article><span class="badge c"><svg class="ico"><use href="#i-meter"/></svg></span><h3>It can't hear, so it measures</h3><p>Loudness, peaks and spectrum after every render, then it fixes the mix.</p></article>
+      <article><span class="badge b"><svg class="ico"><use href="#i-ear"/></svg></span><h3>Your ear decides</h3><p>A sound joins the library only after a person approves it.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="listen">
+  <div class="wrap">
+    <p class="eyebrow">Before and after</p>
+    <h2>Same words. Same model.</h2>
+    <p class="lede">First on its own, then with Tymbal. Nothing edited.</p>
+    <div id="compare"></div>
+    <h2 class="sub">Eight styles</h2>
+    <div class="tracks" id="tracks"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From a sentence to a player.</h2>
+    <div class="stepper" role="tablist" id="stepper"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="tree">
+  <div class="wrap">
+    <p class="eyebrow">The skill tree</p>
+    <h2>One trunk. Branches on demand.</h2>
+    <div class="tree">
+      <div class="branches" id="branches"></div>
+      <div class="leaf-panel" aria-live="polite"><div class="path" id="leaf-path"></div><h3 id="leaf-title"></h3><p id="leaf-text"></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What is inside</p>
+    <h2>Nothing borrowed.</h2>
+    <div class="nums" id="nums"></div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h2>Plug it in.</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel" id="panel"></div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/sagistiki/tymbal/archive/refs/heads/main.zip"><svg class="ico"><use href="#i-down"/></svg>Download the zip</a>
+      <a class="btn ghost" href="https://github.com/sagistiki/tymbal"><svg class="ico"><use href="#i-git"/></svg>Open on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Tymbal: the ribbed membrane a cicada buckles to sing. MIT licence.</span><span>Made by Sagi Stiki · <a href="https://github.com/sagistiki/tymbal">github.com/sagistiki/tymbal</a></span></div></footer>
+
+<script>
+(() => {
+  const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const ico = id => { const s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use'); s.setAttribute('class', 'ico'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + id); s.append(u); return s; };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REPO = 'https://github.com/sagistiki/tymbal/blob/main/';
+  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.500v11l9-5.500z"/></svg>', PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 2.500h3v11h-3zM9.500 2.500h3v11h-3z"/></svg>';
+
+  /* ---- parallax: big ribs drift at different speeds behind the page; the pad floats a little */
+  const layers = [...document.querySelectorAll('.ribs svg')], pad = document.getElementById('pad');
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const y = scrollY;
+    layers.forEach(l => { l.style.transform = `translate3d(0,${-y * parseFloat(l.dataset.speed)}px,0)`; });
+    if (y < innerHeight * 1.2) pad.style.transform = `translate3d(0,${y * 0.12}px,0) rotate(${y * 0.008}deg)`;
+  }
+  if (!reduce) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true }); frame(); }
+
+  /* ---- the mark: press it and the coral rib buckles, with a click synthesized in the browser */
+  const rib = document.getElementById('rib');
+  let ctx = null, busy = false;
+  function click(at, f) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * 0.35, at + 0.03);
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.5, at + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.06);
+    o.connect(g).connect(ctx.destination); o.start(at); o.stop(at + 0.08);
+  }
+  document.getElementById('mark').addEventListener('click', () => {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); click(ctx.currentTime, 3200); click(ctx.currentTime + 0.11, 2400); } catch (e) {}
+    if (busy) return; busy = true;
+    const t0 = performance.now(), dur = reduce ? 1 : 260;
+    (function anim(now) {
+      const p = Math.min(1, (now - t0) / dur), bend = p < 0.5 ? p * 2 : 2 - p * 2;      // out and back
+      rib.setAttribute('d', `M43 6 Q${31 + 24 * bend} 32 43 58`);
+      if (p < 1) requestAnimationFrame(anim); else busy = false;
+    })(t0);
+  });
+
+  /* ---- audio players */
+  let current = null;
+  function player(src, peaks, label) {
+    const root = $('div', 'player'), b = $('button'), c = $('canvas'), a = new Audio();
+    a.preload = 'none'; a.src = src; b.innerHTML = PLAY; b.setAttribute('aria-label', 'Play ' + label);
+    function draw() {
+      const w = c.clientWidth, h = c.clientHeight, r = devicePixelRatio || 1; if (!w) return;
+      c.width = w * r; c.height = h * r; const g = c.getContext('2d'); g.scale(r, r);
+      const k = a.duration ? a.currentTime / a.duration : 0, bw = w / peaks.length;
+      for (let i = 0; i < peaks.length; i++) { const v = Math.max(.05, Math.pow(peaks[i], .7)) * (h - 2); g.fillStyle = (i + .5) / peaks.length <= k ? '#FF5340' : '#4A4A57'; g.fillRect(i * bw + .5, (h - v) / 2, Math.max(1, bw - 1), v); }
+    }
+    function loop() { draw(); if (!a.paused) requestAnimationFrame(loop); }
+    function stop() { a.pause(); root.classList.remove('on'); b.innerHTML = PLAY; b.setAttribute('aria-label', 'Play ' + label); }
+    b.addEventListener('click', () => {
+      if (!a.paused) return stop();
+      if (current && current !== stop) current();
+      current = stop; a.play().then(() => { root.classList.add('on'); b.innerHTML = PAUSE; b.setAttribute('aria-label', 'Pause ' + label); loop(); }).catch(() => {});
+    });
+    c.addEventListener('pointerdown', e => { const r = c.getBoundingClientRect(); const f = (e.clientX - r.left) / r.width; if (a.duration) { a.currentTime = f * a.duration; draw(); } });
+    a.addEventListener('ended', () => { stop(); draw(); });
+    new ResizeObserver(draw).observe(c);
+    root.append(b, c); return root;
+  }
+  fetch('tracks.json').then(r => r.json()).then(data => {
+    const cmp = document.getElementById('compare');
+    data.compare.forEach(pair => {
+      const box = $('div', 'pair'), p = $('p', 'prompt'); p.append(ico('chat'), document.createTextNode(pair.prompt)); box.append(p);
+      const ab = $('div', 'ab');
+      [['without', 'Before · agent alone', ''], ['with', 'After · with Tymbal', 'yes']].forEach(([k, name, cls]) => {
+        const card = $('div', 'card'), row = $('div', 'row'), code = $('a', 'code-link', 'Code'); code.href = REPO + pair[k].code;
+        row.append($('span', 'meta', pair[k].meta), code);
+        card.append($('span', 'tag ' + cls, name), player(pair[k].src, pair[k].peaks, name + ': ' + pair.title), row);
+        ab.append(card);
+      });
+      box.append(ab); cmp.append(box);
+    });
+    const grid = document.getElementById('tracks');
+    data.tracks.forEach(t => { const card = $('div', 'card'); card.append($('h3', null, t.title), player(t.src, t.peaks, t.title), $('span', 'meta', t.meta)); grid.append(card); });
+    const nums = document.getElementById('nums');
+    data.numbers.forEach(([n, label, zero]) => { const d = $('div', 'num' + (zero ? ' zero' : '')); d.append($('b', null, n), $('span', null, label)); nums.append(d); });
+  }).catch(() => {});
+
+  /* ---- how it works: six icons, one stage */
+  const pre = t => $('pre', null, t);
+  const STEPS = [
+    ['chat', 'Ask', 'Say what you need.', 'Length, mood and where it will play. That is enough.',
+      () => $('div', 'bubble me', 'I made a 30-second advert. Make dramatic background music for it.')],
+    ['sliders', 'Choose', 'It picks approved sounds.', 'Nothing fits? It designs one and tells you it is new.',
+      () => pre('$ python -m tymbal presets --role bass --genre trap\nbass   bass_808        808 sub\n       Long sine sub with a pitch drop on the attack…')],
+    ['grid', 'Write', 'It writes the track as code.', 'Tracks, patterns and sections in a short file.',
+      () => pre('pack = genres.get("boom_bap")\ns = pack.session(bars=8)\npack.drums(s, {"kick":  ["x......x..x....."],\n               "snare": ["....x.......x..."]}, bars=range(8))\npack.part(s, "bass").at(0, [(0, 3, "F1", 1.0)], repeat=8)')],
+    ['meter', 'Measure', 'It reads the mix in numbers.', 'Problems come back in plain words. It fixes them and renders again.',
+      () => pre('cinematic: 30.0 s, -15.2 LUFS\ntrue peak -1.3 dBTP, limiter -2.9 dB\n  quiet   0.0- 8.0 s  -24.2 LUFS\n  build   8.0-16.0 s  -18.4 LUFS\nNo problems found.')],
+    ['bars', 'Look', 'It looks at the sound.', 'A spectrogram shows clicks, mud and notes that never stop.',
+      () => { const i = $('img'); i.src = 'assets/spectrogram.png'; i.loading = 'lazy'; i.alt = 'Spectrogram of the boom-bap example: a stripe for each drum hit, a warm band of bass along the bottom'; return i; }],
+    ['play', 'Play', 'You get a player, not a path.', 'The audio lands in the chat. For video, on the picture.',
+      () => { const b = $('div', 'bubble'), m = $('div', 'mini'), s = $('span'); s.innerHTML = PLAY; m.append(s, $('i')); b.append(document.createTextNode('30 seconds, E minor, hit at 0:24. I have not listened to it: your ear is the judge.'), m); return b; }],
+  ];
+  const stepper = document.getElementById('stepper'), stage = document.getElementById('stage');
+  function step(i) {
+    [...stepper.children].forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    const [, , title, text, visual] = STEPS[i], left = $('div');
+    left.append($('h3', null, title), $('p', null, text));
+    stage.textContent = ''; stage.append(left, visual());
+  }
+  STEPS.forEach(([icon, name], i) => {
+    const b = $('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+    b.append($('span', 'n', '0' + (i + 1)), ico(icon), $('span', 't', name));
+    b.addEventListener('click', () => step(i)); stepper.append(b);
+  });
+  step(0);
+
+  /* ---- the tree */
+  const TREE = [
+    ['Sound', 'wave', [['Subtractive', 'tree/sound/design.md', 'Oscillators, a ladder filter, unison, hard sync. Basses, leads, pads, brass.'],
+               ['FM', 'tree/sound/design.md', 'Four operators, free routing. Electric pianos, bells, glass, digital bass.'],
+               ['Wavetable', 'tree/sound/design.md', 'Formants, vowels and spectral combs. Evolving pads and talking basses.'],
+               ['Plucked string', 'tree/sound/design.md', 'A physical string: where it is plucked, how hard, how the body rings.'],
+               ['Modal', 'tree/sound/design.md', 'Struck bars and bells built from their partials.'],
+               ['Drum machine', 'tree/sound/drums.md', 'Kicks, snares, claps, hats, toms, 808, taiko, risers, impacts. All tunable.'],
+               ['Effects', 'tree/sound/fx.md', 'Reverbs, delay, chorus, phaser, tape, saturation, compressor, sidechain.'],
+               ['Library', 'tree/sound/library.md', 'Every sound a person has approved, with a sentence on its character.']]],
+    ['Genres', 'drum', [['Boom-bap', 'tree/genres/boom_bap.md', 'Swung, dusty, late snare. Jazz chords chopped into stabs.'], ['Trap', 'tree/genres/trap.md', 'Half-time, a sliding 808, hat rolls, one dark motif.'],
+                ['Lo-fi', 'tree/genres/lofi.md', 'Slow, soft, through tape, with vinyl crackle as its own track.'], ['Techno', 'tree/genres/techno.md', 'A kick with its own rumble, hard stabs, layers in and out.'],
+                ['House', 'tree/genres/house.md', 'Four on the floor, off-beat bass, organ stabs as the hook.'], ['Synthwave', 'tree/genres/synthwave.md', 'Gated snare, pulse bass, Juno pad, sync lead.'],
+                ['Cinematic', 'tree/genres/cinematic.md', 'One long build to a hit. Written backwards from the hit.'], ['Background', 'tree/genres/background.md', 'A bed under a voice. Nothing that makes a listener look up.']]],
+    ['Produce', 'sliders', [['Session', 'tree/session.md', 'Tracks, patterns and sections. Change one track and only it is rebuilt.'],
+                 ['Writing', 'tree/produce/writing.md', 'Rhythm, harmony, melody and form, for any style.'],
+                 ['Mix and master', 'tree/produce/mix.md', 'Mixing by loudness budget, reading the report, fixing what it names.']]],
+    ['Deliver', 'send', [['Preview', 'tree/deliver/preview.md', 'Every render lands in the conversation as something you can play.'],
+                 ['Video and slides', 'tree/deliver/video.md', 'Find the cuts, fit a tempo to them, put the hits on the picture.'],
+                 ['Listening room', 'tree/deliver/listening-room.md', 'Clips side by side. You mark good, so-so or no. Only good stays.']]],
+  ];
+  const br = document.getElementById('branches'), lp = document.getElementById('leaf-path'), lt = document.getElementById('leaf-title'), lx = document.getElementById('leaf-text');
+  let pressed = null;
+  TREE.forEach(([name, icon, leaves], bi) => {
+    const b = $('div', 'branch'), h = $('h3'); h.append(ico(icon), document.createTextNode(name)); b.append(h); const row = $('div', 'leaves');
+    leaves.forEach(([title, path, text], li) => {
+      const btn = $('button', null, title); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
+      const pick = () => { if (pressed) pressed.setAttribute('aria-pressed', 'false'); pressed = btn; btn.setAttribute('aria-pressed', 'true'); lp.textContent = 'skills/tymbal/' + path; lt.textContent = title; lx.textContent = text; };
+      btn.addEventListener('click', pick); if (bi === 0 && li === 5) pick();
+      row.append(btn);
+    });
+    b.append(row); br.append(b);
+  });
+
+  /* ---- install tabs */
+  const INSTALL = [
+    ['Claude Code', '/plugin marketplace add sagistiki/tymbal\n/plugin install tymbal@tymbal', 'Then ask for music.'],
+    ['Other agents', 'npx skills add sagistiki/tymbal', 'For any agent that reads Agent Skills. Or copy the folder skills/tymbal into its skills folder.'],
+    ['Python only', 'pip install "git+https://github.com/sagistiki/tymbal.git"', 'The engine alone, no agent. Python 3.10 or newer; ffmpeg for mp3 and video.'],
+  ];
+  const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  function show(i) {
+    [...tabs.children].forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
+    panel.textContent = '';
+    const box = $('div', 'copy'), code = pre(INSTALL[i][1]), cp = $('button', null, 'COPY'); cp.type = 'button';
+    cp.addEventListener('click', () => { navigator.clipboard.writeText(INSTALL[i][1]).then(() => { cp.textContent = 'COPIED'; setTimeout(() => cp.textContent = 'COPY', 1400); }).catch(() => {}); });
+    box.append(code, cp); panel.append(box, $('p', null, INSTALL[i][2]));
+  }
+  INSTALL.forEach(([name], i) => { const t = $('button', null, name); t.type = 'button'; t.setAttribute('role', 'tab'); t.addEventListener('click', () => show(i)); tabs.append(t); });
+  show(0);
+})();
+</script>
+</body>
+</html>

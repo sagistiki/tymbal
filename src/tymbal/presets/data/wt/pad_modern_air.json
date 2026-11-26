@@ -1,0 +1,103 @@
+{
+ "id": "pad_modern_air",
+ "kind": "wt",
+ "role": "pad",
+ "title": "Air pad",
+ "params": {
+  "table": "vowel",
+  "unison": 4,
+  "detune": 12,
+  "pos": 0.7,
+  "pos_lfo": 0.25,
+  "pos_rate": 0.09,
+  "cutoff": 7000,
+  "res": 0.05,
+  "aa": 0.9,
+  "ad": 1.0,
+  "as_": 0.9,
+  "ar": 1.8,
+  "drift": 5.0,
+  "gain": 0.8
+ },
+ "chain": [
+  [
+   "highpass",
+   {
+    "fc": 250.0,
+    "order": 2
+   }
+  ],
+  [
+   "chorus",
+   {
+    "mix": 0.3
+   }
+  ],
+  [
+   "hall",
+   {
+    "mix": 0.35
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Breathy vowel pad with the lows removed; sits above everything like a choir of air.",
+ "genres": [
+  "modern"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -60.0,
+  -60.0,
+  -60.0,
+  -51.3,
+  -40.4,
+  -37.7,
+  -36.0,
+  -29.5,
+  -8.6,
+  -6.7,
+  -8.6,
+  -8.4,
+  -7.0,
+  -12.1,
+  -13.6,
+  -15.8,
+  -17.9,
+  -18.3,
+  -28.7,
+  -36.1,
+  -39.2,
+  -42.8,
+  -47.8,
+  -54.4,
+  -2.2,
+  2.0,
+  1.8,
+  1.8,
+  2.6,
+  1.4,
+  2.1,
+  1.6,
+  1.7,
+  1.0,
+  1.5,
+  -4.4,
+  -16.8,
+  -31.0,
+  -46.5,
+  -60.0,
+  -25.29,
+  13.0,
+  0.6
+ ],
+ "title_he": "פאד אוויר",
+ "character_he": "פאד תנועות נשימתי בלי נמוכים",
+ "audition": {
+  "phrase": "pad",
+  "room": 0.12
+ }
+}

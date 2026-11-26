@@ -1,0 +1,111 @@
+{
+ "id": "kick_boom_bap_v2",
+ "kind": "kick",
+ "role": "kick",
+ "title": "Boom-bap kick",
+ "params": {
+  "len": 0.4,
+  "f_start": 160,
+  "f_end": 62,
+  "p_tau": 0.022,
+  "a_tau": 0.095,
+  "hold": 0.012,
+  "click": 0.35,
+  "click_fc": 2200,
+  "drive": 15.0,
+  "kind": "tube",
+  "knock": [
+   125,
+   1.1,
+   4.0
+  ],
+  "lp": 5200
+ },
+ "chain": [
+  [
+   "sp1200",
+   {
+    "drive_db": 8.0,
+    "bits": 12,
+    "rate": 22050,
+    "lowpass": 8000.0,
+    "mix": 0.55
+   }
+  ],
+  [
+   "peak",
+   {
+    "f0": 300.0,
+    "q": 0.8,
+    "gain_db": 9.5
+   }
+  ],
+  [
+   "highpass",
+   {
+    "fc": 42.0,
+    "order": 2
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Dusty, knocking boom-bap kick: short, mid-heavy, through tape and 12-bit grit. Sounds sampled, not clean.",
+ "genres": [],
+ "round": 2,
+ "note": "",
+ "supersedes": "kick_boom_bap",
+ "source": "",
+ "fingerprint": [
+  -50.3,
+  -41.9,
+  -4.1,
+  -7.5,
+  -9.9,
+  -10.0,
+  -11.5,
+  -11.8,
+  -13.5,
+  -15.2,
+  -19.8,
+  -24.8,
+  -26.7,
+  -30.5,
+  -34.2,
+  -39.4,
+  -41.8,
+  -45.0,
+  -47.6,
+  -50.3,
+  -54.2,
+  -60.0,
+  -60.0,
+  -60.0,
+  4.2,
+  -4.6,
+  -25.1,
+  3.1,
+  -4.4,
+  -21.2,
+  3.3,
+  -1.1,
+  -14.6,
+  2.3,
+  -0.3,
+  2.6,
+  2.2,
+  1.5,
+  -8.6,
+  -60.0,
+  -10.55,
+  0.0,
+  0.0
+ ],
+ "title_he": "בום-באפ",
+ "character_he": "סינוס + מעטפת פיץ' · גוף 56 הרץ, נוק ב-115, סטורציית מנורה",
+ "audition": {
+  "phrase": "hits",
+  "pattern": "kick",
+  "total": 3.6,
+  "target": -20
+ }
+}

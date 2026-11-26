@@ -1,0 +1,7 @@
+out/
+lab/out/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.superpowers/
+.DS_Store

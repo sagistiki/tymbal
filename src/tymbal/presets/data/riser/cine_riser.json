@@ -1,0 +1,75 @@
+{
+ "id": "cine_riser",
+ "kind": "riser",
+ "role": "cine",
+ "title": "Riser",
+ "params": {
+  "length": 4.0
+ },
+ "chain": [
+  [
+   "hall",
+   {
+    "mix": 0.2
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Rising filtered noise and a tone climbing three octaves, ending in a hard cut.",
+ "genres": [],
+ "round": 1,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -3.6,
+  -9.5,
+  -12.0,
+  -13.1,
+  -12.2,
+  -12.8,
+  -20.0,
+  -17.8,
+  -13.3,
+  -16.7,
+  -19.0,
+  -20.1,
+  -19.0,
+  -22.0,
+  -22.4,
+  -22.9,
+  -22.7,
+  -21.3,
+  -20.1,
+  -18.8,
+  -17.5,
+  -18.0,
+  -20.9,
+  -24.9,
+  -35.5,
+  -18.6,
+  -12.2,
+  -2.0,
+  -2.5,
+  3.5,
+  9.5,
+  4.9,
+  -3.8,
+  -13.5,
+  -22.9,
+  -32.1,
+  -41.5,
+  -49.5,
+  -55.5,
+  -60.0,
+  -23.92,
+  3.72,
+  0.0
+ ],
+ "title_he": "רייזר",
+ "character_he": "רעש + מסור עולה · רעש בפילטר עולה, טון עולה 3 אוקטבות, חיתוך חד",
+ "audition": {
+  "phrase": "riser_then_impact",
+  "then": "cine_impact"
+ }
+}

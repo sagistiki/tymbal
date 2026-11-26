@@ -1,0 +1,98 @@
+{
+ "id": "kick_lofi",
+ "kind": "kick",
+ "role": "kick",
+ "title": "Lo-fi kick",
+ "params": {
+  "len": 0.4,
+  "f_start": 120,
+  "f_end": 58,
+  "p_tau": 0.025,
+  "a_tau": 0.12,
+  "hold": 0.01,
+  "click": 0.25,
+  "click_fc": 1200,
+  "drive": 5.0,
+  "kind": "tape",
+  "knock": [
+   140,
+   1.0,
+   3.0
+  ],
+  "lp": 2500
+ },
+ "chain": [
+  [
+   "tape",
+   {
+    "wow": 0.2,
+    "flutter": 0.05,
+    "drive_db": 5.0,
+    "lowpass": 3500.0
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Soft, dull kick through tape.",
+ "genres": [
+  "modern",
+  "lo-fi"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -37.5,
+  -34.4,
+  -2.2,
+  -6.9,
+  -9.9,
+  -13.0,
+  -16.7,
+  -20.0,
+  -23.7,
+  -24.3,
+  -29.2,
+  -31.5,
+  -36.7,
+  -38.1,
+  -43.4,
+  -47.4,
+  -51.6,
+  -56.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  -60.0,
+  4.4,
+  -4.0,
+  -21.5,
+  2.7,
+  -3.6,
+  -17.8,
+  3.2,
+  0.0,
+  -12.1,
+  1.4,
+  0.7,
+  1.6,
+  0.8,
+  2.9,
+  -6.3,
+  -60.0,
+  -12.05,
+  0.0,
+  0.0
+ ],
+ "title_he": "קיק לו-פיי",
+ "character_he": "קיק רך ועמום דרך טייפ",
+ "audition": {
+  "phrase": "hits",
+  "pattern": "kick",
+  "total": 3.6,
+  "target": -20
+ }
+}

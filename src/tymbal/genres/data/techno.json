@@ -1,0 +1,297 @@
+{
+ "title": "Techno",
+ "bpm": [
+  126,
+  132,
+  140
+ ],
+ "swing": 0.5,
+ "kit": {
+  "kick": {
+   "preset": "kick_techno_v2",
+   "level": -13.5,
+   "vel": 1.0
+  },
+  "hat": {
+   "preset": "hat_closed_v2",
+   "level": -24.0,
+   "vel": 0.8,
+   "humanize": [
+    0.0,
+    0.1
+   ]
+  },
+  "open_hat": {
+   "preset": "hat_open",
+   "level": -20.5,
+   "vel": 0.85,
+   "params": {
+    "decay": 0.09
+   }
+  },
+  "clap": {
+   "preset": "clap_808",
+   "level": -18.5,
+   "vel": 0.9,
+   "fx": [
+    [
+     "plate",
+     {
+      "decay": 0.4,
+      "mix": 0.16,
+      "tail": 0.4
+     }
+    ]
+   ]
+  },
+  "snare": {
+   "preset": "snare_tight_techno_v2",
+   "level": -20.0
+  },
+  "shaker": {
+   "preset": "hat_shaker",
+   "level": -25.0,
+   "vel": 0.7,
+   "humanize": [
+    0.02,
+    0.2
+   ]
+  },
+  "tom": {
+   "preset": "perc_tom",
+   "level": -22.0,
+   "fx": [
+    [
+     "delay",
+     {
+      "time_l": "1/8d",
+      "time_r": "1/8",
+      "feedback": 0.4,
+      "lowpass": 3000,
+      "mix": 0.35
+     }
+    ]
+   ]
+  },
+  "conga": {
+   "preset": "perc_conga",
+   "level": -23.0,
+   "fx": [
+    [
+     "delay",
+     {
+      "time_l": "1/8d",
+      "time_r": "1/8",
+      "feedback": 0.35,
+      "lowpass": 3500,
+      "mix": 0.3
+     }
+    ]
+   ]
+  },
+  "rim": {
+   "preset": "snare_rim_v2",
+   "level": -23.0
+  }
+ },
+ "palette": {
+  "stab": {
+   "presets": [
+    "keys_sub_pluck_v2",
+    "keys_80s_brass",
+    "keys_80s_poly"
+   ],
+   "level": -14.5,
+   "duck": [
+    "kick",
+    7.0
+   ],
+   "fx": [
+    [
+     "saturate",
+     {
+      "drive_db": 10.0,
+      "kind": "tanh"
+     }
+    ],
+    [
+     "highpass",
+     {
+      "fc": 260.0,
+      "order": 2
+     }
+    ],
+    [
+     "peak",
+     {
+      "f0": 1400.0,
+      "q": 1.2,
+      "gain_db": 4.0
+     }
+    ],
+    [
+     "delay",
+     {
+      "time_l": "1/8d",
+      "time_r": "1/8d",
+      "feedback": 0.5,
+      "lowpass": 2800,
+      "highpass": 400,
+      "pingpong": true,
+      "mix": 0.4
+     }
+    ],
+    [
+     "hall",
+     {
+      "mix": 0.16
+     }
+    ]
+   ]
+  },
+  "bass": {
+   "presets": [
+    "bass_sub_acid",
+    "bass_acid_square",
+    "bass_sub_moog"
+   ],
+   "level": -19.0,
+   "line": true,
+   "glide": 0.05,
+   "duck": [
+    "kick",
+    6.0
+   ]
+  },
+  "pad": {
+   "presets": [
+    "pad_wt_evolving",
+    "pad_analog_sweep"
+   ],
+   "level": -26.0,
+   "duck": [
+    "kick",
+    6.0
+   ],
+   "fx": [
+    [
+     "highpass",
+     {
+      "fc": 300.0,
+      "order": 2
+     }
+    ],
+    [
+     "hall",
+     {
+      "mix": 0.3
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "lead_wt_formant",
+    "lead_80s_sync"
+   ],
+   "level": -22.0,
+   "duck": [
+    "kick",
+    4.0
+   ]
+  }
+ },
+ "buses": {},
+ "master": {
+  "target_lufs": -13.0,
+  "glue": true,
+  "fx": [
+   [
+    "saturate",
+    {
+     "drive_db": 2.0,
+     "kind": "tape"
+    }
+   ]
+  ]
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    22,
+    70
+   ],
+   "bass": [
+    12,
+    48
+   ],
+   "mid": [
+    5,
+    38
+   ],
+   "presence": [
+    0.8,
+    14
+   ],
+   "air": [
+    0.8,
+    14
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   16
+  ],
+  [
+   "build",
+   16
+  ],
+  [
+   "main",
+   32
+  ],
+  [
+   "break",
+   16
+  ],
+  [
+   "main",
+   32
+  ],
+  [
+   "outro",
+   16
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Kick on every beat, always. The groove comes from what happens between the kicks.",
+   "Open hat on every off-beat (steps 2, 6, 10, 14), cut short. Closed hats or a shaker on the sixteenths with the off-sixteenths louder.",
+   "Percussion in odd places with delay: a tom or conga on steps 3, 7, 11 or 13, never on the beat. Change it every two or four bars.",
+   "Build by adding and removing layers every 4 or 8 bars, not by changing patterns."
+  ],
+  "harmony": [
+   "One chord, or two a tone apart. Minor. The tension comes from filter movement and layering, not from chord changes.",
+   "Stabs are a minor triad or a bare fifth in the middle register."
+  ],
+  "melody": [
+   "No melody in the song sense. A stab rhythm of two or three hits per bar on off-beats, or a sixteenth-note acid line of four to six pitches with slides and accents.",
+   "A motif repeats for the whole section and changes only in tone: open the filter, raise the resonance, lengthen the decay."
+  ],
+  "sound": [
+   "The kick carries its own rumble: its reverb, squashed and distorted, low-passed around 170 Hz. Nothing else lives below 100 Hz.",
+   "Stabs are hard: saturated, high-passed at 250 Hz, short, with a dotted-eighth ping-pong delay that fills the gaps.",
+   "Everything except the kick ducks under the kick."
+  ],
+  "mix": [
+   "Kick is the loudest element by 3 dB or more. Stab and open hat next. Percussion low and wide.",
+   "Loud master: -13 LUFS or hotter is normal here, with tape saturation on the bus."
+  ],
+  "avoid": [
+   "Soft, pretty chords and long pads in front; chord progressions; snare on 2 and 4 as the backbone.",
+   "A separate bassline fighting the kick's rumble below 100 Hz."
+  ]
+ }
+}

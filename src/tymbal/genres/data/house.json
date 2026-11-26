@@ -1,0 +1,218 @@
+{
+ "title": "House",
+ "bpm": [
+  118,
+  124,
+  128
+ ],
+ "swing": 0.54,
+ "kit": {
+  "kick": {
+   "preset": "kick_house",
+   "level": -14.5,
+   "vel": 1.0
+  },
+  "clap": {
+   "preset": "clap_house",
+   "level": -16.0,
+   "vel": 0.9
+  },
+  "hat": {
+   "preset": "hat_trap",
+   "level": -22.5,
+   "vel": 0.75,
+   "humanize": [
+    0.0,
+    0.15
+   ]
+  },
+  "open_hat": {
+   "preset": "hat_house_open",
+   "level": -20.5,
+   "vel": 0.85
+  },
+  "shaker": {
+   "preset": "hat_shaker",
+   "level": -25.0,
+   "vel": 0.7,
+   "humanize": [
+    0.03,
+    0.2
+   ]
+  },
+  "rim": {
+   "preset": "snare_rim_v2",
+   "level": -24.0
+  },
+  "conga": {
+   "preset": "perc_conga",
+   "level": -23.0
+  }
+ },
+ "palette": {
+  "bass": {
+   "presets": [
+    "bass_house_organ",
+    "bass_sub_moog",
+    "bass_fm_slap"
+   ],
+   "level": -18.5,
+   "line": true,
+   "duck": [
+    "kick",
+    6.0
+   ]
+  },
+  "keys": {
+   "presets": [
+    "keys_house_organ",
+    "keys_80s_poly",
+    "keys_fm_epiano_v2"
+   ],
+   "level": -16.0,
+   "duck": [
+    "kick",
+    4.0
+   ],
+   "fx": [
+    [
+     "peak",
+     {
+      "f0": 2500.0,
+      "q": 0.8,
+      "gain_db": 3.0
+     }
+    ],
+    [
+     "room",
+     {
+      "mix": 0.15
+     }
+    ]
+   ]
+  },
+  "pad": {
+   "presets": [
+    "pad_80s_juno",
+    "pad_sub_strings"
+   ],
+   "level": -24.0,
+   "duck": [
+    "kick",
+    6.0
+   ],
+   "fx": [
+    [
+     "highpass",
+     {
+      "fc": 200.0,
+      "order": 2
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "keys_modern_pluck",
+    "lead_analog_soft",
+    "keys_modal_vibes"
+   ],
+   "level": -19.5,
+   "duck": [
+    "kick",
+    3.0
+   ]
+  }
+ },
+ "buses": {
+  "drums": [
+   [
+    "compress",
+    {
+     "threshold": -15,
+     "ratio": 2.5,
+     "attack": 0.02,
+     "release": 0.12,
+     "makeup": 1.5
+    }
+   ]
+  ]
+ },
+ "master": {
+  "target_lufs": -13.5,
+  "glue": true
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    12,
+    58
+   ],
+   "bass": [
+    18,
+    58
+   ],
+   "mid": [
+    8,
+    42
+   ],
+   "presence": [
+    1,
+    14
+   ],
+   "air": [
+    0.8,
+    14
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   16
+  ],
+  [
+   "groove",
+   16
+  ],
+  [
+   "break",
+   8
+  ],
+  [
+   "groove",
+   32
+  ],
+  [
+   "outro",
+   16
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Four on the floor. Clap on beats 2 and 4. Open hat on every off-beat.",
+   "Closed hats or shaker on sixteenths with a little swing (53 to 56 percent) and uneven velocity: the shuffle is the feel.",
+   "The bass avoids the kick: it plays on the off-beats and the sixteenths around them, and bounces by octaves."
+  ],
+  "harmony": [
+   "Seventh chords, minor or major: i7, iv7, bVImaj7, bVII6 or the same in a major key. Two to four chords, each for a bar or two.",
+   "Stabs are chord hits on off-beats and syncopations, short and repeated."
+  ],
+  "melody": [
+   "The chord stab rhythm is the hook: two or three hits a bar on off-beats, the same every bar, with one change at the end of every fourth bar.",
+   "A lead, if any, is a short riff of three or four notes."
+  ],
+  "sound": [
+   "Round kick with a soft click; bright, tight clap; hollow organ or piano-like stabs; warm pad high-passed at 200 Hz.",
+   "Sidechain everything musical to the kick so the track breathes with it."
+  ],
+  "mix": [
+   "Kick loudest; bass 3 dB under; clap and stabs about 4 dB under the kick; open hat just under the clap.",
+   "Leave the region below 60 Hz to the kick alone."
+  ],
+  "avoid": [
+   "Half-time snares, 808 slides, trap hat rolls; a bass note on every kick.",
+   "Too many chords; long melodies."
+  ]
+ }
+}

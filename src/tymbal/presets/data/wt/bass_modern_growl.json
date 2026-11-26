@@ -1,0 +1,116 @@
+{
+ "id": "bass_modern_growl",
+ "kind": "wt",
+ "role": "bass",
+ "title": "Growl bass",
+ "params": {
+  "table": "formant",
+  "unison": 2,
+  "detune": 22,
+  "spread": 0.2,
+  "pos": 0.4,
+  "pos_lfo": 0.35,
+  "pos_rate": 2.2,
+  "cutoff": 900,
+  "res": 0.35,
+  "env_amt": 1.0,
+  "keytrack": 0.2,
+  "fa": 0.01,
+  "fd": 0.4,
+  "fs": 0.6,
+  "fr": 0.1,
+  "aa": 0.004,
+  "ad": 0.3,
+  "as_": 1.0,
+  "ar": 0.07,
+  "sub_lv": 0.7,
+  "sub_oct": 0
+ },
+ "chain": [
+  [
+   "saturate",
+   {
+    "drive_db": 10.0,
+    "kind": "tanh"
+   }
+  ],
+  [
+   "lowpass",
+   {
+    "fc": 5000.0,
+    "order": 2
+   }
+  ],
+  [
+   "highpass",
+   {
+    "fc": 25.0,
+    "order": 1
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Two detuned formant voices with a fast-moving vowel and distortion: it talks.",
+ "genres": [
+  "modern",
+  "dubstep"
+ ],
+ "round": 3,
+ "note": "",
+ "supersedes": null,
+ "source": "",
+ "fingerprint": [
+  -26.5,
+  -5.8,
+  -7.0,
+  -9.8,
+  -14.0,
+  -14.9,
+  -13.2,
+  -11.9,
+  -13.5,
+  -13.7,
+  -13.9,
+  -13.5,
+  -14.1,
+  -17.2,
+  -21.4,
+  -24.4,
+  -26.6,
+  -30.2,
+  -34.7,
+  -40.5,
+  -48.9,
+  -59.7,
+  -60.0,
+  -60.0,
+  1.4,
+  -3.0,
+  -2.6,
+  1.1,
+  -1.2,
+  1.8,
+  1.5,
+  1.4,
+  -0.3,
+  -4.4,
+  1.5,
+  1.8,
+  0.9,
+  1.6,
+  -5.4,
+  -60.0,
+  -9.54,
+  0.25,
+  0.07
+ ],
+ "title_he": "באס גראול",
+ "character_he": "שני קולות פורמנט עם תנועה מהירה ודיסטורשן",
+ "audition": {
+  "mode": "line",
+  "glide": 0.03,
+  "gate": 1.0,
+  "phrase": "bass",
+  "room": 0.05
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "id": "bass_ks_muted_v2",
+ "kind": "ks",
+ "role": "bass",
+ "title": "Muted plucked bass",
+ "params": {
+  "t60": 0.5,
+  "bright": 0.3,
+  "pick": 0.2,
+  "hard": 0.6,
+  "damp_on_release": true,
+  "release": 0.06,
+  "body": [
+   [
+    85,
+    1.4,
+    4.0
+   ]
+  ],
+  "gain": 0.8,
+  "decay_track": 0.2,
+  "exc": "pluck",
+  "pluck_noise": 1.2,
+  "sub_lv": 0.55
+ },
+ "chain": [
+  [
+   "lowpass",
+   {
+    "fc": 3200.0,
+    "order": 2
+   }
+  ]
+ ],
+ "status": "approved",
+ "character": "Short, round pluck bass: a damped string over a sine sub. Tight and percussive.",
+ "genres": [],
+ "round": 2,
+ "note": "",
+ "supersedes": "bass_ks_muted",
+ "source": "",
+ "fingerprint": [
+  -33.4,
+  -29.0,
+  -23.4,
+  -8.8,
+  -2.9,
+  -8.3,
+  -8.4,
+  -18.9,
+  -19.9,
+  -22.4,
+  -25.0,
+  -27.1,
+  -26.2,
+  -25.2,
+  -24.3,
+  -25.6,
+  -26.0,
+  -27.5,
+  -30.1,
+  -33.7,
+  -39.3,
+  -44.9,
+  -51.1,
+  -58.2,
+  2.0,
+  -0.0,
+  0.1,
+  0.6,
+  -1.4,
+  3.2,
+  -1.8,
+  2.2,
+  -2.1,
+  -6.1,
+  0.3,
+  -1.0,
+  1.0,
+  0.9,
+  -0.3,
+  -60.0,
+  -20.68,
+  0.04,
+  0.01
+ ],
+ "title_he": "באס פרוט מושתק",
+ "character_he": "מידול פיזיקלי · מיתר · מיתר Karplus-Strong עם עמעום בשחרור",
+ "audition": {
+  "phrase": "bass",
+  "octave": 1,
+  "room": 0.08
+ }
+}

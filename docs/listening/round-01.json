@@ -1,0 +1,461 @@
+{
+ "round": 1,
+ "date": "2026-11-26",
+ "rated_by": "Sagi",
+ "scale": {
+  "good": "טוב",
+  "mid": "בערך",
+  "bad": "לא",
+  "": "בלי סימון"
+ },
+ "clips": [
+  {
+   "id": "bass_sub_moog",
+   "section": "bass",
+   "title": "באס אנלוגי",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_sub_acid",
+   "section": "bass",
+   "title": "אסיד",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_fm",
+   "section": "bass",
+   "title": "באס FM",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_wt_reese",
+   "section": "bass",
+   "title": "ריס",
+   "rating": "good",
+   "note": "אפשר אפילו עוד קצת דיסטורשן"
+  },
+  {
+   "id": "bass_ks_muted",
+   "section": "bass",
+   "title": "באס פרוט מושתק",
+   "rating": "",
+   "note": "נשמע מיתרתי מדי ולא pluck מספיק לדעתי"
+  },
+  {
+   "id": "bass_808",
+   "section": "bass",
+   "title": "808 סאב",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_sub_pluck",
+   "section": "keys",
+   "title": "פלאק אנלוגי",
+   "rating": "mid",
+   "note": "עדין וגנרי מדי"
+  },
+  {
+   "id": "keys_fm_epiano",
+   "section": "keys",
+   "title": "פסנתר חשמלי",
+   "rating": "mid",
+   "note": "יותר שחרור לדעתי ואנרגייה ריחוף צריך"
+  },
+  {
+   "id": "keys_fm_bell",
+   "section": "keys",
+   "title": "פעמון FM",
+   "rating": "mid",
+   "note": ""
+  },
+  {
+   "id": "keys_wt_digital",
+   "section": "keys",
+   "title": "פלאק דיגיטלי",
+   "rating": "mid",
+   "note": "המעטפה נשמעת מוזר"
+  },
+  {
+   "id": "keys_ks_nylon",
+   "section": "keys",
+   "title": "גיטרת ניילון",
+   "rating": "mid",
+   "note": "נשמע דק מדי ולא כמו מיתר או גיטרה לגמרי"
+  },
+  {
+   "id": "keys_ks_harp",
+   "section": "keys",
+   "title": "נבל / מיתר פלדה",
+   "rating": "mid",
+   "note": "חד מדי ולא נעים באוזן כמו נבל באמת"
+  },
+  {
+   "id": "keys_modal_marimba",
+   "section": "keys",
+   "title": "מרימבה",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_modal_vibes",
+   "section": "keys",
+   "title": "ויברפון",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "keys_modal_kalimba",
+   "section": "keys",
+   "title": "קלימבה",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_sub_supersaw",
+   "section": "pad",
+   "title": "סופרסו",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_sub_strings",
+   "section": "pad",
+   "title": "מיתרים אנלוגיים",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_wt_evolving",
+   "section": "pad",
+   "title": "פאד מתפתח",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_fm_glass",
+   "section": "pad",
+   "title": "פאד זכוכית",
+   "rating": "good",
+   "note": "נשמע קצת מזייף"
+  },
+  {
+   "id": "lead_sub",
+   "section": "lead",
+   "title": "ליד אנלוגי",
+   "rating": "mid",
+   "note": "דק מדי וחלש"
+  },
+  {
+   "id": "lead_fm_brass",
+   "section": "lead",
+   "title": "ליד נשיפה",
+   "rating": "good",
+   "note": "יותר ריליס"
+  },
+  {
+   "id": "lead_wt_formant",
+   "section": "lead",
+   "title": "ליד פורמנט",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cine_braam",
+   "section": "cine",
+   "title": "בראם",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cine_taiko",
+   "section": "cine",
+   "title": "טייקו",
+   "rating": "mid",
+   "note": "קצת יותר פילטר ופלאק"
+  },
+  {
+   "id": "cine_impact",
+   "section": "cine",
+   "title": "אימפקט",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cine_riser",
+   "section": "cine",
+   "title": "רייזר",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cine_bell",
+   "section": "cine",
+   "title": "פעמון גדול",
+   "rating": "mid",
+   "note": "לא נשמע מספיק כמו פעמון נשמע כמו מכה"
+  },
+  {
+   "id": "cine_drone",
+   "section": "cine",
+   "title": "דרון נמוך",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_boom_bap",
+   "section": "kick",
+   "title": "בום-באפ",
+   "rating": "mid",
+   "note": "נשמע נקי מדי ויותר לקלאב"
+  },
+  {
+   "id": "kick_trap_punch",
+   "section": "kick",
+   "title": "טראפ קצר",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_techno",
+   "section": "kick",
+   "title": "טכנו",
+   "rating": "mid",
+   "note": "הקיק אמור להיות קצת עם הרבה ריוורב שדחוס עם דיסטורשן גם רק על הריוורב אשמח לחדש כמובן"
+  },
+  {
+   "id": "kick_soft_acoustic",
+   "section": "kick",
+   "title": "רך / אקוסטי",
+   "rating": "mid",
+   "note": "שיהיה יותר נקי ופשוט"
+  },
+  {
+   "id": "kick_808_long",
+   "section": "kick",
+   "title": "808 ארוך",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_boom_bap",
+   "section": "snare",
+   "title": "בום-באפ",
+   "rating": "mid",
+   "note": "יותר חד וקצר נדרש"
+  },
+  {
+   "id": "snare_trap",
+   "section": "snare",
+   "title": "טראפ",
+   "rating": "mid",
+   "note": "חד וקצת דיסטורשן"
+  },
+  {
+   "id": "snare_808",
+   "section": "snare",
+   "title": "808",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_tight_techno",
+   "section": "snare",
+   "title": "טכנו הדוק",
+   "rating": "good",
+   "note": "שירגיש כמו סט 909 באמת"
+  },
+  {
+   "id": "snare_rim",
+   "section": "snare",
+   "title": "רים",
+   "rating": "mid",
+   "note": "יותר דק"
+  },
+  {
+   "id": "clap_808",
+   "section": "snare",
+   "title": "קלאפ",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clap_big",
+   "section": "snare",
+   "title": "קלאפ גדול",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_closed",
+   "section": "hats",
+   "title": "האט סגור",
+   "rating": "good",
+   "note": "יותר תדרים גבוהים ונקיים"
+  },
+  {
+   "id": "hat_open",
+   "section": "hats",
+   "title": "האט פתוח",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_shaker",
+   "section": "hats",
+   "title": "שייקר",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "perc_cowbell",
+   "section": "perc",
+   "title": "קאובל",
+   "rating": "good",
+   "note": "נשמע מכני מדי"
+  },
+  {
+   "id": "perc_tom",
+   "section": "perc",
+   "title": "טום",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "perc_conga",
+   "section": "perc",
+   "title": "קונגה",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_room_snare",
+   "section": "fx",
+   "title": "חדר קטן · סנר",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_plate_snare",
+   "section": "fx",
+   "title": "פלייט · סנר",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_plate_pluck",
+   "section": "fx",
+   "title": "פלייט · פלאק",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_hall_pluck",
+   "section": "fx",
+   "title": "אולם · פלאק",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_cathedral_pluck",
+   "section": "fx",
+   "title": "קתדרלה · פלאק",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_pingpong",
+   "section": "fx",
+   "title": "דיליי פינג-פונג",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_tape_delay",
+   "section": "fx",
+   "title": "דיליי טייפ",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_chorus",
+   "section": "fx",
+   "title": "קורוס · פאד",
+   "rating": "good",
+   "note": "עדין מדי אולי"
+  },
+  {
+   "id": "fx_ensemble",
+   "section": "fx",
+   "title": "אנסמבל · פאד",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_phaser",
+   "section": "fx",
+   "title": "פייזר · פאד",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_tube_bass",
+   "section": "fx",
+   "title": "סטורציית מנורה · באס",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_sp1200",
+   "section": "fx",
+   "title": "טייפ + 12 ביט · תופים",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_buscomp",
+   "section": "fx",
+   "title": "קומפרסור באס · תופים",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "fx_sidechain",
+   "section": "fx",
+   "title": "סיידצ'יין · פאד מול קיק",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "ctx_boombap",
+   "section": "ctx",
+   "title": "בום-באפ · 90 BPM",
+   "rating": "mid",
+   "note": "הסנייר קצת ארוך מדי והוייב של הטראק נשמע יותר lo fi עם תופים אולדסקול"
+  },
+  {
+   "id": "ctx_trap",
+   "section": "ctx",
+   "title": "טראפ · 140 BPM",
+   "rating": "bad",
+   "note": "הליד מסריח ומהנגינה משעממת והסאונד גנרי"
+  },
+  {
+   "id": "ctx_techno",
+   "section": "ctx",
+   "title": "טכנו · 132 BPM",
+   "rating": "mid",
+   "note": "האוקרדים נשמעים עדינים מדי לסטאבים של טכנו"
+  },
+  {
+   "id": "ctx_dramatic",
+   "section": "ctx",
+   "title": "דרמטי לפרסומת · 30 שניות",
+   "rating": "good",
+   "note": "קצת יותר מדי דיסטורשן או קליפינג"
+  }
+ ]
+}

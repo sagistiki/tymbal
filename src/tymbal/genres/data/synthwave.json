@@ -1,0 +1,201 @@
+{
+ "title": "Synthwave (80s)",
+ "bpm": [
+  84,
+  104,
+  120
+ ],
+ "swing": 0.5,
+ "kit": {
+  "kick": {
+   "preset": "kick_80s",
+   "level": -15.0,
+   "vel": 0.95
+  },
+  "snare": {
+   "preset": "snare_80s_gated",
+   "level": -14.5,
+   "vel": 0.95
+  },
+  "clap": {
+   "preset": "clap_80s",
+   "level": -20.0
+  },
+  "hat": {
+   "preset": "hat_80s_closed",
+   "level": -23.0,
+   "vel": 0.75,
+   "humanize": [
+    0.0,
+    0.12
+   ]
+  },
+  "open_hat": {
+   "preset": "hat_80s_open",
+   "level": -22.0,
+   "vel": 0.8
+  },
+  "tom": {
+   "preset": "tom_80s",
+   "level": -17.0,
+   "vel": 0.95,
+   "params": {
+    "f0": 150.0
+   }
+  },
+  "tom_low": {
+   "preset": "tom_80s",
+   "level": -17.0,
+   "vel": 0.95,
+   "params": {
+    "f0": 105.0
+   }
+  },
+  "tom_high": {
+   "preset": "tom_80s",
+   "level": -17.5,
+   "vel": 0.95,
+   "params": {
+    "f0": 205.0
+   }
+  }
+ },
+ "palette": {
+  "bass": {
+   "presets": [
+    "bass_80s_arp",
+    "bass_fm_slap",
+    "bass_analog_sh"
+   ],
+   "level": -17.0,
+   "line": true,
+   "duck": [
+    "kick",
+    4.0
+   ]
+  },
+  "pad": {
+   "presets": [
+    "pad_80s_juno",
+    "pad_80s_ob"
+   ],
+   "level": -21.0
+  },
+  "keys": {
+   "presets": [
+    "keys_80s_brass",
+    "keys_80s_poly",
+    "keys_fm_crystal"
+   ],
+   "level": -19.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.15
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "lead_80s_sync",
+    "lead_80s_square",
+    "lead_analog_fifth"
+   ],
+   "level": -18.5,
+   "line": true,
+   "glide": 0.04,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.2
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {},
+ "master": {
+  "target_lufs": -14.0,
+  "glue": true
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    6,
+    48
+   ],
+   "bass": [
+    18,
+    58
+   ],
+   "mid": [
+    12,
+    55
+   ],
+   "presence": [
+    1.2,
+    16
+   ],
+   "air": [
+    0.5,
+    14
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   4
+  ],
+  [
+   "verse",
+   8
+  ],
+  [
+   "chorus",
+   8
+  ],
+  [
+   "verse",
+   8
+  ],
+  [
+   "chorus",
+   8
+  ],
+  [
+   "outro",
+   4
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Straight and driving: kick on 1 and 3 (or four on the floor), gated snare on 2 and 4, hats in eighths or sixteenths.",
+   "The bass is a sixteenth-note or eighth-note pulse on the root, jumping an octave, tight and unbroken.",
+   "A tom fill of three or four descending electronic toms leads into each new section."
+  ],
+  "harmony": [
+   "Minor or major, four chords, one per bar: vi, IV, I, V or i, bVI, bIII, bVII. Triads and add9 chords rather than jazz voicings.",
+   "The pad holds each chord for the whole bar; the brass stab punches it on top."
+  ],
+  "melody": [
+   "A singable lead in long notes over the chorus, minor pentatonic with the sixth as a passing note; end phrases on a held note with vibrato.",
+   "Brass stabs answer the lead in the gaps, on the chord's top notes."
+  ],
+  "sound": [
+   "Analog poly pad with chorus; pulse bass; brass stab; sync or square lead with echo; gated reverb on snare and toms.",
+   "Everything is a little wide and wet, except the bass and kick, which stay dry and centred."
+  ],
+  "mix": [
+   "Snare is as loud as the kick or louder: it is the signature. Lead on top in the chorus. Bass 2 dB under the kick.",
+   "Chorus and hall on the musical parts; keep the gated reverb's cut-off clean by not adding hall to the drums."
+  ],
+  "avoid": [
+   "Swing, trap hats, 808 slides, modern supersaw drops, long un-gated snare tails.",
+   "Jazz chords; lo-fi tape wobble."
+  ]
+ }
+}
