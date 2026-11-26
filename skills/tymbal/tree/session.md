@@ -64,6 +64,8 @@ Putting notes on a track:
 - `track.hit_at(seconds, vel=1.0)`: one drum hit at an absolute time (an impact on a cut, a riser before it).
 - `track.clear()`: forget the track's notes and hits, keeping its sound, level and effects.
 - `track.gain([(seconds, dB), ...])`: volume automation, straight lines between the points.
+- `compose.humanize_notes(notes, time=0.12, vel=0.1, seed=0)`: small seeded timing and velocity variation, so a
+  part sounds played, not programmed.
 
 ## Mix and master
 
@@ -127,6 +129,61 @@ and human variation; `levels={"kick": -17}` changes one drum's loudness for this
 `presets={"kick": "kick_soft_acoustic_v2"}` swaps its sound. `pack.sounds()` lists every preset the pack uses. `pack.part(s, role, name=None, preset=None, extra_fx=(), **overrides)` makes a track
 for a role (`extra_fx` adds effects after the pack's chain, `fx=` replaces it; a drum's pan is set after
 `pack.drums` with `s.tracks["hat"].pan = 0.2`); `pack.palette[role]["presets"]` lists the sounds that suit it, the first being the default.
+
+## Families: one sound, a few knobs
+
+A family is a sound with 3 or 4 macros, each from the same short list: `bright`, `dirt`, `width`, `motion`,
+`length`, `punch`, `depth`, `pitch`. Each goes from 0 to 1; 0.5 is the sound as a person approved it, and
+the ends were approved too, so any setting in between is safe to use.
+
+```python
+# runs
+from tymbal import genres
+
+pack = genres.get("techno")
+session = s = pack.session(bars=2, bpm=145, name="families")
+pack.drums(s, {"kick": ["x...x...x...x..."]}, bars=range(2), presets={"kick": "kick_hard"},
+           macros={"kick": {"punch": 0.7, "dirt": 0.9}})
+s.track("bass", "reese", macros={"dirt": 0.8, "width": 0.3}, line=True, level=-17, duck=("kick", 4)).at(
+    0, [(2, 2, "F1", 1.0), (6, 2, "F1", 0.9), (10, 2, "Ab1", 0.9), (14, 2, "F1", 0.9)], repeat=2)
+s.track("stab", "rave_stab", macros={"length": 0.2}, level=-20).at(0, [(3, 1, m, 0.9) for m in (53, 56, 60)], repeat=2)
+print(s.render().report["problems"])
+```
+
+`python -m tymbal presets` shows each family's macros. Change one macro at a time, render, and read what
+moved; two tracks of one family at different settings is how you get variety from one approved sound.
+
+## Resampling: cut up what you made
+
+Render tracks into a clip, then play the clip in pieces: chopped breaks, reversed swells, pitched stabs. The
+material is always synthesised here, never a sample.
+
+```python
+# runs
+from tymbal.session import Session
+from tymbal.compose import steps
+
+session = s = Session(bpm=172, name="chops", target_lufs=-16)
+s.section("a", 2)
+s.track("kick", "kick_house", level=-15).hits(steps("x.........x....."), bars=range(2))
+s.track("snare", "snare_808", level=-16).hits(steps("....x.......x..."), bars=range(2))
+s.track("hat", "hat_trap", level=-24).hits(steps("x.x.x.x.x.x.x.x."), bars=range(2))
+
+brk = s.bounce(["kick", "snare", "hat"], bars=1)           # those three leave the mix; the clip replaces them
+chop = s.track("break", brk.slice(16), level=-14, bus="drums")
+chop.chops(0, [(0, 0), (2, 2), (4, 4), (6, 4, 0.7), (7, 6), (8, 8), (10, 0), (12, 12), (14, 13, 0.8, 5)], repeat=2)
+s.track("swell", brk.reverse().fade(0.5, 0.01), level=-24).hits([(0, 1.0)], bars=[1])
+print(s.render().report["problems"])
+```
+
+- `s.bounce(tracks, bars=None, keep=False)`: `bars` is `n` (the first n bars) or `(start, n)`. With
+  `keep=True` the sources stay in the mix too.
+- A clip: `.slice(n)`, `.reverse()`, `.pitch(semitones)` (shorter and higher, like a sampler),
+  `.stutter(time, repeats)`, `.fade(time_in, time_out)`, `.gain(db)`. Times may be note values.
+- `track.chops(where, [(step, slice, velocity, semitones), ...], repeat, every)`: one voice, so each chop cuts
+  the one before it. A whole clip plays on `track.hits(...)` instead.
+- Classic moves: re-order the slices of one bar (jungle), repeat one slice on 16ths before a drop, pitch the
+  snare slice up 5 to 7 semitones for the last hit of a phrase, reverse a pad bar into the downbeat.
 
 ## A sound written on the spot
 

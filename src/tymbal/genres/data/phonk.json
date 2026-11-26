@@ -1,0 +1,235 @@
+{
+ "title": "Phonk",
+ "bpm": [
+  130,
+  140,
+  145
+ ],
+ "swing": 0.52,
+ "kit": {
+  "kick": {
+   "preset": "kick_hard",
+   "level": -14.0,
+   "macros": {
+    "punch": 0.7,
+    "length": 0.3,
+    "dirt": 0.5
+   }
+  },
+  "snare": {
+   "preset": "snare_trap_v2",
+   "level": -15.0
+  },
+  "clap": {
+   "preset": "clap_808",
+   "level": -17.0
+  },
+  "hat": {
+   "preset": "hat_trap",
+   "level": -23.0,
+   "vel": 0.85,
+   "humanize": [
+    0.0,
+    0.08
+   ]
+  },
+  "open_hat": {
+   "preset": "hat_open",
+   "level": -22.0,
+   "params": {
+    "decay": 0.12
+   }
+  },
+  "cowbell": {
+   "preset": "cowbell_phonk",
+   "level": -17.0,
+   "macros": {
+    "dirt": 0.6
+   }
+  }
+ },
+ "palette": {
+  "bass": {
+   "presets": [
+    "bass808_phonk",
+    "bass_808"
+   ],
+   "level": -14.5,
+   "duck": [
+    "kick",
+    3.0
+   ],
+   "macros": {
+    "dirt": 0.7,
+    "punch": 0.4
+   }
+  },
+  "keys": {
+   "presets": [
+    "keys_fm_epiano_v2",
+    "keys_modal_vibes"
+   ],
+   "level": -22.0,
+   "fx": [
+    [
+     "tape",
+     {
+      "wow": 0.3
+     }
+    ],
+    [
+     "lowpass",
+     {
+      "fc": 4500
+     }
+    ]
+   ]
+  },
+  "pad": {
+   "presets": [
+    "pad_dark"
+   ],
+   "level": -26.0
+  }
+ },
+ "buses": {
+  "drums": [
+   [
+    "saturate",
+    {
+     "drive_db": 4.0,
+     "kind": "tanh"
+    }
+   ],
+   [
+    "compress",
+    {
+     "threshold": -15,
+     "ratio": 3.0,
+     "attack": 0.01,
+     "release": 0.1,
+     "makeup": 2.0
+    }
+   ]
+  ]
+ },
+ "master": {
+  "target_lufs": -11.5,
+  "glue": true,
+  "fx": [
+   [
+    "saturate",
+    {
+     "drive_db": 2.0,
+     "kind": "tape"
+    }
+   ]
+  ]
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    3,
+    60
+   ],
+   "bass": [
+    10,
+    60
+   ],
+   "mid": [
+    8,
+    60
+   ],
+   "presence": [
+    0.3,
+    20
+   ],
+   "air": [
+    0.05,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   8
+  ],
+  [
+   "main",
+   16
+  ],
+  [
+   "switch",
+   8
+  ],
+  [
+   "main",
+   16
+  ],
+  [
+   "outro",
+   8
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Trap grid: kick and 808 together, snare or clap on 3 (half time), hats in eighths with rolls.",
+   "The cowbell plays the melody in sixteenths, tuned per note (params f0, or a track per note)."
+  ],
+  "harmony": [
+   "Minor, often phrygian (the flat second): the cowbell riff moves between the root, the flat second and the fifth.",
+   "The 808 follows the cowbell's roots: one or two notes per bar."
+  ],
+  "melody": [
+   "The cowbell is the hook: a two-bar riff, repeated, with one change at the end of every fourth bar.",
+   "Leave one beat of silence in the riff every two bars so the 808 slide is heard."
+  ],
+  "sound": [
+   "The 808 is clipped hard and loud; it glides between notes.",
+   "Old, dusty keys under it, through tape."
+  ],
+  "mix": [
+   "808 and kick share the low end: duck the 808 a little, keep the kick short.",
+   "Loud and distorted on purpose; the limiter still under 4 dB."
+  ],
+  "avoid": [
+   "Clean drums.",
+   "Long chord progressions."
+  ]
+ },
+ "styles": {
+  "drift": {
+   "title": "drift",
+   "bpm": [
+    140,
+    142,
+    145
+   ],
+   "rules": {
+    "sound": [
+     "The cowbell is very loud and distorted; the 808 pumps on every beat."
+    ]
+   }
+  },
+  "memphis": {
+   "title": "Memphis",
+   "bpm": [
+    128,
+    132,
+    138
+   ],
+   "kit": {
+    "kick": {
+     "preset": "kick_trap_punch",
+     "macros": {}
+    }
+   },
+   "rules": {
+    "sound": [
+     "Darker and slower, tape-worn keys and a cowbell farther back."
+    ]
+   }
+  }
+ }
+}

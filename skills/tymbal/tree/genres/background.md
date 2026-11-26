@@ -2,7 +2,8 @@
 
 Tempo 84 to 116 BPM, usually 100. Swing 50 percent (straight).
 Master to -18 LUFS.
-A full example to start from: `examples/background.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `background.py`: Background bed for a presentation or podcast: D major, 100 BPM, 8 bars, nothing that competes with a voice.
 
 ## Rhythm
 

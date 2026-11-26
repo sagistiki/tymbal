@@ -1,0 +1,198 @@
+{
+ "title": "Ambient",
+ "bpm": [
+  60,
+  70,
+  80
+ ],
+ "swing": 0.5,
+ "kit": {
+  "frame": {
+   "preset": "frame_drum",
+   "level": -24.0,
+   "humanize": [
+    0.03,
+    0.2
+   ],
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.4
+     }
+    ]
+   ]
+  }
+ },
+ "palette": {
+  "pad": {
+   "presets": [
+    "strings_section",
+    "pad_dark",
+    "pad_sub_strings"
+   ],
+   "level": -19.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.45
+     }
+    ]
+   ],
+   "macros": {}
+  },
+  "texture": {
+   "presets": [
+    "noise_atmos"
+   ],
+   "level": -27.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.5
+     }
+    ]
+   ]
+  },
+  "keys": {
+   "presets": [
+    "piano",
+    "keys_modal_vibes",
+    "keys_modal_kalimba"
+   ],
+   "level": -21.0,
+   "fx": [
+    [
+     "delay",
+     {
+      "time_l": "1/4d",
+      "time_r": "1/2",
+      "feedback": 0.45,
+      "lowpass": 3000,
+      "mix": 0.3
+     }
+    ],
+    [
+     "cathedral",
+     {
+      "mix": 0.3
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "flute",
+    "cello"
+   ],
+   "level": -22.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.4
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {},
+ "master": {
+  "target_lufs": -18.0,
+  "glue": false
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    0,
+    45
+   ],
+   "bass": [
+    8,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "presence": [
+    0,
+    25
+   ],
+   "air": [
+    0,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "rise",
+   8
+  ],
+  [
+   "bloom",
+   16
+  ],
+  [
+   "fade",
+   8
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Almost no pulse: long notes that overlap; a frame drum or a single piano note now and then, never a beat.",
+   "Let notes start off the grid: humanize_notes with a large time value, or note times in seconds."
+  ],
+  "harmony": [
+   "Two or three chords for the whole piece, slowly crossfaded; add9 and sus chords, a pedal note in the bass.",
+   "Change one note of the chord at a time, so the harmony drifts instead of stepping."
+  ],
+  "melody": [
+   "A few notes far apart, echoed by a long delay; silence between them.",
+   "The lead plays three to six notes per phrase and then rests as long again."
+  ],
+  "sound": [
+   "Strings and pads through big halls; noise textures low under everything.",
+   "Sweep the pads open and closed slowly (moves.sweep)."
+  ],
+  "mix": [
+   "Quiet (-18 LUFS), no bus compression, wide.",
+   "Keep the low end soft: high-pass everything but the lowest pad around 60 Hz."
+  ],
+  "avoid": [
+   "A drum beat.",
+   "Anything sudden."
+  ]
+ },
+ "styles": {
+  "drone": {
+   "title": "drone",
+   "bpm": [
+    50,
+    60,
+    70
+   ],
+   "rules": {
+    "harmony": [
+     "One chord or one note for the whole piece; the change is in brightness and texture."
+    ]
+   }
+  },
+  "piano": {
+   "title": "piano",
+   "bpm": [
+    60,
+    68,
+    76
+   ],
+   "rules": {
+    "melody": [
+     "Sparse piano phrases over the pad, each note left to ring into the delay."
+    ]
+   }
+  }
+ }
+}

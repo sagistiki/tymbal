@@ -2,7 +2,8 @@
 
 Tempo 130 to 150 BPM, usually 140. Swing 50 percent (straight).
 Master to -14 LUFS, no bus compressor.
-A full example to start from: `examples/trap.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `trap.py`: Trap, 140 BPM half-time, F minor, 2-bar intro + 8 bars.
 
 ## Rhythm
 

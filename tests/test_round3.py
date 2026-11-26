@@ -15,8 +15,8 @@ def test_every_round_three_sound_is_approved_and_locked():
         assert p.status == "approved" and p.round == 3 and p.fingerprint is not None and len(p.fingerprint) == 43, pid
 
 
-def test_nothing_in_the_library_is_still_waiting():
-    assert presets.find(status="pending") == []
+def test_nothing_from_round_three_or_before_is_still_waiting():
+    assert [p.id for p in presets.find(status="pending") if p.round <= 3] == []
 
 
 def test_the_record_says_how_the_approval_was_given():

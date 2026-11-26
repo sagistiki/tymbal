@@ -252,6 +252,87 @@ def blip(vel=1.0, seed=0, f0=2500.0, decay=0.03, drop=0.0, noise=0.0, drive=0.0)
     return to_stereo(_tail(hp1(x, 60.0)) * vel)
 
 
+def fmdrum(vel=1.0, seed=0, f0=55.0, ratio=1.0, index=3.0, index_decay=0.04, decay=0.15, drop=24.0, drop_time=0.04,
+           noise_lv=0.0, noise_decay=0.03, drive_db=0.0):
+    """Two-operator FM drum: a sine whose pitch falls `drop` semitones to f0 over drop_time, phase-modulated
+    by a second sine at f x ratio whose depth (index) fades over index_decay. decay is the body's time
+    constant (it is 40 dB down after about 4.6 x decay). Kicks (ratio near 1), toms,
+    metallic percussion and bells (non-integer ratios, long index_decay)."""
+    rng = np.random.default_rng(seed + 131)
+    n, t = _t(max(0.08, decay * 6))
+    f = f0 * 2.0 ** (drop / 12.0 * np.exp(-t / max(drop_time, 1e-4)))
+    ph = TAU * np.cumsum(f) / SR
+    mod = np.sin(ph * ratio) * index * np.exp(-t / max(index_decay, 1e-4))
+    x = np.sin(ph + mod) * np.exp(-t / max(decay, 1e-3))
+    if noise_lv:
+        x = x + hp1(rng.standard_normal(n), 2000.0) * np.exp(-t / max(noise_decay, 1e-4)) * noise_lv
+    k = secs(0.001)
+    x[:k] *= np.linspace(0.0, 1.0, k)
+    if drive_db:
+        x = saturate(x, drive_db, "tanh")
+    return to_stereo(_tail(hp1(x, 25.0)) * vel)
+
+
+# ---------------------------------------------------------------- soft and hand percussion
+def brush(vel=1.0, seed=0, swish=0.8, tap=0.4, length=0.35, tone=4000.0):
+    """A brush on a snare: a soft tap and a swept swish of wires. length is the swish."""
+    rng = np.random.default_rng(seed + 141)
+    n, t = _t(max(0.1, length * 1.4))
+    nz = rng.standard_normal(n)
+    sweep = tone * (0.6 + 0.6 * np.clip(t / max(length, 0.01), 0, 1))
+    wires = svf(nz, sweep, 0.35, 1) * np.clip(t / 0.04, 0, 1) * np.exp(-t / max(length / 2.5, 0.005)) * swish
+    hit = svf(nz, np.full(n, tone * 0.8), 0.4, 1) * np.exp(-t / 0.015) * 1.6
+    body = np.sin(TAU * 190.0 * t) * np.exp(-t / 0.03) * 0.5
+    x = (hit + body) * tap + wires
+    x[:secs(0.0008)] *= np.linspace(0, 1, secs(0.0008))
+    return to_stereo(_tail(hp1(x, 90.0)) * 0.5 * vel)
+
+
+def cajon(vel=1.0, seed=0, f0=85.0, decay=0.18, slap=0.0, slap_fc=3000.0):
+    """A cajon: the box's low tone from the middle of the face, the snare-like slap from the edge (slap 1)."""
+    rng = np.random.default_rng(seed + 151)
+    n, t = _t(max(0.15, decay * 5))
+    f = f0 * (1.0 + 0.25 * np.exp(-t / 0.012))
+    tone_ = np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / decay) + 0.3 * np.sin(TAU * f0 * 2.3 * t) * np.exp(-t / (decay * 0.4))
+    nz = rng.standard_normal(n)
+    crack = svf(nz, np.full(n, float(slap_fc)), 0.3, 1) * np.exp(-t / 0.05) * 1.5 + np.sin(TAU * 380.0 * t) * np.exp(-t / 0.03) * 0.4
+    x = tone_ * (1.0 - 0.85 * slap) + crack * slap + lp1(nz, 3000.0) * np.exp(-t / 0.003) * 0.3
+    x[:secs(0.0008)] *= np.linspace(0, 1, secs(0.0008))
+    return to_stereo(_tail(hp1(x, 35.0)) * 0.6 * vel)
+
+
+_MEMBRANE = ((1.0, 1.0), (1.59, 0.6), (2.14, 0.45), (2.30, 0.35), (2.65, 0.25), (2.92, 0.2))
+
+
+def frame_drum(vel=1.0, seed=0, f0=110.0, decay=0.35, damp=0.3):
+    """A frame drum or tar: the modes of a circular membrane (ratios 1, 1.59, 2.14, 2.30, 2.65, 2.92).
+    damp shortens the upper modes, like a hand resting on the skin."""
+    rng = np.random.default_rng(seed + 161)
+    n, t = _t(max(0.15, decay * 5))
+    x = np.zeros(n)
+    for i, (r, a) in enumerate(_MEMBRANE):
+        x += a * np.sin(TAU * f0 * r * t + rng.random()) * np.exp(-t / (decay / (1.0 + damp * i * 1.5)))
+    x += lp1(rng.standard_normal(n), 1800.0) * np.exp(-t / 0.004) * 0.6
+    x[:secs(0.0008)] *= np.linspace(0, 1, secs(0.0008))
+    return to_stereo(_tail(hp1(x, 40.0)) * 0.4 * vel)
+
+
+def tambourine(vel=1.0, seed=0, decay=0.12, jingle=0.8, skin=0.2):
+    """A tambourine: pairs of metal jingles (inharmonic partials 5 to 12 kHz) and a little skin."""
+    rng = np.random.default_rng(seed + 171)
+    n, t = _t(max(0.1, decay * 5))
+    x = np.zeros(n)
+    for _ in range(10):
+        fj = rng.uniform(5000.0, 12000.0)
+        start = secs(rng.uniform(0.0, 0.012))
+        env = np.zeros(n)
+        env[start:] = np.exp(-np.arange(n - start) / SR / (decay * rng.uniform(0.5, 1.2)))
+        x += np.sin(TAU * fj * t + rng.random() * 6) * env * jingle * 0.15
+    x += hp1(rng.standard_normal(n), 6000.0) * np.exp(-t / (decay * 0.6)) * jingle * 0.4
+    x += np.sin(TAU * 210.0 * t) * np.exp(-t / 0.05) * skin
+    return to_stereo(_tail(hp1(x, 120.0)) * 0.5 * vel)
+
+
 # ---------------------------------------------------------------- cinematic
 def taiko(vel=1.0, seed=0, f0=62.0, decay=0.9, bend=0.22, slap_lv=1.0, slap_lp=2600.0):
     rng = np.random.default_rng(seed + 81)
@@ -314,4 +395,5 @@ def _with_params(fn):
 
 
 HITS = {"kick": _with_params(kick), "snare": _with_params(snare), "rim": rim, "clap": clap, "hat": hat,
-        "shaker": shaker, "cowbell": cowbell, "tom": tom, "conga": conga, "taiko": taiko, "blip": blip}
+        "shaker": shaker, "cowbell": cowbell, "tom": tom, "conga": conga, "taiko": taiko, "blip": blip,
+        "fmdrum": fmdrum, "brush": brush, "cajon": cajon, "frame_drum": frame_drum, "tambourine": tambourine}

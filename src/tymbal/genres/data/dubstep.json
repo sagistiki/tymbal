@@ -1,0 +1,250 @@
+{
+ "title": "Dubstep and bass",
+ "bpm": [
+  138,
+  140,
+  150
+ ],
+ "swing": 0.5,
+ "kit": {
+  "kick": {
+   "preset": "kick_hard",
+   "level": -14.5,
+   "macros": {
+    "punch": 0.7,
+    "dirt": 0.4,
+    "length": 0.4
+   }
+  },
+  "snare": {
+   "preset": "snare_dnb",
+   "level": -16.0,
+   "macros": {
+    "depth": 0.7,
+    "length": 0.6
+   }
+  },
+  "clap": {
+   "preset": "clap_808",
+   "level": -19.0
+  },
+  "hat": {
+   "preset": "hat_trap",
+   "level": -27.5,
+   "vel": 0.8,
+   "humanize": [
+    0.0,
+    0.1
+   ]
+  },
+  "riser": {
+   "preset": "riser_hard",
+   "level": -20.0
+  },
+  "impact": {
+   "preset": "cine_impact",
+   "level": -16.0
+  }
+ },
+ "palette": {
+  "bass": {
+   "presets": [
+    "wobble",
+    "growl",
+    "reese"
+   ],
+   "level": -17.0,
+   "line": true,
+   "glide": 0.02,
+   "duck": [
+    "kick",
+    4.0
+   ],
+   "macros": {
+    "motion": 0.8,
+    "dirt": 0.7
+   }
+  },
+  "sub": {
+   "presets": [
+    "bass_sub_moog"
+   ],
+   "level": -18.5,
+   "line": true,
+   "duck": [
+    "kick",
+    6.0
+   ]
+  },
+  "lead": {
+   "presets": [
+    "supersaw",
+    "lead_80s_sync"
+   ],
+   "level": -19.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.2
+     }
+    ]
+   ]
+  },
+  "pad": {
+   "presets": [
+    "pad_dark",
+    "strings_section"
+   ],
+   "level": -24.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.3
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {
+  "drums": [
+   [
+    "compress",
+    {
+     "threshold": -14,
+     "ratio": 3.0,
+     "attack": 0.01,
+     "release": 0.1,
+     "makeup": 1.5
+    }
+   ]
+  ]
+ },
+ "master": {
+  "target_lufs": -13.0,
+  "glue": true
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    3,
+    60
+   ],
+   "bass": [
+    10,
+    60
+   ],
+   "mid": [
+    8,
+    60
+   ],
+   "presence": [
+    0.3,
+    20
+   ],
+   "air": [
+    0.05,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   16
+  ],
+  [
+   "build",
+   8
+  ],
+  [
+   "drop",
+   16
+  ],
+  [
+   "break",
+   16
+  ],
+  [
+   "build",
+   8
+  ],
+  [
+   "drop",
+   16
+  ],
+  [
+   "outro",
+   8
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Half time: kick on 1, snare on 3 (step 8) at 140 BPM, so it feels like 70.",
+   "The bass talks in sixteenths and triplets between the drums; leave beat 3 to the snare."
+  ],
+  "harmony": [
+   "One root note and its fifth; the movement is in the wobble, not in chords.",
+   "In melodic dubstep, four minor chords before the drop and the root and fifth in it."
+  ],
+  "melody": [
+   "Before the drop, a supersaw or strings melody; in the drop, the bass is the melody.",
+   "A short pickup of three notes leads into every drop."
+  ],
+  "sound": [
+   "Wobble and growl move with the tempo (their filters run in note values).",
+   "A breath of silence (moves.breath) before every drop, a riser into it."
+  ],
+  "mix": [
+   "Sub sine under the wobble, mono; the wobble high-passed above 100 Hz.",
+   "Master around -13 LUFS with the limiter under 5 dB: the drop's weight comes from the sub and the gaps, not from squashing.",
+   "Half-time drums are sparse, so their loudness reads low against their peaks: keep the snare's level around -16 LUFS, not -12."
+  ],
+  "avoid": [
+   "Four on the floor in the drop.",
+   "A drop without a build or a silence before it."
+  ]
+ },
+ "styles": {
+  "riddim": {
+   "title": "riddim",
+   "palette": {
+    "bass": {
+     "presets": [
+      "wobble",
+      "growl"
+     ],
+     "macros": {
+      "motion": 0.9,
+      "dirt": 0.8
+     }
+    }
+   },
+   "rules": {
+    "rhythm": [
+     "Repetitive: one bass figure of one or two bars, the same through the drop, with gaps between the hits."
+    ]
+   }
+  },
+  "melodic": {
+   "title": "melodic",
+   "palette": {
+    "bass": {
+     "presets": [
+      "reese",
+      "wobble"
+     ],
+     "macros": {
+      "motion": 0.5
+     }
+    }
+   },
+   "rules": {
+    "harmony": [
+     "A minor progression of four chords (i VI III VII) carried by supersaws and strings into the drop."
+    ]
+   }
+  }
+ }
+}

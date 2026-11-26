@@ -1,0 +1,137 @@
+{
+ "round": 6,
+ "date": "2026-11-26",
+ "rated_by": "Sagi",
+ "kind": "examples",
+ "note": "Sagi heard the worked examples of the new genres and approved them with the rest of round 5: \"כל השאר אני מאשר\", then \"נשמע אחלה סך הכל... תסיים לעבוד על הכל ותעלה\".",
+ "examples": [
+  {
+   "id": "ambient",
+   "rating": "good"
+  },
+  {
+   "id": "ambient_cello",
+   "rating": "good"
+  },
+  {
+   "id": "ambient_piano",
+   "rating": "good"
+  },
+  {
+   "id": "background",
+   "rating": "good"
+  },
+  {
+   "id": "boom_bap",
+   "rating": "good"
+  },
+  {
+   "id": "cinematic",
+   "rating": "good"
+  },
+  {
+   "id": "dnb",
+   "rating": "good"
+  },
+  {
+   "id": "dnb_jungle",
+   "rating": "good"
+  },
+  {
+   "id": "dnb_neuro",
+   "rating": "good"
+  },
+  {
+   "id": "dubstep",
+   "rating": "good"
+  },
+  {
+   "id": "dubstep_growl",
+   "rating": "good"
+  },
+  {
+   "id": "dubstep_melodic",
+   "rating": "good"
+  },
+  {
+   "id": "folk",
+   "rating": "good"
+  },
+  {
+   "id": "folk_fingerpicked",
+   "rating": "good"
+  },
+  {
+   "id": "folk_waltz",
+   "rating": "good"
+  },
+  {
+   "id": "hard_techno",
+   "rating": "good"
+  },
+  {
+   "id": "hard_techno_rave",
+   "rating": "good"
+  },
+  {
+   "id": "hard_techno_schranz",
+   "rating": "good"
+  },
+  {
+   "id": "house",
+   "rating": "good"
+  },
+  {
+   "id": "jazz_bossa",
+   "rating": "good"
+  },
+  {
+   "id": "jazz_bossa_ballad",
+   "rating": "good"
+  },
+  {
+   "id": "jazz_bossa_trio",
+   "rating": "good"
+  },
+  {
+   "id": "lofi",
+   "rating": "good"
+  },
+  {
+   "id": "phonk",
+   "rating": "good"
+  },
+  {
+   "id": "phonk_gym",
+   "rating": "good"
+  },
+  {
+   "id": "phonk_memphis",
+   "rating": "good"
+  },
+  {
+   "id": "solo_piano",
+   "rating": "good"
+  },
+  {
+   "id": "solo_piano_lullaby",
+   "rating": "good"
+  },
+  {
+   "id": "solo_piano_nocturne",
+   "rating": "good"
+  },
+  {
+   "id": "synthwave",
+   "rating": "good"
+  },
+  {
+   "id": "techno",
+   "rating": "good"
+  },
+  {
+   "id": "trap",
+   "rating": "good"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 """Subtractive (virtual analog) engine: two oscillators, sub, noise, ladder or state-variable filter."""
 import numpy as np
 from numba import njit
+from scipy import signal
 
 from ..core import (SR, TAU, biquad, butter, drift, env_adsr, env_gate, hp1, ladder, lp1, mtof, noise, osc_pulse,
                     osc_saw, osc_sine, osc_sync, osc_tri, place, secs, smooth, svf, to_stereo)
@@ -18,6 +19,8 @@ SUB_DEFAULT = dict(
     sync_env=0.0,    # extra semitones on the synced oscillator at note start, falling over sync_decay seconds
     sync_decay=0.4,
     hpf=0.0,         # static high-pass in Hz after the filter (0 = off): thins the low end like a Juno's HPF
+    fold=0.0,        # > 0: the oscillators are driven this hard into a wavefolder before the filter (0 = off)
+    fold_bias=0.0,   # offset into the folder: asymmetric folds, even harmonics
 )
 
 
@@ -30,6 +33,14 @@ def _wave(kind, f, rng, t, p):
     if kind == "tri":
         return osc_tri(f, rng.random())
     return osc_sine(f, rng.random())
+
+
+def _fold(x, amount, bias):
+    """Sine wavefolder, 4x oversampled so the new harmonics do not alias."""
+    up = signal.resample_poly(x, 4, 1)
+    y = signal.resample_poly(np.sin((up * amount + bias) * np.pi / 2.0), 1, 4)[:len(x)]
+    y = y - y.mean()
+    return y * np.sqrt(np.mean(x ** 2) / (np.mean(y ** 2) + 1e-30))      # same level: the fold changes timbre
 
 
 def sub_voice(freq, gate, p, vel=1.0, seed=0):
@@ -71,6 +82,8 @@ def sub_voice(freq, gate, p, vel=1.0, seed=0):
         c += noise(n, rng) * p["noise_lv"] * 0.4
     L += c
     R += c
+    if p["fold"] > 0:
+        L, R = (_fold(ch, p["fold"], p["fold_bias"]) for ch in (L, R))
     fenv = env_gate(gate, p["fa"], p["fd"], p["fs"], p["fr"])
     amt = p["env_amt"] * (1.0 - p["vel_env"] * (1.0 - vel))
     octs = amt * fenv + p["keytrack"] * np.log2(np.maximum(f, 1.0) / 261.63)

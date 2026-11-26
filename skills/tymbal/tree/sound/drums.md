@@ -65,6 +65,11 @@ Two tuned partials (`modes`: `[frequency, level, decay]` each) with a pitch `dro
 | `cowbell` | `human=0.0` | above 0 every hit differs slightly |
 | `blip` | `f0=2500, decay=0.03, drop=0.0, noise=0.0, drive=0.0` | clave, woodblock; with `drop=14` a laser zap |
 | `taiko` | `f0=62, decay=0.9, bend=0.22, slap_lv=1.0, slap_lp=2600` | big membrane drum |
+| `brush` | `swish=0.8, tap=0.4, length=0.35, tone=4000` | brushes on a snare: jazz, bossa, quiet beds |
+| `cajon` | `f0=85, decay=0.18, slap=0.0, slap_fc=3000` | `slap` 0 the box's bass tone, 1 the edge slap |
+| `frame_drum` | `f0=110, decay=0.35, damp=0.3` | circular-membrane modes; `damp` is the hand on the skin |
+| `tambourine` | `decay=0.12, jingle=0.8, skin=0.2` | metal jingles and a little skin |
+| `fmdrum` | `f0=55, ratio=1.0, index=3.0, index_decay=0.04, decay=0.15, drop=24, drop_time=0.04, noise_lv=0, noise_decay=0.03, drive_db=0` | two-operator FM: tight kicks (ratio 1), toms, metal and bells (ratio 1.41 to 3.5, long `index_decay`); `decay` is the time constant |
 | `bass808` | `drive=8.0, a_tau=0.9, glide=0.06, tone=900` | pitched 808: give it notes; a fifth item `True` slides |
 | `impact`, `riser` | `f_end, length` and `length, f0` | cinematic one-shots; place a riser so it ends on the hit |
 

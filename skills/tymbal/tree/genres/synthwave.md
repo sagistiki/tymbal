@@ -2,7 +2,8 @@
 
 Tempo 84 to 120 BPM, usually 104. Swing 50 percent (straight).
 Master to -14 LUFS.
-A full example to start from: `examples/synthwave.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `synthwave.py`: Synthwave, 104 BPM, A minor, 4-bar intro + 8-bar chorus.
 
 ## Rhythm
 

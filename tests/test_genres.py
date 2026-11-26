@@ -10,11 +10,21 @@ from tymbal.core import SR
 from tymbal.session import Session
 
 ROOT = Path(__file__).parents[1]
-NAMES = ["boom_bap", "trap", "lofi", "techno", "house", "cinematic", "background", "synthwave"]
+FIRST = ["boom_bap", "trap", "lofi", "techno", "house", "cinematic", "background", "synthwave"]
+NEW = ["hard_techno", "dnb", "dubstep", "phonk", "solo_piano", "folk", "ambient", "jazz_bossa"]
+NAMES = FIRST + NEW
 
 
-def test_all_eight_packs_exist():
+def test_all_sixteen_packs_exist():
     assert sorted(genres.names()) == sorted(NAMES)
+
+
+@pytest.mark.parametrize("name", NEW)
+def test_every_new_pack_has_styles_and_full_rules(name):
+    p = genres.get(name)
+    assert len(p.styles) >= 2 and all(p.rules[k] for k in ("rhythm", "harmony", "melody", "sound", "mix", "avoid"))
+    for st in p.styles:
+        assert genres.get(name, style=st).style == st
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -58,3 +68,43 @@ def test_example_session_renders_clean(name):
     assert len(r.mix) == int(round(s.seconds * SR)) and 8.0 <= s.seconds <= 45.0
     assert r.report.get("limiter_reduction_db", 0) <= 6.0
     assert np.array_equal(r.mix, runpy.run_path(str(ROOT / "skills" / "tymbal" / "examples" / f"{name}.py"))["session"].render().mix)
+
+
+# ------------------------------------------------------------------ styles and default macros (0.2)
+import json as _json
+
+
+def test_a_style_changes_tempo_sounds_and_rules():
+    base, ind = genres.get("techno"), genres.get("techno", style="industrial")
+    assert ind.style == "industrial" and "industrial" in base.styles and base.style is None
+    assert ind.bpm[1] > base.bpm[1] and ind.kit["kick"]["preset"] == "kick_hard"
+    assert len(ind.rules["sound"]) > len(base.rules["sound"])
+    assert genres.get("techno", style="acid").palette["bass"]["presets"][0] == "acid"
+
+
+def test_an_unknown_style_names_the_known_ones():
+    with pytest.raises(KeyError, match="hypnotic"):
+        genres.get("techno", style="polka")
+
+
+def test_a_style_with_a_missing_sound_fails_at_get(tmp_path, monkeypatch):
+    d = _json.loads((genres.DATA / "techno.json").read_text())
+    d["styles"] = {"broken": {"kit": {"kick": {"preset": "kick_that_is_not_there"}}}}
+    (tmp_path / "broken_techno.json").write_text(_json.dumps(d))
+    monkeypatch.setattr(genres, "DATA", tmp_path)
+    with pytest.raises(KeyError, match="kick_that_is_not_there"):
+        genres.get("broken_techno", style="broken")
+
+
+def test_pack_macros_are_defaults_a_part_can_override():
+    pack = genres.get("techno", style="industrial")
+    s = pack.session(bars=1)
+    pack.drums(s, {"kick": ["x...x...x...x..."]}, bars=[0])
+    assert s.tracks["kick"].macros == pack.kit["kick"]["macros"]
+    t = pack.session(bars=1)
+    pack.drums(t, {"kick": ["x..."]}, bars=[0], macros={"kick": {"dirt": 0.1}})
+    assert t.tracks["kick"].macros["dirt"] == 0.1
+    acid = genres.get("techno", style="acid")
+    u = acid.session(bars=1)
+    assert acid.part(u, "bass").macros == acid.palette["bass"]["macros"]
+    assert acid.part(u, "bass", name="b2", preset="bass_sub_moog").macros == {}       # another sound: no defaults

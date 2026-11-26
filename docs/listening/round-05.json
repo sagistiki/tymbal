@@ -1,0 +1,638 @@
+{
+ "round": 5,
+ "date": "2026-11-26",
+ "rated_by": "Sagi",
+ "note": "Sagi listened to round 5 and approved it in one message: \"כל השאר אני מאשר\". His notes were applied first (tests/test_round5_notes.py): the piano \"לא נשמע כאילו יש לו מספיק חלל\" (its own hall, pitch panning, width), the flute \"חסר אוויר... נשמע אלקטרוני\" (air and wander), the strings \"חסר להם טבעיות ועדינות\" (darker top, slower attack, eight loose players). Then: \"מיציתי מלשמוע החלטות שלך, נשמע אחלה סך הכל... תסיים לעבוד על הכל ותעלה\".",
+ "clips": [
+  {
+   "id": "bass_upright__centre",
+   "family": "bass_upright",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_upright__bright_0",
+   "family": "bass_upright",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_upright__bright_1",
+   "family": "bass_upright",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_upright__length_0",
+   "family": "bass_upright",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_upright__length_1",
+   "family": "bass_upright",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_upright__depth_0",
+   "family": "bass_upright",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass_upright__depth_1",
+   "family": "bass_upright",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "brushes__centre",
+   "family": "brushes",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "brushes__length_0",
+   "family": "brushes",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "brushes__length_1",
+   "family": "brushes",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "brushes__bright_0",
+   "family": "brushes",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "brushes__bright_1",
+   "family": "brushes",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "brushes__punch_0",
+   "family": "brushes",
+   "point": "punch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "brushes__punch_1",
+   "family": "brushes",
+   "point": "punch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cajon__centre",
+   "family": "cajon",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cajon__bright_0",
+   "family": "cajon",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cajon__bright_1",
+   "family": "cajon",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cajon__depth_0",
+   "family": "cajon",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cajon__depth_1",
+   "family": "cajon",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cajon__length_0",
+   "family": "cajon",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cajon__length_1",
+   "family": "cajon",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cello__centre",
+   "family": "cello",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cello__motion_0",
+   "family": "cello",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cello__motion_1",
+   "family": "cello",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cello__bright_0",
+   "family": "cello",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cello__bright_1",
+   "family": "cello",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cello__width_0",
+   "family": "cello",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cello__width_1",
+   "family": "cello",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clarinet__centre",
+   "family": "clarinet",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clarinet__bright_0",
+   "family": "clarinet",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clarinet__bright_1",
+   "family": "clarinet",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clarinet__motion_0",
+   "family": "clarinet",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clarinet__motion_1",
+   "family": "clarinet",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clarinet__width_0",
+   "family": "clarinet",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "clarinet__width_1",
+   "family": "clarinet",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "flute__centre",
+   "family": "flute",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "flute__bright_0",
+   "family": "flute",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "flute__bright_1",
+   "family": "flute",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "flute__motion_0",
+   "family": "flute",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "flute__motion_1",
+   "family": "flute",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "flute__length_0",
+   "family": "flute",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "flute__length_1",
+   "family": "flute",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "frame_drum__centre",
+   "family": "frame_drum",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "frame_drum__pitch_0",
+   "family": "frame_drum",
+   "point": "pitch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "frame_drum__pitch_1",
+   "family": "frame_drum",
+   "point": "pitch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "frame_drum__length_0",
+   "family": "frame_drum",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "frame_drum__length_1",
+   "family": "frame_drum",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "frame_drum__bright_0",
+   "family": "frame_drum",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "frame_drum__bright_1",
+   "family": "frame_drum",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_nylon__centre",
+   "family": "guitar_nylon",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_nylon__bright_0",
+   "family": "guitar_nylon",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_nylon__bright_1",
+   "family": "guitar_nylon",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_nylon__length_0",
+   "family": "guitar_nylon",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_nylon__length_1",
+   "family": "guitar_nylon",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_nylon__width_0",
+   "family": "guitar_nylon",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_nylon__width_1",
+   "family": "guitar_nylon",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__centre",
+   "family": "guitar_steel",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__bright_0",
+   "family": "guitar_steel",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__bright_1",
+   "family": "guitar_steel",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__length_0",
+   "family": "guitar_steel",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__length_1",
+   "family": "guitar_steel",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__width_0",
+   "family": "guitar_steel",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__width_1",
+   "family": "guitar_steel",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__punch_0",
+   "family": "guitar_steel",
+   "point": "punch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "guitar_steel__punch_1",
+   "family": "guitar_steel",
+   "point": "punch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__centre",
+   "family": "piano",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__bright_0",
+   "family": "piano",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__bright_1",
+   "family": "piano",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__length_0",
+   "family": "piano",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__length_1",
+   "family": "piano",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__width_0",
+   "family": "piano",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__width_1",
+   "family": "piano",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__depth_0",
+   "family": "piano",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "piano__depth_1",
+   "family": "piano",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__centre",
+   "family": "strings_section",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__bright_0",
+   "family": "strings_section",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__bright_1",
+   "family": "strings_section",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__width_0",
+   "family": "strings_section",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__width_1",
+   "family": "strings_section",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__length_0",
+   "family": "strings_section",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__length_1",
+   "family": "strings_section",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__punch_0",
+   "family": "strings_section",
+   "point": "punch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "strings_section__punch_1",
+   "family": "strings_section",
+   "point": "punch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tambourine__centre",
+   "family": "tambourine",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tambourine__length_0",
+   "family": "tambourine",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tambourine__length_1",
+   "family": "tambourine",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tambourine__bright_0",
+   "family": "tambourine",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tambourine__bright_1",
+   "family": "tambourine",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tambourine__width_0",
+   "family": "tambourine",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "tambourine__width_1",
+   "family": "tambourine",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  }
+ ]
+}

@@ -12,10 +12,11 @@ from pathlib import Path
 import numpy as np
 
 from .. import drums, fx, synths
-from ..core import SR, mtof, secs, to_stereo
+from ..core import SR, mtof, note_seconds, secs, to_stereo
+from . import macros
 
 DATA = Path(__file__).parent / "data"
-SYNTH_KINDS = ("sub", "fm", "wt", "ks", "modal")
+SYNTH_KINDS = ("sub", "fm", "wt", "ks", "modal", "acoustic")
 KINDS = SYNTH_KINDS + tuple(drums.HITS) + ("bass808", "impact", "riser", "fx")
 ROLES = ("bass", "keys", "pad", "lead", "cine", "kick", "snare", "hat", "perc", "fx")
 STATUSES = ("approved", "pending", "rejected")
@@ -26,6 +27,7 @@ _SYNTH_KEYS = {
     "wt": set(synths.WT_DEFAULT),
     "ks": set(synths.KS_DEFAULT),
     "modal": set(synths.MODAL_DEFAULT) | {"modes"},
+    "acoustic": set(synths.ACOUSTIC_DEFAULT),
     "fm": {"ops", "mod", "out", "keyscale", "stereo_cents", "width", "gain", "vib", "vib_rate", "vib_delay",
            "phase_rand", "vel_amp"},
 }
@@ -78,9 +80,16 @@ def _check_params(kind, params, bad):
 
 def _check_chain_args(name, args, bad):
     allowed = _arg_names(fx.FX[name], {"x", "key"})
-    for k in args:
+    for k, v in args.items():
         if k not in allowed:
             raise bad(f"effect '{name}' has no argument '{k}'")
+        if isinstance(v, str) and k.startswith("time"):
+            try:
+                note_seconds(v, 120.0)
+            except ValueError as e:
+                raise bad(f"effect '{name}': {e}") from None
+        elif isinstance(v, str) and not isinstance(inspect.signature(fx.FX[name]).parameters[k].default, str):
+            raise bad(f"effect '{name}': '{k}' must be a number, not '{v}'")
 
 
 @dataclass(frozen=True)
@@ -102,6 +111,8 @@ class Preset:
     title_he: str = ""
     character_he: str = ""
     audition: dict = field(default_factory=dict)
+    macros: dict = field(default_factory=dict)              # a family: macro name -> {target: [low, high(, "log")]}
+    macro_fingerprints: dict = field(default_factory=dict)  # point name ("dirt=1") -> locked fingerprint
 
 
 def load_file(path):
@@ -143,12 +154,15 @@ def from_dict(d, name="<inline>"):
         _check_chain_args(step[0], step[1], bad)
         chain.append((step[0], step[1]))
     _check_params(d["kind"], d["params"], bad)
+    macros.check(d, bad)
     unknown = set(d) - set(Preset.__dataclass_fields__)
     if unknown:
         raise bad(f"unknown field(s): {', '.join(sorted(unknown))}")
     d = dict(d, chain=tuple(chain), genres=tuple(d.get("genres", ())))
     if d.get("fingerprint") is not None:
         d["fingerprint"] = tuple(d["fingerprint"])
+    if d.get("macro_fingerprints"):
+        d["macro_fingerprints"] = {k: tuple(v) for k, v in d["macro_fingerprints"].items()}
     return Preset(**d)
 
 
@@ -215,6 +229,9 @@ def save(p, user=False):
     d["chain"] = [[n, a] for n, a in p.chain]
     d["genres"] = list(p.genres)
     d["fingerprint"] = list(p.fingerprint) if p.fingerprint is not None else None
+    d["macro_fingerprints"] = {k: list(v) for k, v in p.macro_fingerprints.items()}
+    if not d["macros"]:
+        del d["macros"], d["macro_fingerprints"]
     if user:
         base = user_dir() or Path.cwd() / "tymbal-presets"
         if list(DATA.glob(f"*/{p.id}.json")):
@@ -233,11 +250,17 @@ def _resolve(p):
     return get(p) if isinstance(p, str) else p
 
 
-def apply_chain(p, x, key=None):
-    """Run a track through the preset's insert chain. key feeds sidechain steps (defaults to the track)."""
+def _timed(args, bpm):
+    """Chain arguments with note values ("1/8d") turned into seconds at this tempo."""
+    return {k: note_seconds(v, bpm) if isinstance(v, str) and k.startswith("time") else v for k, v in args.items()}
+
+
+def apply_chain(p, x, key=None, bpm=120.0):
+    """Run a track through the preset's insert chain. key feeds sidechain steps (defaults to the track).
+    bpm turns note values in the chain into seconds; outside a session it is 120."""
     p = _resolve(p)
     x = to_stereo(x)
-    for name, args in p.chain:
+    for name, args in ((n, _timed(a, bpm)) for n, a in p.chain):
         if name == "duck":
             x = fx.duck(x, x if key is None else key, **args)
         else:

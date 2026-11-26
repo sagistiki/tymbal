@@ -1,0 +1,144 @@
+{
+ "title": "Solo piano",
+ "bpm": [
+  60,
+  72,
+  90
+ ],
+ "swing": 0.5,
+ "kit": {},
+ "palette": {
+  "piano": {
+   "presets": [
+    "piano"
+   ],
+   "level": -16.0,
+   "fx": [
+    [
+     "room",
+     {
+      "mix": 0.18
+     }
+    ]
+   ]
+  },
+  "piano_low": {
+   "presets": [
+    "piano"
+   ],
+   "level": -18.0,
+   "fx": [
+    [
+     "room",
+     {
+      "mix": 0.18
+     }
+    ]
+   ],
+   "macros": {
+    "depth": 0.7
+   }
+  }
+ },
+ "buses": {},
+ "master": {
+  "target_lufs": -18.0,
+  "glue": false
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    0,
+    45
+   ],
+   "bass": [
+    8,
+    65
+   ],
+   "mid": [
+    15,
+    80
+   ],
+   "presence": [
+    0,
+    25
+   ],
+   "air": [
+    0,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "a",
+   8
+  ],
+  [
+   "b",
+   8
+  ],
+  [
+   "a",
+   8
+  ],
+  [
+   "coda",
+   4
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Rubato in feel: humanize_notes on every part, a little longer notes at phrase ends.",
+   "Left hand on the beats (or arpeggios in eighths), right hand free."
+  ],
+  "harmony": [
+   "Diatonic with colour: add9, sus2, maj7; a borrowed iv in a major key for the turn; the bass moves in steps.",
+   "End phrases on a suspension that resolves a beat later; end the piece on the tonic with an added ninth."
+  ],
+  "melody": [
+   "One phrase of two bars, answered (moves.answer) and repeated with a change; the top note rises to a peak in the third phrase.",
+   "Double the melody an octave lower in the left hand for the climax only."
+  ],
+  "sound": [
+   "One piano, one room. Velocity is the expression: 0.45 to 0.9 inside a phrase.",
+   "Use the piano's depth macro for a darker left hand and its bright macro for a soft top."
+  ],
+  "mix": [
+   "Quiet master (-18 LUFS), no glue compressor; let the dynamics breathe.",
+   "Pan nothing: one instrument, one place; the piano's own width is enough."
+  ],
+  "avoid": [
+   "Every note at the same velocity.",
+   "Block chords on every beat for the whole piece."
+  ]
+ },
+ "styles": {
+  "neo_classical": {
+   "title": "neo-classical",
+   "bpm": [
+    60,
+    66,
+    76
+   ],
+   "rules": {
+    "rhythm": [
+     "Repeating left-hand arpeggios (Einaudi-style), the melody in long notes above them."
+    ]
+   }
+  },
+  "lullaby": {
+   "title": "lullaby",
+   "bpm": [
+    56,
+    62,
+    70
+   ],
+   "rules": {
+    "melody": [
+     "A simple tune in a high register, in 3/4 feel, very soft (velocity 0.4 to 0.6)."
+    ]
+   }
+  }
+ }
+}

@@ -2,7 +2,16 @@
 
 Tempo 126 to 140 BPM, usually 132. Swing 50 percent (straight).
 Master to -13 LUFS.
-A full example to start from: `examples/techno.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `techno.py`: Techno, 132 BPM, F minor, 16 bars built by layers.
+
+## Styles
+
+Open one with `genres.get("techno", style=...)`. Each changes the tempo, some sounds and adds rules:
+
+- `hypnotic` (128 BPM): Fewer elements, longer loops: one percussion figure that shifts by a sixteenth every 8 bars. No melody: a single stab or a filtered chord that only changes its brightness. Long delays and a dark pad do the work; drive stays low. A breakdown with a riser: hypnotic techno keeps the kick going and only takes layers away.
+- `acid` (132 BPM): The acid line is the lead: six to ten notes, two or three slides, accents on the off-sixteenths, the filter opened by hand over 8 to 16 bars. Turn the acid's motion and brightness up across the section with track.gain and the bright macro on a second copy.
+- `industrial` (140 BPM): The kick is distorted and long; leave the off-beat empty for its tail. Metal on the hats (ring modulation), noise beds instead of pads, everything driven. Clean, bright chords: industrial lives in noise and metal.
 
 ## Rhythm
 

@@ -23,19 +23,13 @@ import soundfile as sf
 
 from . import __version__, drums, fx, measure, synths
 from .compose import midi
-from .core import SR, db, hp1, place, secs, to_stereo
+from .core import note_seconds, SR, db, hp1, place, secs, to_stereo
+from .clip import Clip, Slices
 from .presets import store
+from .presets.macros import with_macros
 
 _EXTRA = 6.0          # seconds rendered past the end so effect tails exist to be trimmed or folded
 _LINES = {"sub": synths.sub_line, "fm": synths.fm_line, "wt": synths.wt_line}
-
-
-def note_seconds(value, bpm):
-    """A note value as seconds at a tempo: "1/4" is one beat, "1/8d" a dotted eighth, "1/8t" a triplet eighth."""
-    m = re.fullmatch(r"(\d+)/(\d+)([dt]?)", value)
-    if not m or int(m.group(2)) == 0:
-        raise ValueError(f"'{value}' is not a note value; write it like \"1/8\", \"1/8d\" (dotted) or \"1/8t\" (triplet)")
-    return 240.0 / bpm * int(m.group(1)) / int(m.group(2)) * {"": 1.0, "d": 1.5, "t": 2.0 / 3.0}[m.group(3)]
 
 
 def _check_fx(chain, bpm=120.0):
@@ -76,10 +70,13 @@ class Result:
 
 
 class Track:
-    def __init__(self, session, name, source, level, bus, fx_chain, line, glide, duck, pan, params=None):
+    def __init__(self, session, name, source, level, bus, fx_chain, line, glide, duck, pan, params=None, macros=None):
         self.session, self.name, self.source = session, name, source
         self.level, self.bus, self.fx, self.line, self.glide, self.duck, self.pan = level, bus, fx_chain, line, glide, duck, pan
         self.params = dict(params or {})
+        self.macros = dict(macros or {})
+        self.muted = False                 # bounced into a clip: rendered for the clip, left out of the mix
+        self._chops = []
         self._notes, self._hits, self._gain = [], [], []
 
     def _preset(self):
@@ -90,11 +87,31 @@ class Track:
             p = store.from_dict(d, f"track '{self.name}'")
         else:
             p = store.get(self.source)
+        if self.macros:
+            p = with_macros(p, self.macros)
         if not self.params:
             return p
         merged = {**p.params, **self.params}
         store._check_params(p.kind, merged, lambda msg: ValueError(f"track '{self.name}': {msg}"))
         return dataclasses.replace(p, params=merged)
+
+    def chops(self, where, events, repeat=1, every=1):
+        """Play slices of a sliced clip. events: (step, slice[, velocity[, semitones]]) relative to a bar.
+        A slice plays until its end or until the next chop on this track, like one sampler voice."""
+        if not isinstance(self.source, Slices):
+            raise ValueError(f"track '{self.name}': chops need a sliced clip as the source (clip.slice(n))")
+        s = self.session
+        start = s._bar_of(where)
+        for r in range(repeat):
+            for ev in events:
+                step, idx = ev[0], int(ev[1])
+                if not 0 <= idx < self.source.n:
+                    raise ValueError(f"track '{self.name}': the clip has {self.source.n} slices (0 to "
+                                     f"{self.source.n - 1}), not slice {idx}")
+                vel = float(ev[2]) if len(ev) > 2 else 1.0
+                semis = float(ev[3]) if len(ev) > 3 else 0.0
+                self._chops.append((max(0.0, round(s.at(start + r * every, step), 6)), idx, vel, semis))
+        return self
 
     def gain(self, points):
         """Volume automation after the level is set: (seconds, dB) points, straight lines between them."""
@@ -140,16 +157,51 @@ class Track:
         s = self.session
         if callable(self.source):
             return None        # a function's output depends on more than its text (closures, globals): never cached
+        if isinstance(self.source, (Clip, Slices)):
+            clip = self.source.clip if isinstance(self.source, Slices) else self.source
+            k = clip.key(s, total)
+            if k is None:
+                return None
+            src = [k, len(self.source) if isinstance(self.source, Slices) else 0, sorted(self._chops)]
         else:
             p = self._preset()
-            src = dataclasses.asdict(dataclasses.replace(p, status="", round=0, note="", fingerprint=None))
+            src = dataclasses.asdict(dataclasses.replace(p, status="", round=0, note="", fingerprint=None,
+                                                         macro_fingerprints={}))
         blob = json.dumps([__version__, src, sorted(self._notes, key=repr), sorted(self._hits), self.fx, self.line,
-                           self.glide, total, s.loop], sort_keys=True, default=str)
+                           self.glide, total, s.loop, s.bpm], sort_keys=True, default=str)
         return hashlib.sha1(blob.encode("utf-8")).hexdigest()
+
+    def _render_clip(self, n):
+        s = self.session
+        x = np.zeros((n, 2))
+        if isinstance(self.source, Clip):
+            audio = self.source.render(s)
+            for t, vel in sorted(self._hits):
+                place(x, audio, t, vel)
+            return _run_fx(x, self.fx)
+        whole = self.source.clip.render(s)
+        edges = np.linspace(0, len(whole), self.source.n + 1).astype(int)
+        events = sorted(self._chops)
+        fin = secs(0.001)
+        for k, (t, idx, vel, semis) in enumerate(events):
+            seg = whole[edges[idx]:edges[idx + 1]]
+            if semis:
+                seg = Clip.from_array(seg).pitch(semis).render()
+            seg = seg.copy()
+            if k + 1 < len(events):                        # one voice: the next chop cuts this one off
+                seg = seg[:max(1, secs(events[k + 1][0] - t))]
+            fout = min(len(seg), secs(0.003))
+            seg[:min(fin, len(seg))] *= np.linspace(0.0, 1.0, min(fin, len(seg)))[:, None]
+            if fout:
+                seg[len(seg) - fout:] *= np.linspace(1.0, 0.0, fout)[:, None]
+            place(x, seg, t, vel)
+        return _run_fx(x, self.fx)
 
     def _render(self, total):
         s = self.session
         n = secs(total)
+        if isinstance(self.source, (Clip, Slices)):
+            return self._render_clip(n)
         if callable(self.source):
             x = to_stereo(np.asarray(self.source(s), dtype=float))
             x = np.vstack([x, np.zeros((max(0, n - len(x)), 2))])[:n]
@@ -174,7 +226,7 @@ class Track:
             for k, (t, vel) in enumerate(sorted(self._hits)):
                 place(x, src(seed=k) if p.kind in ("impact", "riser") else src(vel, k), t,
                       vel if p.kind in ("impact", "riser") else 1.0)
-        return _run_fx(store.apply_chain(p, x), self.fx)
+        return _run_fx(store.apply_chain(p, x, bpm=s.bpm), self.fx)
 
 
 class Session:
@@ -189,6 +241,7 @@ class Session:
         self._seconds = seconds
         self._sections, self.tracks, self._buses = [], {}, {}
         self.master_fx = []
+        self._extra = _EXTRA
         self.cache_dir = Path(cache_dir) if cache_dir else None
         self._mem, self.rendered, self._gain = {}, [], []
 
@@ -227,14 +280,57 @@ class Session:
 
     # ---- building
     def track(self, name, source, level=-20.0, bus="music", fx=(), line=False, glide=0.0, duck=None, pan=0.0,
-              params=None):
+              params=None, macros=None):
         """source: a preset id, or a function(session) -> stereo array for a sound written on the spot.
-        params overrides preset parameters for this track only (a tom's pitch, a hat's decay)."""
-        tr = Track(self, name, source, float(level), bus, _check_fx(fx, self.bpm), line, glide, duck, float(pan), params)
-        if not callable(source):
+        params overrides preset parameters for this track only (a tom's pitch, a hat's decay).
+        macros sets a family's macros for this track: {"dirt": 0.8}; 0.5 is the sound as written."""
+        tr = Track(self, name, source, float(level), bus, _check_fx(fx, self.bpm), line, glide, duck, float(pan), params,
+                   macros)
+        if not callable(source) and not isinstance(source, (Clip, Slices)):
             tr._preset()
         self.tracks[name] = tr
         return tr
+
+    def bounce(self, tracks, bars=None, keep=False):
+        """Tracks rendered into a clip to cut up and play again: after their own effects, level and pan, before
+        the buses. bars: None for the whole piece, n for the first n bars, (start, n) for n bars from a bar.
+        The bounced tracks leave the mix unless keep=True (the clip is played instead)."""
+        names = [tracks] if isinstance(tracks, str) else list(tracks)
+        for name in names:
+            if name not in self.tracks:
+                raise ValueError(f"cannot bounce '{name}': no track by that name (tracks: {', '.join(self.tracks)})")
+        if bars is None:
+            start, length = 0.0, None
+        else:
+            first, count = (0, bars) if isinstance(bars, int) else bars
+            start, length = first * self.bar, count * self.bar
+        if not keep:
+            for name in names:
+                self.tracks[name].muted = True
+        return Clip(self, names, start, length)
+
+    def _track_audio(self, tr, total, n):
+        """One track after its own effects, level, pan and volume moves, fitted to the piece."""
+        x = self._fit(self._stem(tr, total), n)
+        if np.abs(x).max() > 1e-6:
+            x = x * db(tr.level - measure.lufs(x))
+            if tr.pan:
+                a = (np.clip(tr.pan, -1, 1) + 1.0) * np.pi / 4.0
+                x = x * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2.0)
+            if tr._gain:
+                x = x * _curve(tr._gain, n)
+        return x
+
+    def _bounce_audio(self, names, start, length):
+        n = secs(self.seconds)
+        total = self.seconds + _EXTRA
+        mix = sum(self._track_audio(self.tracks[name], total, n) for name in names)
+        a = secs(start)
+        m = secs(length) if length is not None else n - a
+        out = np.zeros((m, 2))
+        part = mix[a:a + m]
+        out[:len(part)] = part
+        return out
 
     def gain(self, points):
         """Volume automation on the whole mix before the master: the piece's large-scale dynamics."""
@@ -294,24 +390,21 @@ class Session:
         total = self.seconds + _EXTRA
         self.rendered = []
         stems = {}
-        for name, tr in self.tracks.items():
-            x = self._fit(self._stem(tr, total), n)
-            if np.abs(x).max() > 1e-6:
-                x = x * db(tr.level - measure.lufs(x))
-                if tr.pan:
-                    a = (np.clip(tr.pan, -1, 1) + 1.0) * np.pi / 4.0
-                    x = x * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2.0)
-                if tr._gain:
-                    x = x * _curve(tr._gain, n)
-            stems[name] = x
-        for name, tr in self.tracks.items():
+        playing = {name: tr for name, tr in self.tracks.items() if not tr.muted}
+        for name, tr in playing.items():
+            stems[name] = self._track_audio(tr, total, n)
+        keys = {}                                  # a bounced (muted) track can still key a duck
+        for name, tr in playing.items():
+            if tr.duck and tr.duck[0] not in stems and tr.duck[0] in self.tracks:
+                keys[tr.duck[0]] = self._track_audio(self.tracks[tr.duck[0]], total, n)
+        for name, tr in playing.items():
             if tr.duck:
                 key, depth = tr.duck
-                if key not in stems:
+                if key not in stems and key not in keys:
                     raise ValueError(f"track '{name}': duck key '{key}' is not a track")
-                stems[name] = fx.duck(stems[name], stems[key], float(depth), 0.003, 0.12)
+                stems[name] = fx.duck(stems[name], stems.get(key, keys.get(key)), float(depth), 0.003, 0.12)
         buses = {}
-        for name, tr in self.tracks.items():
+        for name, tr in playing.items():
             buses[tr.bus] = buses.get(tr.bus, 0) + stems[name]
         mix = np.zeros((n, 2))
         for bname, x in buses.items():

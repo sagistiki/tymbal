@@ -2,7 +2,8 @@
 
 Tempo 68 to 88 BPM, usually 78. Swing 60 percent.
 Master to -16 LUFS.
-A full example to start from: `examples/lofi.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `lofi.py`: Lo-fi, 78 BPM, Ab major, 8 bars, with a vinyl-crackle track written on the spot.
 
 ## Rhythm
 

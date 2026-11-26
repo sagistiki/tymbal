@@ -2,7 +2,8 @@
 
 Tempo 60 to 140 BPM, usually 120. Swing 50 percent (straight).
 Master to -15 LUFS, no bus compressor.
-A full example to start from: `examples/cinematic.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `cinematic.py`: Dramatic music for a 30-second advert: D minor, 120 BPM, one build to a hit at 0:24.
 
 ## Rhythm
 

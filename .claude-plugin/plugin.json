@@ -1,7 +1,7 @@
 {
   "name": "tymbal",
   "description": "A synth studio for coding agents: synths, drum machines and effects written in code, full tracks, and music fitted to video. No samples, no audio model, nothing to download.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "Sagi Stiki" },
   "homepage": "https://sagistiki.github.io/tymbal/",
   "repository": "https://github.com/sagistiki/tymbal",

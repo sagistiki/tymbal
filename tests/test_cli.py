@@ -26,7 +26,7 @@ def test_presets_can_show_what_is_still_waiting_for_a_listen(tmp_path, monkeypat
     rows = json.loads(run("presets", "--status", "pending", "--json").stdout)
     monkeypatch.delenv("TYMBAL_PRESETS")
     store.reload()
-    assert [r["id"] for r in rows] == ["my_unheard_pluck"] and rows[0]["status"] == "pending"
+    assert "my_unheard_pluck" in [r["id"] for r in rows] and all(r["status"] == "pending" for r in rows)
 
 
 def test_render_runs_a_session_file_and_prints_the_report(tmp_path):

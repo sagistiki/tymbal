@@ -1,0 +1,134 @@
+<title>__TITLE__</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f2f4f8; --surface: #ffffff; --surface-2: #e9edf3; --line: #d5dbe5;
+  --ink: #141a24; --ink-2: #56607a; --ink-3: #8a93a8; --accent: #2b55e6; --accent-ink: #ffffff; --wave: #b9c2d3;
+  --win: #128a52; --win-bg: #dff4ea;
+  --sans: "IBM Plex Sans Hebrew", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1219; --surface: #171c26; --surface-2: #1f2633; --line: #2b3444;
+    --ink: #e9edf5; --ink-2: #a3adc2; --ink-3: #6f7a91; --accent: #7e9bff; --accent-ink: #0b1020; --wave: #3c475c;
+    --win: #4fd18f; --win-bg: #123524; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1219; --surface: #171c26; --surface-2: #1f2633; --line: #2b3444;
+  --ink: #e9edf5; --ink-2: #a3adc2; --ink-3: #6f7a91; --accent: #7e9bff; --accent-ink: #0b1020; --wave: #3c475c;
+  --win: #4fd18f; --win-bg: #123524; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 80px; }
+h1 { font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+.lede { color: var(--ink-2); margin: 8px 0 0; max-width: 62ch; }
+.status { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+.pair { margin-top: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.brief { font-size: 16px; font-weight: 600; margin: 0 0 14px; }
+.brief small { display: block; font-weight: 400; color: var(--ink-3); font-family: var(--mono); font-size: 12px; margin-top: 2px; }
+.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.side { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; gap: 12px; align-items: center; min-width: 0; }
+.side.won { border-color: var(--win); background: var(--win-bg); }
+.side .lab { font: 600 22px var(--mono); width: 28px; text-align: center; }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; flex: none; display: grid; place-items: center; }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.play[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+canvas { flex: 1; min-width: 0; height: 44px; cursor: pointer; }
+.dur { font: 12px var(--mono); color: var(--ink-3); }
+.vote { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.vote button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+.vote button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.vote input { flex: 1 1 220px; min-width: 0; font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+</style>
+<div class="wrap" dir="rtl">
+  <h1>__TITLE__</h1>
+  <p class="lede">__INTRO__ לכל בקשה שתי גרסאות שלמות, באותה עוצמה, בלי לדעת מי כתב מה. בחר את הטובה (או "שווה"), ואם בא לך כתוב למה.</p>
+  <div class="status" id="status">טוען…</div>
+  <div id="pairs"></div>
+</div>
+<script>
+(() => {
+  const PAIRS = __PAIRS__;
+  const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+  const status = document.getElementById('status');
+  const votes = {};
+  let db = null, me = null, current = null;
+
+  function draw(c, peaks, k) {
+    const w = c.clientWidth, h = c.clientHeight, r = devicePixelRatio || 1; if (!w) return;
+    c.width = w * r; c.height = h * r; const g = c.getContext('2d'); g.scale(r, r);
+    const css = getComputedStyle(document.documentElement), bw = w / peaks.length;
+    for (let i = 0; i < peaks.length; i++) {
+      const v = Math.max(0.05, Math.pow(peaks[i], 0.7)) * (h - 2);
+      g.fillStyle = (i + 0.5) / peaks.length <= k ? css.getPropertyValue('--accent') : css.getPropertyValue('--wave');
+      g.fillRect(w - (i + 1) * bw + 0.5, (h - v) / 2, Math.max(1, bw - 1), v);    // right to left, like the page
+    }
+  }
+  function side(s) {
+    const box = $('div', 'side'), b = $('button', 'play'), c = $('canvas'), a = new Audio(s.src);
+    a.preload = 'none'; b.innerHTML = PLAY; b.setAttribute('aria-label', 'נגן ' + s.label); b.setAttribute('aria-pressed', 'false');
+    const redraw = () => draw(c, s.peaks, a.duration ? a.currentTime / a.duration : 0);
+    const stop = () => { a.pause(); b.innerHTML = PLAY; b.setAttribute('aria-pressed', 'false'); };
+    b.onclick = () => {
+      if (!a.paused) return stop();
+      if (current && current !== stop) current();
+      current = stop;
+      a.play().then(() => { b.innerHTML = PAUSE; b.setAttribute('aria-pressed', 'true'); (function tick() { redraw(); if (!a.paused) requestAnimationFrame(tick); })(); }).catch(() => {});
+    };
+    c.onpointerdown = e => { const r = c.getBoundingClientRect(); if (a.duration) { a.currentTime = (r.right - e.clientX) / r.width * a.duration; redraw(); } };
+    a.onended = () => { stop(); redraw(); };
+    new ResizeObserver(redraw).observe(c);
+    box.append($('span', 'lab', s.label), b, c, $('span', 'dur', s.dur.toFixed(1) + ' ש׳'));
+    return box;
+  }
+  const rows = {};
+  function show(id) {
+    const v = votes[id] || {}, row = rows[id];
+    row.buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.c === v.choice)));
+    row.sides.forEach(sd => sd.box.classList.toggle('won', v.choice === sd.label));
+    if (document.activeElement !== row.input) row.input.value = v.note || '';
+    status.textContent = Object.values(votes).filter(x => x.choice).length + ' מתוך ' + PAIRS.length + ' הוכרעו';
+  }
+  async function save(id, patch) {
+    votes[id] = { ...(votes[id] || {}), ...patch }; show(id);
+    if (!db) return;
+    try { await db.doc('votes/' + id).set({ ...votes[id], by: me || '', at: Date.now() }); }
+    catch (e) { status.textContent = 'השמירה נכשלה, הבחירה נשמרה רק בדף הזה'; }
+  }
+  const list = document.getElementById('pairs');
+  PAIRS.forEach(p => {
+    const box = $('section', 'pair'), h = $('p', 'brief', p.brief), grid = $('div', 'sides'), vote = $('div', 'vote');
+    h.append($('small', null, p.id));
+    const sides = p.sides.map(s => ({ label: s.label, box: side(s) }));
+    sides.forEach(sd => grid.append(sd.box));
+    const buttons = [['A', 'A טוב יותר'], ['B', 'B טוב יותר'], ['tie', 'שווה']].map(([c, t]) => {
+      const b = $('button', null, t); b.type = 'button'; b.dataset.c = c; b.onclick = () => save(p.id, { choice: c }); return b;
+    });
+    const input = $('input'); input.placeholder = 'למה? (לא חובה)'; input.maxLength = 400;
+    input.onchange = () => save(p.id, { note: input.value });
+    vote.append(...buttons, input);
+    box.append(h, grid, vote); list.append(box);
+    rows[p.id] = { buttons, sides, input };
+    show(p.id);
+  });
+  status.textContent = '0 מתוך ' + PAIRS.length + ' הוכרעו';
+  (async () => {
+    try {
+      const use = window.claude && window.claude.use;
+      if (!use) return;
+      db = await window.claude.use('db');
+      const user = await window.claude.use('user');
+      if (user) { try { me = await user.id(); } catch (e) {} }
+      if (!db) { status.textContent += ' · הבחירות לא יישמרו מחוץ לדף'; return; }
+      db.collection('votes').onSnapshot(snap => {
+        snap.docs.forEach(d => { votes[d.id] = d.data(); if (rows[d.id]) show(d.id); });
+      });
+    } catch (e) {}
+  })();
+})();
+</script>

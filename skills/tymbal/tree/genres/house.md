@@ -2,7 +2,8 @@
 
 Tempo 118 to 128 BPM, usually 124. Swing 54 percent.
 Master to -13.5 LUFS.
-A full example to start from: `examples/house.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `house.py`: House, 124 BPM, F minor, 4-bar intro + 8 bars.
 
 ## Rhythm
 

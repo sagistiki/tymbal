@@ -55,3 +55,6 @@ Use the genre page first when one exists. This page is what holds across styles,
 - Is there a moment with nothing but one or two elements? There should be.
 - Is the bass playing a different rhythm from the kick, or the same rhythm on purpose?
 - Could someone hum the motif after one hearing?
+
+To keep a track moving, use the moves in `moves.md`: fills, a breath before a drop, risers, sweeps, varied
+patterns and call and answer.

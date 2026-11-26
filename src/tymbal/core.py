@@ -2,6 +2,8 @@
 
 Everything is offline, float64, 48 kHz. Per-sample loops are numba-compiled.
 """
+import re
+
 import numpy as np
 from numba import njit
 from scipy import signal
@@ -21,6 +23,14 @@ def n2m(name):
         base += 1 if name[i] == "#" else -1
         i += 1
     return base + 12 * (int(name[i:]) + 1)
+
+
+def note_seconds(value, bpm):
+    """A note value as seconds at a tempo: "1/4" is one beat, "1/8d" a dotted eighth, "1/8t" a triplet eighth."""
+    m = re.fullmatch(r"(\d+)/(\d+)([dt]?)", value)
+    if not m or int(m.group(2)) == 0:
+        raise ValueError(f"'{value}' is not a note value; write it like \"1/8\", \"1/8d\" (dotted) or \"1/8t\" (triplet)")
+    return 240.0 / bpm * int(m.group(1)) / int(m.group(2)) * {"": 1.0, "d": 1.5, "t": 2.0 / 3.0}[m.group(3)]
 
 
 def mtof(m):

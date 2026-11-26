@@ -1,0 +1,905 @@
+{
+ "round": 4,
+ "date": "2026-11-26",
+ "rated_by": "Sagi",
+ "note": "Sagi listened to the 16 aggressive families and approved all of them in one message in the chat, without marking each clip: \"אחלה סניירים מאשר את כל הסאונדים בשלב הזה\". Before that, two notes on the DnB snare were applied: \"הסניירים נשמעים עם שכבות חלשות כאילו הם בעיקר רעש וחסרי עומק וכוח\", then \"עכשיו קצת מדי דיסטורשן וrumbble בסנר\" (tests/test_round4_notes.py).",
+ "artifact": "https://claude.ai/artifact/4VvVCtX7C7QweiRxJh6ceo",
+ "clips": [
+  {
+   "id": "bass808_phonk__centre",
+   "family": "bass808_phonk",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass808_phonk__dirt_0",
+   "family": "bass808_phonk",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass808_phonk__dirt_1",
+   "family": "bass808_phonk",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass808_phonk__punch_0",
+   "family": "bass808_phonk",
+   "point": "punch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass808_phonk__punch_1",
+   "family": "bass808_phonk",
+   "point": "punch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass808_phonk__depth_0",
+   "family": "bass808_phonk",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "bass808_phonk__depth_1",
+   "family": "bass808_phonk",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__centre",
+   "family": "growl",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__dirt_0",
+   "family": "growl",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__dirt_1",
+   "family": "growl",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__motion_0",
+   "family": "growl",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__motion_1",
+   "family": "growl",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__bright_0",
+   "family": "growl",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__bright_1",
+   "family": "growl",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__width_0",
+   "family": "growl",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "growl__width_1",
+   "family": "growl",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cowbell_phonk__centre",
+   "family": "cowbell_phonk",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cowbell_phonk__pitch_0",
+   "family": "cowbell_phonk",
+   "point": "pitch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cowbell_phonk__pitch_1",
+   "family": "cowbell_phonk",
+   "point": "pitch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cowbell_phonk__length_0",
+   "family": "cowbell_phonk",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cowbell_phonk__length_1",
+   "family": "cowbell_phonk",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cowbell_phonk__dirt_0",
+   "family": "cowbell_phonk",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "cowbell_phonk__dirt_1",
+   "family": "cowbell_phonk",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__centre",
+   "family": "kick_dnb",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__punch_0",
+   "family": "kick_dnb",
+   "point": "punch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__punch_1",
+   "family": "kick_dnb",
+   "point": "punch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__pitch_0",
+   "family": "kick_dnb",
+   "point": "pitch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__pitch_1",
+   "family": "kick_dnb",
+   "point": "pitch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__length_0",
+   "family": "kick_dnb",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__length_1",
+   "family": "kick_dnb",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__dirt_0",
+   "family": "kick_dnb",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_dnb__dirt_1",
+   "family": "kick_dnb",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_metal__centre",
+   "family": "hat_metal",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_metal__bright_0",
+   "family": "hat_metal",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_metal__bright_1",
+   "family": "hat_metal",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_metal__length_0",
+   "family": "hat_metal",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_metal__length_1",
+   "family": "hat_metal",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_metal__width_0",
+   "family": "hat_metal",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hat_metal__width_1",
+   "family": "hat_metal",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__centre",
+   "family": "kick_hard",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__punch_0",
+   "family": "kick_hard",
+   "point": "punch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__punch_1",
+   "family": "kick_hard",
+   "point": "punch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__dirt_0",
+   "family": "kick_hard",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__dirt_1",
+   "family": "kick_hard",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__length_0",
+   "family": "kick_hard",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__length_1",
+   "family": "kick_hard",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__depth_0",
+   "family": "kick_hard",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "kick_hard__depth_1",
+   "family": "kick_hard",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "riser_hard__centre",
+   "family": "riser_hard",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "riser_hard__bright_0",
+   "family": "riser_hard",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "riser_hard__bright_1",
+   "family": "riser_hard",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "riser_hard__width_0",
+   "family": "riser_hard",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "riser_hard__width_1",
+   "family": "riser_hard",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "riser_hard__depth_0",
+   "family": "riser_hard",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "riser_hard__depth_1",
+   "family": "riser_hard",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__centre",
+   "family": "snare_dnb",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__bright_0",
+   "family": "snare_dnb",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__bright_1",
+   "family": "snare_dnb",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__length_0",
+   "family": "snare_dnb",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__length_1",
+   "family": "snare_dnb",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__depth_0",
+   "family": "snare_dnb",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__depth_1",
+   "family": "snare_dnb",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__punch_0",
+   "family": "snare_dnb",
+   "point": "punch=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "snare_dnb__punch_1",
+   "family": "snare_dnb",
+   "point": "punch=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "acid__centre",
+   "family": "acid",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "acid__bright_0",
+   "family": "acid",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "acid__bright_1",
+   "family": "acid",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "acid__dirt_0",
+   "family": "acid",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "acid__dirt_1",
+   "family": "acid",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "acid__motion_0",
+   "family": "acid",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "acid__motion_1",
+   "family": "acid",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hoover__centre",
+   "family": "hoover",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hoover__motion_0",
+   "family": "hoover",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hoover__motion_1",
+   "family": "hoover",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hoover__dirt_0",
+   "family": "hoover",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hoover__dirt_1",
+   "family": "hoover",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hoover__width_0",
+   "family": "hoover",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "hoover__width_1",
+   "family": "hoover",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "noise_atmos__centre",
+   "family": "noise_atmos",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "noise_atmos__motion_0",
+   "family": "noise_atmos",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "noise_atmos__motion_1",
+   "family": "noise_atmos",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "noise_atmos__bright_0",
+   "family": "noise_atmos",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "noise_atmos__bright_1",
+   "family": "noise_atmos",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "noise_atmos__width_0",
+   "family": "noise_atmos",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "noise_atmos__width_1",
+   "family": "noise_atmos",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "rave_stab__centre",
+   "family": "rave_stab",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "rave_stab__bright_0",
+   "family": "rave_stab",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "rave_stab__bright_1",
+   "family": "rave_stab",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "rave_stab__dirt_0",
+   "family": "rave_stab",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "rave_stab__dirt_1",
+   "family": "rave_stab",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "rave_stab__length_0",
+   "family": "rave_stab",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "rave_stab__length_1",
+   "family": "rave_stab",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__centre",
+   "family": "reese",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__dirt_0",
+   "family": "reese",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__dirt_1",
+   "family": "reese",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__width_0",
+   "family": "reese",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__width_1",
+   "family": "reese",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__motion_0",
+   "family": "reese",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__motion_1",
+   "family": "reese",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__bright_0",
+   "family": "reese",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "reese__bright_1",
+   "family": "reese",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__centre",
+   "family": "supersaw",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__width_0",
+   "family": "supersaw",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__width_1",
+   "family": "supersaw",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__bright_0",
+   "family": "supersaw",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__bright_1",
+   "family": "supersaw",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__dirt_0",
+   "family": "supersaw",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__dirt_1",
+   "family": "supersaw",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__length_0",
+   "family": "supersaw",
+   "point": "length=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "supersaw__length_1",
+   "family": "supersaw",
+   "point": "length=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__centre",
+   "family": "wobble",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__motion_0",
+   "family": "wobble",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__motion_1",
+   "family": "wobble",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__dirt_0",
+   "family": "wobble",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__dirt_1",
+   "family": "wobble",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__bright_0",
+   "family": "wobble",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__bright_1",
+   "family": "wobble",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__depth_0",
+   "family": "wobble",
+   "point": "depth=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "wobble__depth_1",
+   "family": "wobble",
+   "point": "depth=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__centre",
+   "family": "pad_dark",
+   "point": "centre",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__motion_0",
+   "family": "pad_dark",
+   "point": "motion=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__motion_1",
+   "family": "pad_dark",
+   "point": "motion=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__bright_0",
+   "family": "pad_dark",
+   "point": "bright=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__bright_1",
+   "family": "pad_dark",
+   "point": "bright=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__width_0",
+   "family": "pad_dark",
+   "point": "width=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__width_1",
+   "family": "pad_dark",
+   "point": "width=1",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__dirt_0",
+   "family": "pad_dark",
+   "point": "dirt=0",
+   "rating": "good",
+   "note": ""
+  },
+  {
+   "id": "pad_dark__dirt_1",
+   "family": "pad_dark",
+   "point": "dirt=1",
+   "rating": "good",
+   "note": ""
+  }
+ ]
+}

@@ -19,10 +19,11 @@ def _presets(a):
             if used is None or p.id in used or a.genre in p.genres]
     if a.json:
         print(json.dumps([{"id": p.id, "title": p.title, "kind": p.kind, "role": p.role, "character": p.character,
-                           "genres": list(p.genres), "status": p.status} for p in rows], ensure_ascii=False, indent=1))
+                           "genres": list(p.genres), "status": p.status, "macros": list(p.macros)} for p in rows],
+                         ensure_ascii=False, indent=1))
         return 0
     for p in sorted(rows, key=lambda p: (p.role, p.id)):
-        tags = f"  [{', '.join(p.genres)}]" if p.genres else ""
+        tags = (f"  [{', '.join(p.genres)}]" if p.genres else "") + (f"  macros: {', '.join(p.macros)}" if p.macros else "")
         print(f"{p.role:6s} {p.id:26s} {p.title}{tags}\n       {p.character}")
     print(f"\n{len(rows)} presets ({a.status})")
     return 0

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tymbal"
-version = "0.1.0"
+version = "0.2.0"
 description = "A synth studio for coding agents: synths, drums and effects written in code. No samples."
 readme = "README.md"
 requires-python = ">=3.10"

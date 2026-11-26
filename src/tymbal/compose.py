@@ -69,3 +69,9 @@ def humanize(events, time=0.08, vel=0.08, seed=0):
         e[v_index] = round(float(np.clip(e[v_index] * (1.0 + rng.uniform(-vel, vel)), 0.05, 1.0)), 4)
         out.append(tuple(e))
     return out
+
+
+def humanize_notes(notes, time=0.12, vel=0.1, seed=0):
+    """Played, not programmed: (step, length, pitch, velocity) notes moved by up to +-time steps and
+    velocities by up to +-vel (relative). Seeded, so a render repeats."""
+    return humanize(notes, time=time, vel=vel, seed=seed)

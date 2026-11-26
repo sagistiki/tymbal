@@ -293,5 +293,110 @@
    "Soft, pretty chords and long pads in front; chord progressions; snare on 2 and 4 as the backbone.",
    "A separate bassline fighting the kick's rumble below 100 Hz."
   ]
+ },
+ "styles": {
+  "hypnotic": {
+   "title": "hypnotic",
+   "bpm": [
+    124,
+    128,
+    132
+   ],
+   "rules": {
+    "rhythm": [
+     "Fewer elements, longer loops: one percussion figure that shifts by a sixteenth every 8 bars."
+    ],
+    "melody": [
+     "No melody: a single stab or a filtered chord that only changes its brightness."
+    ],
+    "sound": [
+     "Long delays and a dark pad do the work; drive stays low."
+    ],
+    "avoid": [
+     "A breakdown with a riser: hypnotic techno keeps the kick going and only takes layers away."
+    ]
+   }
+  },
+  "acid": {
+   "title": "acid",
+   "bpm": [
+    128,
+    132,
+    136
+   ],
+   "palette": {
+    "bass": {
+     "presets": [
+      "acid",
+      "bass_sub_acid",
+      "bass_acid_square"
+     ],
+     "macros": {
+      "motion": 0.75,
+      "dirt": 0.6
+     }
+    }
+   },
+   "rules": {
+    "melody": [
+     "The acid line is the lead: six to ten notes, two or three slides, accents on the off-sixteenths, the filter opened by hand over 8 to 16 bars."
+    ],
+    "sound": [
+     "Turn the acid's motion and brightness up across the section with track.gain and the bright macro on a second copy."
+    ]
+   }
+  },
+  "industrial": {
+   "title": "industrial",
+   "bpm": [
+    135,
+    140,
+    148
+   ],
+   "kit": {
+    "kick": {
+     "preset": "kick_hard",
+     "level": -12.5,
+     "macros": {
+      "punch": 0.6,
+      "dirt": 0.7,
+      "depth": 0.6
+     }
+    },
+    "hat": {
+     "preset": "hat_metal",
+     "level": -23.0
+    }
+   },
+   "palette": {
+    "stab": {
+     "presets": [
+      "rave_stab",
+      "keys_sub_pluck_v2"
+     ],
+     "macros": {
+      "dirt": 0.7,
+      "length": 0.3
+     }
+    },
+    "pad": {
+     "presets": [
+      "noise_atmos",
+      "pad_dark"
+     ]
+    }
+   },
+   "rules": {
+    "rhythm": [
+     "The kick is distorted and long; leave the off-beat empty for its tail."
+    ],
+    "sound": [
+     "Metal on the hats (ring modulation), noise beds instead of pads, everything driven."
+    ],
+    "avoid": [
+     "Clean, bright chords: industrial lives in noise and metal."
+    ]
+   }
+  }
  }
 }

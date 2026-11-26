@@ -1,0 +1,70 @@
+{
+ "id": "fam_test",
+ "kind": "sub",
+ "role": "keys",
+ "title": "Test family",
+ "title_he": "משפחת בדיקה",
+ "character": "A fixture for the macro tests: three detuned saws through a ladder and a multiband drive.",
+ "status": "pending",
+ "round": 4,
+ "params": {
+  "osc1": "saw",
+  "unison": 3,
+  "detune": 12.0,
+  "spread": 0.5,
+  "cutoff": 1500.0,
+  "res": 0.2,
+  "drive": 0.2,
+  "env_amt": 0.5,
+  "ad": 0.6,
+  "as_": 0.7,
+  "ar": 0.3
+ },
+ "chain": [
+  [
+   "multiband_drive",
+   {
+    "low_db": 0.0,
+    "mid_db": 6.0,
+    "high_db": 6.0
+   }
+  ]
+ ],
+ "macros": {
+  "bright": {
+   "cutoff": [
+    400.0,
+    6000.0,
+    "log"
+   ]
+  },
+  "dirt": {
+   "chain.0.mid_db": [
+    0.0,
+    36.0
+   ],
+   "chain.0.high_db": [
+    0.0,
+    36.0
+   ],
+   "drive": [
+    0.0,
+    1.0
+   ]
+  },
+  "width": {
+   "spread": [
+    0.0,
+    1.0
+   ],
+   "detune": [
+    2.0,
+    25.0
+   ]
+  }
+ },
+ "audition": {
+  "phrase": "keys",
+  "room": 0.0
+ }
+}

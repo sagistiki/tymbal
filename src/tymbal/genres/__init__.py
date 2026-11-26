@@ -29,6 +29,8 @@ class Pack:
     targets: dict         # bands: {band: [low %, high %]}
     arrangement: tuple    # (section, bars) pairs: a typical form
     rules: dict           # rhythm, harmony, melody, sound, mix, avoid -> lists of sentences
+    style: str | None = None   # the sub-style this pack was opened with
+    styles: tuple = ()         # the sub-styles it offers
 
     def session(self, bars=None, bpm=None, seconds=None, seed=0, name=None, loop=False, cache_dir=None, **settings):
         """A Session at the pack's tempo, swing, buses, master and mix targets. bars adds one section.
@@ -45,13 +47,14 @@ class Pack:
             s.section("main", bars)
         return s
 
-    def drums(self, s, patterns, bars, levels=None, presets=None):
+    def drums(self, s, patterns, bars, levels=None, presets=None, macros=None):
         """Place kit drums. patterns: drum name -> list of one-bar strings ('x..x'), cycled over `bars`.
         Each drum lands on its own track at the pack's level, lateness and human variation.
         levels changes a drum's loudness for this piece: {"kick": -15.0}; presets swaps its sound:
-        {"kick": "kick_soft_acoustic_v2"} (the pack's tuning for the usual sound is then dropped)."""
-        bars, levels, presets = list(bars), dict(levels or {}), dict(presets or {})
-        for drum in [*levels, *presets]:
+        {"kick": "kick_soft_acoustic_v2"} (the pack's tuning for the usual sound is then dropped); macros sets a
+        family's macros per drum: {"kick": {"dirt": 0.8}}."""
+        bars, levels, presets, macros = list(bars), dict(levels or {}), dict(presets or {}), dict(macros or {})
+        for drum in [*levels, *presets, *macros]:
             if drum not in self.kit:
                 raise KeyError(f"'{drum}' is not in the {self.name} kit; it has: {', '.join(self.kit)}")
         for drum, bar_patterns in patterns.items():
@@ -60,9 +63,11 @@ class Pack:
             k = self.kit[drum]
             if isinstance(bar_patterns, str):
                 bar_patterns = [bar_patterns]
+            m = macros.get(drum, None if drum in presets else k.get("macros"))   # the kit's family settings by default
             tr = s.tracks.get(drum) or s.track(drum, presets.get(drum, k["preset"]), level=levels.get(drum, k["level"]),
                                                bus="drums", fx=[tuple(c) for c in k.get("fx", [])],
-                                               params=None if drum in presets else k.get("params"))
+                                               params=None if drum in presets else k.get("params"),
+                                               macros=m)
             if drum in levels:
                 tr.level = float(levels[drum])
             for i, bar in enumerate(bars):
@@ -83,6 +88,8 @@ class Pack:
         opts.update(over)
         opts["fx"] = list(opts["fx"]) + [tuple(c) for c in extra_fx]
         sound = preset or r["presets"][0]
+        if "macros" not in over and sound == r["presets"][0] and r.get("macros"):
+            opts["macros"] = dict(r["macros"])                  # the role's family settings by default
         if isinstance(sound, str) and "line" not in over and get_preset(sound).kind not in ("sub", "fm", "wt"):
             opts["line"], opts["glide"] = False, 0.0           # a plucked or struck sound cannot glide: play it note by note
         return s.track(name or role, sound, **opts)
@@ -97,11 +104,38 @@ def names():
     return sorted(f.stem for f in DATA.glob("*.json"))
 
 
-def get(name):
+def _apply_style(d, name, style):
+    styles = d.get("styles", {})
+    if style not in styles:
+        raise KeyError(f"the {name} pack has no style '{style}'; its styles: {', '.join(styles) or 'none'}")
+    st = styles[style]
+    for key in ("bpm", "swing", "targets", "master"):
+        if key in st:
+            d[key] = st[key]
+    for key in ("kit", "palette"):
+        for part, entry in st.get(key, {}).items():
+            d[key][part] = {**d[key].get(part, {}), **entry}
+    for key, lines in st.get("rules", {}).items():
+        d["rules"][key] = list(d["rules"].get(key, [])) + list(lines)
+    if "title" in st:
+        d["title"] = f"{d['title']}: {st['title']}"
+    return d
+
+
+def get(name, style=None):
+    """A genre pack, optionally in one of its sub-styles: genres.get("techno", style="acid")."""
     f = DATA / f"{name}.json"
     if not f.exists():
         raise KeyError(f"no genre pack named '{name}'; known: {', '.join(names())}")
     d = json.loads(f.read_text(encoding="utf-8"))
+    if style is not None:
+        d = _apply_style(d, name, style)
+    for drum, k in d["kit"].items():
+        get_preset(k["preset"])                                 # a missing sound fails here, by name
+    for role, r in d["palette"].items():
+        for pid in r["presets"]:
+            get_preset(pid)
     return Pack(name=name, title=d["title"], bpm=tuple(d["bpm"]), swing=d["swing"], kit=d["kit"], palette=d["palette"],
                 buses=d.get("buses", {}), master=d["master"], targets=d["targets"],
-                arrangement=tuple((a, b) for a, b in d["arrangement"]), rules=d["rules"])
+                arrangement=tuple((a, b) for a, b in d["arrangement"]), rules=d["rules"], style=style,
+                styles=tuple(d.get("styles", {})))

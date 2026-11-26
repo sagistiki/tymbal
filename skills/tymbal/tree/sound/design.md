@@ -11,6 +11,7 @@ offer a listening room (`deliver/listening-room.md`) if the person wants to keep
 | Analog-style bass, lead, pad, brass, pluck; anything with a filter sweep | subtractive | `sub` |
 | Electric piano, bell, glass, hard digital bass, organ | FM | `fm` |
 | Evolving or vocal pads, formant leads, growling bass, glassy plucks | wavetable | `wt` |
+| Acoustic instruments that should sound played: piano, guitars, upright bass, strings, flute, clarinet | acoustic | `acoustic` |
 | Plucked strings: guitar, harp, pluck bass | plucked string | `ks` |
 | Struck bars and bells: marimba, vibraphone, kalimba, big bells | modal | `modal` |
 
@@ -121,6 +122,45 @@ A table of waveforms scanned by `pos` (0 to 1), then a filter and an amplifier.
 - `thump`, `thump_fc`: the mallet's knock. `hard`: how much brighter hard hits are. `fade`: fade at the very
   end, long for sounds that are still ringing when they are cut.
 
+## Acoustic (`acoustic`)
+
+Real instruments as sums of partials, each placed by the physics of its family. For anything that should sound
+played by a person: piano, guitars, upright bass, strings, winds. Start from the families (`piano`,
+`guitar_nylon`, `guitar_steel`, `bass_upright`, `strings_section`, `cello`, `flute`, `clarinet`).
+
+| `model` | What it is | The parameters that matter |
+|---|---|---|
+| `struck` | a piano string | `inharm` (stretched partials, 1e-4 to 1e-3), `strings` and `detune_cents` (a course beating slowly), `prompt` (share of the fast first decay), `thump`, `release` (the damper) |
+| `plucked` | guitar, bass, harp | `position` (where the string is plucked: near 0 is bright and thin), `polar` (the second, slower decay), `pick_noise`, `body` (resonances: guitars near 100, 200, 400 Hz) |
+| `bowed` | violin family | `players` (more than 1 is a section), `vib`, `vib_delay`, `vib_rate`, `attack`, `bow_noise`, `body` (formants near 280, 450, 2500 Hz) |
+| `blown` | flute to clarinet | `odd` (1 is a clarinet's closed pipe), `breath`, `chiff`, `attack`, vibrato as bowed |
+
+Shared: `bright` and `vel_bright` (velocity opens the spectrum: play soft notes soft, not just quiet),
+`t60` and `t60_track` (low notes ring longer), `hf_damp` (upper partials die first), `humanize` (no two notes
+are identical), `width`, `gain`.
+
+What keeps them from sounding electronic (each one came from a listener's note):
+
+| Parameter | What it adds | Where |
+|---|---|---|
+| `air` | noise inside the low harmonics plus a drifting breathy band between them. A flute without it is a sine | blown 0.6 to 0.9; bowed 0.2 to 0.3 (rosin) |
+| `jitter` | each player's own slow wander in pitch (a few cents) and level. Machine-steady is the giveaway | held notes 0.4 to 0.6 |
+| `pan_pitch` | low notes left, high notes right, the way a piano sounds from the bench | piano 0.4 to 0.6 |
+
+- A piano needs a room of its own: the `piano` family carries an `fdn_reverb` (about 3 s, 25 % wet, low cut
+  140 Hz so the bass stays clear). Dry, it sounds boxed in.
+- Strings should be soft on top: little energy above 4 kHz (`bright` 0.25 to 0.3, a cut near 6 kHz), a slow
+  `attack` (0.3 s or more) and quiet `bow_noise`. Eight loose players beat six tight ones.
+
+Playing them so they sound played:
+
+- Vary velocity: 0.55 to 0.9 in a phrase, accents on the strong beats. Use `compose.humanize_notes`.
+- Strum guitar chords: `chord_notes(..., strum=0.15)` (steps between strings), down strums low to high.
+- Let notes overlap a little on piano and strings (`length` a step longer than the gap); release before
+  the next chord on guitar unless it should ring.
+- Vibrato comes late: leave `vib_delay` at 0.25 s or more; short notes get none.
+- Put them in one `room` (`mix` 0.12 to 0.2) on a shared bus so they sound like one place.
+
 ## Check a new sound before you use it
 
 Render one note alone and read the numbers:
@@ -137,9 +177,42 @@ assert np.abs(x).max() < 2.0 and abs(x.mean()) < 0.005      # sane level, no DC
 print(round(M.decay_time(x), 2), "s decay;", round(M.centroid(x)), "Hz centroid;", round(M.width(x), 2), "width")
 ```
 
-`M.band_db(x, lo, hi)`, `M.decay_time`, `M.release_time`, `M.centroid`, `M.crest_db`, `M.width`, `M.onset_share`
-and `M.env_bumps` turn a description into a number: "too thin" is little energy from 80 to 300 Hz, "too
+`M.band_db(x, lo, hi)`, `M.decay_time`, `M.release_time`, `M.centroid`, `M.crest_db`, `M.width`, `M.onset_share`,
+`M.motion` and `M.env_bumps` turn a description into a number: "too thin" is little energy from 80 to 300 Hz, "too
 sharp" is too much above 5 kHz, "sounds like a hit, not a bell" is a large `onset_share` and a short decay.
+
+## Families
+
+A family is a preset with a `macros` field: each macro moves several parameters and effect arguments
+together, from its low end (0) to its high end (1), as an offset from the preset as written (0.5).
+
+```json
+"macros": {
+  "bright": {"cutoff": [400, 6000, "log"]},
+  "dirt":   {"chain.0.mid_db": [0, 36], "drive": [0, 1]},
+  "width":  {"spread": [0, 1], "detune": [2, 25]}
+}
+```
+
+- A target is a parameter (`"cutoff"`), an FM operator field (`"ops.1.level"`) or an effect argument
+  (`"chain.0.mid_db"`). `"log"` moves it by ratios (frequencies, times).
+- Several macros may move one target: their offsets add up. Results are kept in range (cutoffs 20 Hz to
+  20 kHz, resonance under the filter's bound, levels and mixes 0 to 1).
+- Names come from one list, each tied to a measurement that must move by a set amount from 0 to 1:
+
+| Macro | Measured as | Least change |
+|---|---|---|
+| `bright` | spectral centroid | x 1.3 |
+| `dirt` | energy 2 to 8 kHz minus 20 to 500 Hz | + 4 dB |
+| `width` | stereo width | + 0.15 |
+| `motion` | how much the centroid moves over time (`M.motion`) | x 1.5 |
+| `length` | decay time | x 1.5 |
+| `punch` | share of the energy in the first 30 ms | x 1.3 |
+| `depth` | energy 20 to 100 Hz minus 100 to 2000 Hz | + 4 dB |
+| `pitch` | fundamental | x 1.2 |
+
+A person approves a family by listening to its centre and each macro at 0 and at 1
+(`audition.lock_points(p)` pins all of them). A macro end they reject gets a narrower range.
 
 ## Keeping a sound
 

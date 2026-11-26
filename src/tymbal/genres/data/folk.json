@@ -1,0 +1,237 @@
+{
+ "title": "Acoustic folk",
+ "bpm": [
+  80,
+  100,
+  120
+ ],
+ "swing": 0.5,
+ "kit": {
+  "cajon": {
+   "preset": "cajon",
+   "level": -17.0,
+   "humanize": [
+    0.02,
+    0.12
+   ]
+  },
+  "slap": {
+   "preset": "cajon",
+   "level": -19.0,
+   "macros": {
+    "bright": 0.85
+   },
+   "humanize": [
+    0.02,
+    0.12
+   ]
+  },
+  "tambourine": {
+   "preset": "tambourine",
+   "level": -24.0,
+   "humanize": [
+    0.02,
+    0.15
+   ]
+  },
+  "shaker": {
+   "preset": "hat_shaker",
+   "level": -26.0,
+   "humanize": [
+    0.03,
+    0.2
+   ]
+  }
+ },
+ "palette": {
+  "guitar": {
+   "presets": [
+    "guitar_steel",
+    "guitar_nylon"
+   ],
+   "level": -15.5,
+   "fx": [
+    [
+     "highpass",
+     {
+      "fc": 120.0,
+      "order": 2
+     }
+    ],
+    [
+     "room",
+     {
+      "mix": 0.15
+     }
+    ]
+   ]
+  },
+  "picked": {
+   "presets": [
+    "guitar_nylon",
+    "guitar_steel"
+   ],
+   "level": -17.0,
+   "fx": [
+    [
+     "highpass",
+     {
+      "fc": 120.0,
+      "order": 2
+     }
+    ],
+    [
+     "room",
+     {
+      "mix": 0.15
+     }
+    ]
+   ]
+  },
+  "bass": {
+   "presets": [
+    "bass_upright"
+   ],
+   "level": -19.5
+  },
+  "lead": {
+   "presets": [
+    "flute",
+    "clarinet"
+   ],
+   "level": -20.0,
+   "fx": [
+    [
+     "room",
+     {
+      "mix": 0.2
+     }
+    ]
+   ]
+  },
+  "pad": {
+   "presets": [
+    "strings_section"
+   ],
+   "level": -24.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.25
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {},
+ "master": {
+  "target_lufs": -16.0,
+  "glue": true
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    0,
+    45
+   ],
+   "bass": [
+    8,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "presence": [
+    0,
+    25
+   ],
+   "air": [
+    0,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   4
+  ],
+  [
+   "verse",
+   8
+  ],
+  [
+   "chorus",
+   8
+  ],
+  [
+   "verse",
+   8
+  ],
+  [
+   "chorus",
+   8
+  ],
+  [
+   "outro",
+   4
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Strummed: down strums on the beats, up on the off-beats, accents on 2 and 4; strum chords with strum=0.12 to 0.2 steps.",
+   "Cajon bass tone on 1 and 3, slap on 2 and 4; tambourine on the off-beats in the chorus only."
+  ],
+  "harmony": [
+   "Major keys and open chords (G, C, D, Em, Am); I-V-vi-IV or I-IV-V; capo sounds = transpose the whole thing.",
+   "A capo is a transposition: keep the open-chord shapes and move the key with the pitches."
+  ],
+  "melody": [
+   "A singable line in a narrow range; flute or clarinet answers the verse.",
+   "Keep the tune inside an octave and a half; the last line comes back to the tonic."
+  ],
+  "sound": [
+   "Guitars, upright bass and hand percussion in one room; nothing electronic.",
+   "Fingerpicked parts on nylon, strummed parts on steel; upright bass plays roots and fifths."
+  ],
+  "mix": [
+   "Guitar in front, cajon behind it; master around -16 LUFS.",
+   "Upright bass a little under the guitar; flute or clarinet only where the voice would rest.",
+   "High-pass the guitars around 120 Hz when the upright bass plays; the body boom of two instruments piles up below 250 Hz."
+  ],
+  "avoid": [
+   "Quantised, equal-velocity strums.",
+   "Effects you would notice."
+  ]
+ },
+ "styles": {
+  "fingerpicked": {
+   "title": "fingerpicked",
+   "bpm": [
+    76,
+    88,
+    100
+   ],
+   "rules": {
+    "rhythm": [
+     "Travis picking: thumb on the bass strings on every beat, fingers on the off-beats; no strumming."
+    ]
+   }
+  },
+  "strummed": {
+   "title": "strummed",
+   "bpm": [
+    96,
+    108,
+    120
+   ],
+   "rules": {
+    "rhythm": [
+     "Full strums, chorus louder and with tambourine."
+    ]
+   }
+  }
+ }
+}

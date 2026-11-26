@@ -1,0 +1,197 @@
+{
+ "title": "Jazz trio and bossa",
+ "bpm": [
+  100,
+  120,
+  160
+ ],
+ "swing": 0.6,
+ "kit": {
+  "brush": {
+   "preset": "brushes",
+   "level": -19.0,
+   "humanize": [
+    0.03,
+    0.15
+   ]
+  },
+  "ride": {
+   "preset": "hat_open",
+   "level": -26.0,
+   "params": {
+    "decay": 0.25
+   },
+   "humanize": [
+    0.02,
+    0.15
+   ]
+  },
+  "kick": {
+   "preset": "kick_soft_acoustic_v2",
+   "level": -21.0
+  },
+  "rim": {
+   "preset": "snare_rim_v2",
+   "level": -22.0
+  },
+  "shaker": {
+   "preset": "hat_shaker",
+   "level": -27.0,
+   "humanize": [
+    0.03,
+    0.2
+   ]
+  }
+ },
+ "palette": {
+  "piano": {
+   "presets": [
+    "piano",
+    "keys_fm_epiano_v2"
+   ],
+   "level": -17.0,
+   "fx": [
+    [
+     "room",
+     {
+      "mix": 0.18
+     }
+    ]
+   ]
+  },
+  "bass": {
+   "presets": [
+    "bass_upright"
+   ],
+   "level": -17.5
+  },
+  "guitar": {
+   "presets": [
+    "guitar_nylon"
+   ],
+   "level": -17.5,
+   "fx": [
+    [
+     "room",
+     {
+      "mix": 0.15
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "clarinet",
+    "flute"
+   ],
+   "level": -19.5,
+   "fx": [
+    [
+     "room",
+     {
+      "mix": 0.2
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {},
+ "master": {
+  "target_lufs": -17.0,
+  "glue": true
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    0,
+    45
+   ],
+   "bass": [
+    8,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "presence": [
+    0,
+    25
+   ],
+   "air": [
+    0,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "head",
+   8
+  ],
+  [
+   "solo",
+   16
+  ],
+  [
+   "head",
+   8
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "Swing: ride or brushes in a swung eighth pattern (swing 0.6 to 0.66), walking bass on every beat, piano comping off the beat.",
+   "Bossa: straight eighths, the bossa clave on the rim, bass on 1 and the and-of-2, guitar chords in syncopation."
+  ],
+  "harmony": [
+   "ii-V-I in major and minor; seventh chords always, ninths and thirteenths on top; tritone substitutes at the turnaround.",
+   "Bossa uses the same harmony with softer colour: m9, maj9, 7(b9) on the way back to the tonic."
+  ],
+  "melody": [
+   "A head of 8 bars, then improvised lines from the chord tones with chromatic approach notes; end phrases on the third or the seventh.",
+   "Leave space for the bass: a phrase of two bars, then two bars of comping."
+  ],
+  "sound": [
+   "Piano, upright bass, brushes in one room; clarinet or flute for the tune.",
+   "Brushes swish on 2 and 4 in swing; in bossa they keep straight eighths and the rim plays the clave."
+  ],
+  "mix": [
+   "Quiet master (-17 LUFS), little compression; the bass and piano carry the low end together.",
+   "The ride or brushes sit back; the bass is clear and woody, the piano a little wider."
+  ],
+  "avoid": [
+   "Triads without sevenths.",
+   "Straight eighths in swing (or swung eighths in bossa)."
+  ]
+ },
+ "styles": {
+  "bossa": {
+   "title": "bossa nova",
+   "bpm": [
+    110,
+    126,
+    140
+   ],
+   "swing": 0.5,
+   "rules": {
+    "rhythm": [
+     "Nylon guitar plays the bossa pattern: bass on 1 and 3 with the thumb, chords on the syncopated eighths."
+    ]
+   }
+  },
+  "trio_swing": {
+   "title": "trio swing",
+   "bpm": [
+    120,
+    150,
+    180
+   ],
+   "swing": 0.64,
+   "rules": {
+    "rhythm": [
+     "Walking bass in quarters, brushes swishing in swung eighths, piano comping on the off-beats."
+    ]
+   }
+  }
+ }
+}

@@ -23,6 +23,19 @@ def sound(preset_id):
     return f"`{preset_id}`" + ("" if presets.get(preset_id).status == "approved" else " (not approved by ear yet)")
 
 
+EXAMPLES = TREE.parent / "examples"
+
+
+def _examples(name):
+    return sorted(p for p in EXAMPLES.glob(f"{name}*.py") if p.stem == name or p.stem.startswith(name + "_"))
+
+
+def _first_line(path):
+    doc = path.read_text(encoding="utf-8").split('"""')[1].strip().splitlines()
+    why = next((l.split(":", 1)[1].strip() for l in doc if l.startswith("Why it works:")), "")
+    return doc[0].split(" Run:")[0] + (f" {why[0].upper()}{why[1:]}" if why else "")
+
+
 def genre_page(name):
     p = genres.get(name)
     lo, typical, hi = p.bpm
@@ -30,7 +43,15 @@ def genre_page(name):
            f"Tempo {lo} to {hi} BPM, usually {typical}. Swing {round(p.swing * 100)} percent"
            + (" (straight)." if p.swing == 0.5 else "."),
            f"Master to {p.master['target_lufs']:g} LUFS" + ("" if p.master.get("glue", True) else ", no bus compressor") + ".",
-           f"A full example to start from: `examples/{name}.py`, in the folder that holds this skill's SKILL.md.", ""]
+           "Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):",
+           *[f"- `{e.name}`: {_first_line(e)}" for e in _examples(name)], ""]
+    if p.styles:
+        out += ["## Styles", "", f"Open one with `genres.get(\"{name}\", style=...)`. Each changes the tempo, some sounds and adds rules:", ""]
+        for st in p.styles:
+            q = genres.get(name, style=st)
+            extra = [r for k in q.rules for r in q.rules[k] if r not in p.rules.get(k, [])]
+            out.append(f"- `{st}` ({q.bpm[1]} BPM): " + " ".join(extra))
+        out.append("")
     for key, title in RULES:
         out += [f"## {title}", ""] + [f"- {r}" for r in p.rules[key]] + [""]
     out += ["## The kit", "", "| Drum | Sound | Level (LUFS) | Notes |", "|---|---|---|---|"]
@@ -62,8 +83,13 @@ def genre_page(name):
     out += ["", "## A typical form", "", " → ".join(f"{s} ({b} bars)" for s, b in p.arrangement), "",
             "## Starting point", "", "```python", "# runs", "from tymbal import genres", "",
             f'pack = genres.get("{name}")', "session = s = pack.session(bars=2, seed=1)"]
-    first = next(iter(p.kit))
-    out += [f'pack.drums(s, {{"{first}": ["x.......x......."]}}, bars=range(2))',
+    if p.kit:
+        first = next(iter(p.kit))
+        out.append(f'pack.drums(s, {{"{first}": ["x.......x......."]}}, bars=range(2))')
+    else:
+        role = next(iter(p.palette))
+        out.append(f'pack.part(s, "{role}").at(0, [(0, 8, "C4", 0.7), (8, 8, "E4", 0.6)], repeat=2)')
+    out += [
             'for problem in s.render().report["problems"]:      # one drum is not a mix: read what the report asks for',
             "    print(problem)", "```", ""]
     return "\n".join(out)
@@ -82,8 +108,8 @@ def library_page():
         rows = sorted((p for p in approved if p.role == role), key=lambda p: p.id)
         if not rows:
             continue
-        out += [f"## {title}", "", "| Id | Name | Character | Styles |", "|---|---|---|---|"]
-        out += [f"| `{p.id}` | {p.title} | {p.character} | {', '.join(p.genres)} |" for p in rows]
+        out += [f"## {title}", "", "| Id | Name | Character | Styles | Macros |", "|---|---|---|---|---|"]
+        out += [f"| `{p.id}` | {p.title} | {p.character} | {', '.join(p.genres)} | {', '.join(p.macros)} |" for p in rows]
         out.append("")
     return "\n".join(out)
 

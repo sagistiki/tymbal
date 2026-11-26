@@ -1,0 +1,279 @@
+{
+ "title": "Drum and bass",
+ "bpm": [
+  170,
+  174,
+  176
+ ],
+ "swing": 0.5,
+ "kit": {
+  "kick": {
+   "preset": "kick_dnb",
+   "level": -14.0,
+   "macros": {
+    "punch": 0.6
+   }
+  },
+  "snare": {
+   "preset": "snare_dnb",
+   "level": -13.5
+  },
+  "hat": {
+   "preset": "hat_closed_v2",
+   "level": -24.0,
+   "vel": 0.8,
+   "humanize": [
+    0.0,
+    0.12
+   ]
+  },
+  "ride": {
+   "preset": "hat_open",
+   "level": -26.0,
+   "params": {
+    "decay": 0.18
+   }
+  },
+  "shaker": {
+   "preset": "hat_shaker",
+   "level": -27.0,
+   "humanize": [
+    0.02,
+    0.2
+   ]
+  },
+  "impact": {
+   "preset": "cine_impact",
+   "level": -19.0
+  }
+ },
+ "palette": {
+  "bass": {
+   "presets": [
+    "reese",
+    "bass_sub_moog",
+    "growl"
+   ],
+   "level": -16.5,
+   "line": true,
+   "glide": 0.03,
+   "duck": [
+    "kick",
+    5.0
+   ],
+   "macros": {
+    "dirt": 0.55,
+    "width": 0.4
+   }
+  },
+  "sub": {
+   "presets": [
+    "bass_sub_moog"
+   ],
+   "level": -19.0,
+   "line": true
+  },
+  "pad": {
+   "presets": [
+    "pad_dark",
+    "strings_section",
+    "pad_sub_strings"
+   ],
+   "level": -24.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.3
+     }
+    ]
+   ]
+  },
+  "keys": {
+   "presets": [
+    "keys_fm_epiano_v2",
+    "piano"
+   ],
+   "level": -21.0,
+   "fx": [
+    [
+     "hall",
+     {
+      "mix": 0.25
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "lead_wt_formant",
+    "flute"
+   ],
+   "level": -22.0,
+   "fx": [
+    [
+     "delay",
+     {
+      "time_l": "1/8d",
+      "time_r": "1/4",
+      "feedback": 0.35,
+      "mix": 0.25
+     }
+    ]
+   ]
+  }
+ },
+ "buses": {
+  "drums": [
+   [
+    "compress",
+    {
+     "threshold": -15,
+     "ratio": 3.5,
+     "attack": 0.005,
+     "release": 0.08,
+     "makeup": 2.0
+    }
+   ]
+  ]
+ },
+ "master": {
+  "target_lufs": -14.0,
+  "glue": true
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    3,
+    60
+   ],
+   "bass": [
+    10,
+    60
+   ],
+   "mid": [
+    8,
+    60
+   ],
+   "presence": [
+    0.3,
+    20
+   ],
+   "air": [
+    0.05,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   16
+  ],
+  [
+   "drop",
+   32
+  ],
+  [
+   "break",
+   16
+  ],
+  [
+   "drop",
+   32
+  ],
+  [
+   "outro",
+   16
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "The two-step: kick on 1 and on the and-of-3 (step 10), snare on 2 and 4 (steps 4 and 12). Everything else is ghosts and hats.",
+   "Ghost snares and a second kick move around every bar or two; chop a bounced break (s.bounce + chops) for the jungle feel.",
+   "The snare is the loudest drum: cracking, high, with body."
+  ],
+  "harmony": [
+   "Minor keys; in liquid, ninths and major sevenths over slow chord changes (one chord per two bars).",
+   "In neuro and jungle, harmony is one root; the bass's filter and the chopped break carry the changes."
+  ],
+  "melody": [
+   "Sparse: a pad, a few piano or Rhodes notes, a vocal-like formant lead. The bass carries the hook.",
+   "Let the hook breathe: two bars of riff, two bars of space."
+  ],
+  "sound": [
+   "Reese bass: two detuned saws beating, a clean sine sub under it, mid-range moved by a filter or phaser.",
+   "Bounce the drums and chop them: re-ordered slices, a snare slice pitched up for the end of a phrase."
+  ],
+  "mix": [
+   "Bass ducks under the kick; the snare sits above everything at 2 and 4.",
+   "Pads high-passed above 200 Hz so the sub is alone below.",
+   "Chopped breaks are peaky: master around -14 LUFS, or the limiter flattens every snare."
+  ],
+  "avoid": [
+   "Four on the floor.",
+   "A busy chord part fighting the reese in the mids."
+  ]
+ },
+ "styles": {
+  "liquid": {
+   "title": "liquid",
+   "palette": {
+    "bass": {
+     "presets": [
+      "bass_sub_moog",
+      "reese"
+     ],
+     "macros": {}
+    }
+   },
+   "rules": {
+    "harmony": [
+     "Lush: maj7 and m9 chords on Rhodes or piano, a string pad, one chord per two bars."
+    ],
+    "sound": [
+     "Soft round bass, the reese only in the second drop."
+    ]
+   }
+  },
+  "neuro": {
+   "title": "neuro",
+   "palette": {
+    "bass": {
+     "presets": [
+      "growl",
+      "reese"
+     ],
+     "macros": {
+      "dirt": 0.8,
+      "motion": 0.7
+     }
+    }
+   },
+   "rules": {
+    "sound": [
+     "Talking, distorted bass that changes every half bar; drums dry and tight."
+    ],
+    "avoid": [
+     "Pads and chords: neuro is drums and bass."
+    ]
+   }
+  },
+  "jungle": {
+   "title": "jungle",
+   "bpm": [
+    160,
+    165,
+    170
+   ],
+   "rules": {
+    "rhythm": [
+     "Chopped breaks lead: bounce a kick-snare-hat bar and re-order its slices every bar, with rolls and pitched snares."
+    ],
+    "sound": [
+     "A deep sine sub, dub-style delays on a stab."
+    ]
+   }
+  }
+ }
+}

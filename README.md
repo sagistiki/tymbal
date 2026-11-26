@@ -20,8 +20,8 @@
 Tymbal gives your coding agent a synth studio. Ask for a beat, a soundtrack or a bed under your video, and
 the agent picks the synths, writes every note, measures the mix and plays the result back in the chat.
 
-Every sound is code. There are no samples, no audio model and nothing to download: five synth engines, a drum
-machine and 28 effects, written in Python, with a tree of skills that teaches an agent how to use them.
+Every sound is code. There are no samples, no audio model and nothing to download: six synth engines, a drum
+machine and 41 effects, 137 sounds approved by ear, written in Python, with a tree of skills that teaches an agent how to use them.
 
 ```text
 You:    I made a 30-second advert. Make dramatic background music for it.
@@ -149,10 +149,13 @@ again. Only the tracks it touched are rebuilt.
 
 | | |
 |---|---|
-| **Synth engines** | subtractive (ladder filter, unison, hard sync), FM (four operators, free routing), wavetable (formants, vowels, spectral combs), plucked string, modal (bars and bells) |
-| **Drum machine** | kicks, snares, claps, hats, rims, shakers, cowbell, toms, congas, 808, taiko, risers, impacts: all synthesized and tunable |
-| **Effects** | plate, room, hall, cathedral, gated reverb, rumble, delay, chorus, ensemble, phaser, tape, tremolo, saturation, bit crusher, EQ, compressor, sidechain, gate, true-peak limiter |
-| **Styles** | boom-bap, trap, lo-fi, techno, house, synthwave, cinematic, background |
+| **Synth engines** | subtractive (ladder filter, unison, hard sync), FM (four operators, free routing), wavetable (formants, vowels, spectral combs), plucked string, modal (bars and bells), acoustic (piano, guitars, strings, winds) |
+| **Drum machine** | kicks, snares, claps, hats, rims, shakers, cowbell, toms, congas, 808, taiko, FM drums, risers, impacts: all synthesized and tunable |
+| **Effects** | plate, room, hall, cathedral, gated reverb, rumble, delay, chorus, ensemble, phaser, flanger, comb, tape, tremolo, saturation, wavefolder, multiband drive, clipper, bit crusher, ring modulator, frequency shifter, formant filter, filter sweep, EQ, compressor, OTT, sidechain, pump, gate, stutter, tape stop, true-peak limiter |
+| **Families** | one approved sound with 3 or 4 knobs (`bright`, `dirt`, `width`, `motion`, `length`, `punch`, `depth`, `pitch`): reese, wobble, growl, hoover, supersaw, hard kicks, DnB drums and more |
+| **Resampling** | bounce tracks to a clip, then slice, chop, reverse, pitch and stutter it |
+| **Styles** | boom-bap, trap, lo-fi, techno (hypnotic, acid, industrial), house, synthwave, cinematic, background, hard techno, drum and bass, dubstep, phonk, solo piano, folk, ambient, jazz and bossa nova |
+| **Moves** | groove variation, half and double time, fills, a breath before the drop, risers, filter sweeps, call and answer |
 | **Session** | tracks, patterns, sections, swing, buses, automation, seamless loops, per-track cache, mastering to a loudness target |
 | **Video** | scene-cut detection, tempo fitted to the cuts, hits on the picture, music under the original sound, slide decks |
 | **Measurement** | BS.1770 loudness, true peak, band energy, stereo width, decay times, a plain-word mix report, a spectrogram |

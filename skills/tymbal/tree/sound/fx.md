@@ -25,8 +25,8 @@ saturation after reverb is the techno rumble; a gate after reverb is the 80s sna
 
 `delay` (in a session, times can be note values that follow the tempo: `"1/8d"`, `"1/4"`, `"1/8t"`): `time_l=0.375, time_r=None, feedback=0.4, lowpass=5000, highpass=200, pingpong=False, drive=0.0, wow=0.0, mix=0.3`
 
-Times are in seconds: compute them from the tempo. A dotted eighth is `3 * session.step`, a quarter is
-`session.beat`. `pingpong=True` bounces left and right. `drive` and `wow` make it a tape echo.
+Times are seconds, or note values (`"1/8d"`, `"1/4"`, `"1/8t"`) that follow the session tempo, also inside a
+preset's chain. `pingpong=True` bounces left and right. `drive` and `wow` make it a tape echo.
 
 ## Movement
 
@@ -39,6 +39,12 @@ Times are in seconds: compute them from the tempo. A dotted eighth is `3 * sessi
 | `tape` | `wow=0.25, flutter=0.1, drive_db=4.0, lowpass=9000` | pitch wobble, saturation, dull top: lo-fi |
 | `widen` | `amount=0.3` | more side signal; check the report's width afterwards |
 | `growl` | `rate=27, depth=0.28, decay=1.2` | fast flutter that dies away: braams |
+| `formant` | `vowels="aoia", time=0.5, q=8.0, mix=1.0` | a talking filter through vowels once every `time`: growls, wah, yoi |
+| `flanger` | `time=4.0, depth_ms=2.0, base_ms=1.0, feedback=0.6, mix=0.5` | jet sweep on pads, hats, whole breaks |
+| `comb` | `freq=220, feedback=0.8, damp=0.3, mix=0.5` | tuned metallic ring out of noise or drums |
+| `ringmod` | `freq=300, mix=1.0` | clang, robot, bell-like inharmonic tones |
+| `freqshift` | `shift=50, mix=1.0` | moves every partial by the same Hz: detuned, uneasy, metallic |
+| `pump` | `time=0.5, depth_db=12, release=0.35, offset=0.0` | the sidechain pump without a key track; `time="1/4"` |
 
 ## Tone
 
@@ -56,6 +62,35 @@ Times are in seconds: compute them from the tempo. A dotted eighth is `3 * sessi
 | `saturate` | `drive_db=6.0, kind="tanh", mix=1.0` | `tanh` hard and even, `tube` warm and asymmetric, `tape` soft with less top, `clip`, `fold` |
 | `bitcrush` | `bits=12, rate=26040` | lower resolution and sample rate |
 | `sp1200` | `drive_db=6.0, bits=12, rate=26040, lowpass=11000, mix=0.4` | tape plus a parallel 12-bit copy: old sampler drums |
+
+## Hard edges
+
+| Effect | Arguments | Use |
+|---|---|---|
+| `fold` | `drive_db=6.0, bias=0.0, mix=1.0` | wavefolder: bright, glassy harmonics that move with level; `bias` adds even ones |
+| `multiband_drive` | `low_hz=150, high_hz=2500, low_db=0, mid_db=9, high_db=4, kind="tanh", mix=1.0` | dirt in the mids and top while the sub stays clean: bass music, hard kicks |
+| `clipper` | `drive_db=6.0, ceiling_db=-1.0, soft=0.0` | hard clip at a ceiling (true peak held): phonk 808s, hard techno kicks |
+| `ott` | `amount=0.5, low_hz=88, high_hz=2500, up_db=12, down_ratio=4, mix=1.0` | three-band up and down compression: the squashed, in-your-face bass sound |
+
+## Time tricks
+
+| Effect | Arguments | Use |
+|---|---|---|
+| `stutter` | `at=0.0, time=0.125, repeats=4` | repeat a slice from `at`; the audio gets `(repeats-1) x time` longer |
+| `tapestop` | `at=0.0, time=0.5` | the tape slows to a stop: pitch and speed fall, then silence |
+
+```python
+# runs
+from tymbal.session import Session
+
+session = s = Session(bpm=140, name="hard", target_lufs=-14)
+s.section("a", 1)
+s.track("bass", "bass_sub_moog", level=-16, line=True,
+        fx=[("fold", {"drive_db": 9}), ("multiband_drive", {"mid_db": 12}), ("ott", {"amount": 0.6}),
+            ("formant", {"vowels": "ao", "time": "1/4"})]).at(0, [(0, 6, "F1", 1.0), (8, 6, "Ab1", 0.9)])
+s.track("pad", "pad_sub_strings", level=-22, fx=[("pump", {"time": "1/4", "depth_db": 10})]).at(0, [(0, 16, "C4", 0.7)])
+print(s.render().report["problems"])
+```
 
 ## Dynamics
 

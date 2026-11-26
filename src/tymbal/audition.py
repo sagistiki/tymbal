@@ -12,6 +12,7 @@ from . import drums, fx, synths
 from .core import SR, db, mtof, n2m, place, secs, to_stereo
 from .measure import cents, f0, fingerprint, level, lufs, width
 from .presets import store
+from .presets.macros import with_macros
 
 S16 = 0.15                      # a sixteenth at 100 BPM
 _BASS = [(0, 2, "F1", 1.0), (3, 1, "F1", .7), (6, 2, "Ab1", .9), (8, 1, "F1", .8), (10, 1, "F2", .95),
@@ -219,9 +220,10 @@ def _raw(p):
     return store.apply_chain(p, x), None
 
 
-def clip(p):
-    """The level-matched audition clip of a preset."""
+def clip(p, macros=None):
+    """The level-matched audition clip of a preset; for a family, at the given macro settings."""
     p = store.get(p) if isinstance(p, str) else p
+    p = with_macros(p, macros)
     a = p.audition
     wet, _ = _raw(p)
     if a.get("room"):
@@ -238,6 +240,13 @@ def dry(p):
     n = len(trim(to_stereo(wet)))
     d = np.vstack([to_stereo(d), np.zeros((max(0, n - len(d)), 2))])[:n]
     return level(d, p.audition.get("target", -18.0))
+
+
+def lock_points(p):
+    """A family's locks: one per listening point (the centre, then each macro low and high)."""
+    from .presets.macros import macro_points
+    p = store.get(p) if isinstance(p, str) else p
+    return {name: lock(with_macros(p, values)) for name, values in macro_points(p)}
 
 
 def lock(p):

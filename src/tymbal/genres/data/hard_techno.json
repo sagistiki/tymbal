@@ -1,0 +1,309 @@
+{
+ "title": "Hard techno",
+ "bpm": [
+  140,
+  148,
+  155
+ ],
+ "swing": 0.5,
+ "kit": {
+  "kick": {
+   "preset": "kick_hard",
+   "level": -12.0,
+   "macros": {
+    "punch": 0.6,
+    "dirt": 0.75,
+    "depth": 0.55
+   }
+  },
+  "hat": {
+   "preset": "hat_metal",
+   "level": -23.0,
+   "vel": 0.8,
+   "humanize": [
+    0.0,
+    0.1
+   ]
+  },
+  "open_hat": {
+   "preset": "hat_open",
+   "level": -21.0,
+   "params": {
+    "decay": 0.08
+   }
+  },
+  "clap": {
+   "preset": "clap_808",
+   "level": -18.0,
+   "fx": [
+    [
+     "saturate",
+     {
+      "drive_db": 8.0,
+      "kind": "tanh"
+     }
+    ],
+    [
+     "plate",
+     {
+      "decay": 0.4,
+      "mix": 0.15
+     }
+    ]
+   ]
+  },
+  "ride": {
+   "preset": "hat_metal",
+   "level": -26.0,
+   "macros": {
+    "length": 0.8,
+    "bright": 0.7
+   }
+  },
+  "riser": {
+   "preset": "riser_hard",
+   "level": -21.0
+  },
+  "impact": {
+   "preset": "cine_impact",
+   "level": -17.0
+  }
+ },
+ "palette": {
+  "stab": {
+   "presets": [
+    "rave_stab",
+    "keys_sub_pluck_v2"
+   ],
+   "level": -15.5,
+   "duck": [
+    "kick",
+    7.0
+   ],
+   "macros": {
+    "dirt": 0.65
+   },
+   "fx": [
+    [
+     "highpass",
+     {
+      "fc": 220.0,
+      "order": 2
+     }
+    ],
+    [
+     "delay",
+     {
+      "time_l": "1/8d",
+      "time_r": "1/8",
+      "feedback": 0.35,
+      "lowpass": 3500,
+      "mix": 0.25
+     }
+    ]
+   ]
+  },
+  "lead": {
+   "presets": [
+    "hoover",
+    "supersaw"
+   ],
+   "level": -19.0,
+   "duck": [
+    "kick",
+    6.0
+   ],
+   "line": true,
+   "glide": 0.06
+  },
+  "bass": {
+   "presets": [
+    "acid",
+    "bass_sub_moog"
+   ],
+   "level": -19.5,
+   "line": true,
+   "glide": 0.04,
+   "duck": [
+    "kick",
+    8.0
+   ]
+  },
+  "texture": {
+   "presets": [
+    "noise_atmos",
+    "pad_dark"
+   ],
+   "level": -27.0,
+   "duck": [
+    "kick",
+    6.0
+   ]
+  }
+ },
+ "buses": {
+  "drums": [
+   [
+    "compress",
+    {
+     "threshold": -14,
+     "ratio": 4.0,
+     "attack": 0.01,
+     "release": 0.1,
+     "makeup": 2.0
+    }
+   ]
+  ]
+ },
+ "master": {
+  "target_lufs": -11.0,
+  "glue": true,
+  "fx": [
+   [
+    "saturate",
+    {
+     "drive_db": 3.0,
+     "kind": "tanh"
+    }
+   ]
+  ]
+ },
+ "targets": {
+  "bands": {
+   "sub": [
+    3,
+    60
+   ],
+   "bass": [
+    10,
+    60
+   ],
+   "mid": [
+    8,
+    60
+   ],
+   "presence": [
+    0.3,
+    20
+   ],
+   "air": [
+    0.05,
+    15
+   ]
+  }
+ },
+ "arrangement": [
+  [
+   "intro",
+   16
+  ],
+  [
+   "build",
+   16
+  ],
+  [
+   "drop",
+   32
+  ],
+  [
+   "break",
+   16
+  ],
+  [
+   "drop",
+   32
+  ],
+  [
+   "outro",
+   16
+  ]
+ ],
+ "rules": {
+  "rhythm": [
+   "A hard, distorted kick on every beat; its tail fills the off-beat, so the open hat is short or absent.",
+   "Rides or metal hats in sixteenths with accents on the off-beats; a clap on 2 and 4, driven.",
+   "Every 8 bars something changes: a fill, a breath before the bar, a layer in or out."
+  ],
+  "harmony": [
+   "One minor chord or a single stab note for minutes; tension comes from rhythm and filter, not chords.",
+   "If there is a chord, it is a bare fifth or a minor triad with the octave, never a seventh."
+  ],
+  "melody": [
+   "A hoover or a rave stab riff of two to four notes, offbeat, repeated hard; the riff, not a melody.",
+   "Answer the riff every 8 bars with one changed note, not a new riff."
+  ],
+  "sound": [
+   "Everything driven: clipper on the kick, saturation on the drum bus, noise beds instead of pads.",
+   "Fast tempo (145 to 155): tighten the kick's length so the bass line has room."
+  ],
+  "mix": [
+   "The kick is the loudest thing by 3 to 5 dB; everything else ducks under it.",
+   "Master loud (around -11 LUFS) but keep the limiter under 4 dB."
+  ],
+  "avoid": [
+   "A clean bright pad or a pretty chord progression.",
+   "Changing nothing for 16 bars: the energy has to be pushed every 8."
+  ]
+ },
+ "styles": {
+  "industrial": {
+   "title": "industrial",
+   "bpm": [
+    138,
+    142,
+    148
+   ],
+   "rules": {
+    "sound": [
+     "Noise and metal over tone: the texture role leads, the stab is distorted almost to noise."
+    ]
+   }
+  },
+  "rave": {
+   "title": "rave",
+   "bpm": [
+    145,
+    150,
+    155
+   ],
+   "palette": {
+    "lead": {
+     "presets": [
+      "hoover",
+      "supersaw"
+     ],
+     "macros": {
+      "motion": 0.7
+     }
+    }
+   },
+   "rules": {
+    "melody": [
+     "A hoover or supersaw riff of three or four notes, the 90s rave way: big, simple, repeated."
+    ]
+   }
+  },
+  "schranz": {
+   "title": "schranz",
+   "bpm": [
+    148,
+    152,
+    158
+   ],
+   "kit": {
+    "kick": {
+     "macros": {
+      "punch": 0.4,
+      "dirt": 0.95,
+      "length": 0.3
+     }
+    }
+   },
+   "rules": {
+    "rhythm": [
+     "Loops of distorted percussion layered on top of each other; every hit compressed and pumping."
+    ]
+   }
+  }
+ }
+}

@@ -2,7 +2,8 @@
 
 Tempo 82 to 98 BPM, usually 90. Swing 58 percent.
 Master to -14 LUFS.
-A full example to start from: `examples/boom_bap.py`, in the folder that holds this skill's SKILL.md.
+Examples to start from, in `examples/` next to this skill's SKILL.md (use a different key and tempo):
+- `boom_bap.py`: Boom-bap, 90 BPM, F minor, 8 bars.
 
 ## Rhythm
 

@@ -166,6 +166,24 @@ def width(x):
 _FP_EDGES = np.geomspace(30.0, 16000.0, 25)
 
 
+def motion(x, frame_s=0.05, floor_db=-50.0):
+    """How much the tone moves: the standard deviation (Hz) of the power-weighted spectral centroid above 150 Hz
+    over 50 ms frames, ignoring frames quieter than floor_db. A held note is near 0; a filter sweep or a talking bass is high."""
+    m = signal.sosfilt(signal.butter(2, 150.0 / (SR / 2), "high", output="sos"), _mono(x))   # a steady sub hides movement above it
+    k = secs(frame_s)
+    n = len(m) // k
+    if n < 2:
+        return 0.0
+    frames = m[:n * k].reshape(n, k) * np.hanning(k)
+    loud = np.sqrt(np.mean(frames ** 2, axis=1)) > db(floor_db)
+    if loud.sum() < 2:
+        return 0.0
+    mag = np.abs(np.fft.rfft(frames[loud], axis=1)) ** 2
+    freqs = np.fft.rfftfreq(k, 1.0 / SR)
+    cent = (mag * freqs).sum(axis=1) / (mag.sum(axis=1) + 1e-20)
+    return float(np.std(cent))
+
+
 def fingerprint(x):
     """40 numbers describing a clip's spectrum (24 bands) and shape over time (16 slices), level-independent."""
     m = _mono(x)
